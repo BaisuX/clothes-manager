@@ -2,19 +2,24 @@ import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useClothesList } from '../../hooks/useClothes'
 import WashBatchCard from '../../components/WashBatchCard'
-import { fetchRecentWashBatches } from '../../services/washService'
-import type { WashBatch } from '../../types'
+import { fetchRecentWashBatches, fetchAllWashBatches } from '../../services/washService'
+import { fetchAllOutfits } from '../../services/outfitService'
+import type { WashBatch, Outfit } from '../../types'
 import { formatCurrency, formatDate } from '../../utils/dateUtils'
 import './index.css'
 
 export default function HomePage() {
   const { clothes, loading, reload } = useClothesList()
   const [recentWashes, setRecentWashes] = useState<WashBatch[]>([])
+  const [allWashes, setAllWashes] = useState<WashBatch[]>([])
+  const [allOutfits, setAllOutfits] = useState<Outfit[]>([])
   const navigate = useNavigate()
 
   useEffect(() => {
     reload()
     fetchRecentWashBatches(3).then(setRecentWashes)
+    fetchAllWashBatches().then(setAllWashes)
+    fetchAllOutfits().then(setAllOutfits)
   }, [reload])
 
   const stats = useMemo(() => {
@@ -50,6 +55,22 @@ export default function HomePage() {
 
     return { idleClothes, unwashedClothes }
   }, [clothes])
+
+  const clothStats = useMemo(() => {
+    const stats: Record<string, { wearCount: number; lastWornDate: string; lastWashDate: string }> = {}
+    for (const c of clothes) {
+      const outfits = allOutfits.filter((o) => o.clothesIds.includes(c.id))
+      const washes = allWashes.filter((w) => w.clothesIds.includes(c.id))
+      const lastWornDate = outfits
+        .map((o) => o.date)
+        .sort((a, b) => b.localeCompare(a))[0] || ''
+      const lastWashDate = washes
+        .map((w) => w.washDate)
+        .sort((a, b) => b.localeCompare(a))[0] || ''
+      stats[c.id] = { wearCount: outfits.length, lastWornDate, lastWashDate }
+    }
+    return stats
+  }, [clothes, allOutfits, allWashes])
 
   const getClothNames = (ids: string[]) => {
     return ids
@@ -139,14 +160,17 @@ export default function HomePage() {
 
               {expandedUnwashed && (
                 <div className="home-alert__details">
-                  {reminders.unwashedClothes.map((c) => (
-                    <div key={c.id} className="home-alert__detail-item" onClick={() => navigate(`/clothes/${c.id}`)}>
-                      <span className="home-alert__detail-name">{c.name}</span>
-                      <span className="home-alert__detail-meta">
-                        穿搭 {c.wearCount ?? 0} 次 · 最后穿搭 {c.lastWornDate ? formatDate(c.lastWornDate) : '未记录'} · 上次清洗 {c.lastWashDate ? formatDate(c.lastWashDate) : '未记录'}
-                      </span>
-                    </div>
-                  ))}
+                  {reminders.unwashedClothes.map((c) => {
+                    const stat = clothStats[c.id]
+                    return (
+                      <div key={c.id} className="home-alert__detail-item" onClick={() => navigate(`/clothes/${c.id}`)}>
+                        <span className="home-alert__detail-name">{c.name}</span>
+                        <span className="home-alert__detail-meta">
+                          穿搭 {stat?.wearCount ?? 0} 次 · 最后穿搭 {stat?.lastWornDate ? formatDate(stat.lastWornDate) : '未记录'} · 上次清洗 {stat?.lastWashDate ? formatDate(stat.lastWashDate) : '未记录'}
+                        </span>
+                      </div>
+                    )
+                  })}
                 </div>
               )}
             </div>
