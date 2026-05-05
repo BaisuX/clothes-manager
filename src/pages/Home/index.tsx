@@ -1,0 +1,190 @@
+import { useState, useEffect, useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useClothesList } from '../../hooks/useClothes'
+import WashBatchCard from '../../components/WashBatchCard'
+import { fetchRecentWashBatches } from '../../services/washService'
+import type { WashBatch } from '../../types'
+import { formatCurrency } from '../../utils/dateUtils'
+import './index.css'
+
+export default function HomePage() {
+  const { clothes, loading, reload } = useClothesList()
+  const [recentWashes, setRecentWashes] = useState<WashBatch[]>([])
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    reload()
+    fetchRecentWashBatches(3).then(setRecentWashes)
+  }, [reload])
+
+  const stats = useMemo(() => {
+    const active = clothes.filter((c) => c.status === 'active')
+    const totalValue = clothes.reduce((sum, c) => sum + c.purchasePrice, 0)
+    return {
+      total: active.length,
+      totalValue,
+    }
+  }, [clothes])
+
+  const reminders = useMemo(() => {
+    const now = new Date()
+    const idleThreshold = 90
+    const washThreshold = 7
+
+    const idleClothes = clothes.filter((c) => {
+      if (c.status !== 'active') return false
+      if (!c.lastWornDate) return false
+      const daysSince = Math.floor((now.getTime() - new Date(c.lastWornDate).getTime()) / (1000 * 60 * 60 * 24))
+      return daysSince >= idleThreshold
+    })
+
+    const unwashedClothes = clothes.filter((c) => {
+      if (c.status !== 'active') return false
+      if (c.wearCount === 0) return false
+      if (!c.lastWashDate) return true
+      const daysSince = Math.floor((now.getTime() - new Date(c.lastWashDate).getTime()) / (1000 * 60 * 60 * 24))
+      return daysSince >= washThreshold
+    })
+
+    return { idleClothes, unwashedClothes }
+  }, [clothes])
+
+  const getClothNames = (ids: string[]) => {
+    return ids
+      .map((id) => clothes.find((c) => c.id === id))
+      .filter(Boolean)
+      .map((c) => c!.name)
+  }
+
+  if (loading) {
+    return (
+      <div className="home-page">
+        <div className="page-header">
+          <h1 className="page-title">衣物管理</h1>
+        </div>
+        <div className="loading">加载中...</div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="home-page">
+      <div className="page-header">
+        <h1 className="page-title">衣物管理</h1>
+      </div>
+
+      <div className="home-stats">
+        <div className="stat-card" onClick={() => navigate('/clothes')}>
+          <div className="stat-card__icon">👚</div>
+          <div className="stat-card__info">
+            <div className="stat-card__value">{stats.total}</div>
+            <div className="stat-card__label">使用中衣物</div>
+          </div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-card__icon">💰</div>
+          <div className="stat-card__info">
+            <div className="stat-card__value">{formatCurrency(stats.totalValue)}</div>
+            <div className="stat-card__label">衣物总价值</div>
+          </div>
+        </div>
+      </div>
+
+      {(reminders.idleClothes.length > 0 || reminders.unwashedClothes.length > 0) && (
+        <div className="home-section">
+          <div className="home-section__header">
+            <span className="home-section__title">⚠️ 提醒</span>
+          </div>
+          {reminders.idleClothes.length > 0 && (
+            <div className="home-alert home-alert--warn">
+              <div className="home-alert__title">闲置衣物 ({reminders.idleClothes.length} 件)</div>
+              <div className="home-alert__list">
+                {reminders.idleClothes.slice(0, 3).map((c) => (
+                  <span key={c.id} className="home-alert__tag" onClick={() => navigate(`/clothes/${c.id}`)}>
+                    {c.name}
+                  </span>
+                ))}
+                {reminders.idleClothes.length > 3 && (
+                  <span className="home-alert__more">等 {reminders.idleClothes.length} 件</span>
+                )}
+              </div>
+            </div>
+          )}
+          {reminders.unwashedClothes.length > 0 && (
+            <div className="home-alert home-alert--info">
+              <div className="home-alert__title">久未清洗 ({reminders.unwashedClothes.length} 件)</div>
+              <div className="home-alert__list">
+                {reminders.unwashedClothes.slice(0, 3).map((c) => (
+                  <span key={c.id} className="home-alert__tag" onClick={() => navigate(`/clothes/${c.id}`)}>
+                    {c.name}
+                  </span>
+                ))}
+                {reminders.unwashedClothes.length > 3 && (
+                  <span className="home-alert__more">等 {reminders.unwashedClothes.length} 件</span>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="home-actions">
+        <button className="home-action" onClick={() => navigate('/clothes/new')}>
+          <span className="home-action__icon">➕</span>
+          <span>添加衣物</span>
+        </button>
+        <button className="home-action" onClick={() => navigate('/wash/new')}>
+          <span className="home-action__icon">🧺</span>
+          <span>记录洗衣</span>
+        </button>
+        <button className="home-action" onClick={() => navigate('/outfits/new')}>
+          <span className="home-action__icon">👔</span>
+          <span>记录穿搭</span>
+        </button>
+      </div>
+
+      <div className="home-section">
+        <div className="home-section__header">
+          <span className="home-section__title">最近清洗</span>
+          <button className="btn-link" onClick={() => navigate('/wash')}>查看全部 →</button>
+        </div>
+        {recentWashes.length === 0 ? (
+          <div className="home-empty">还没有清洗记录</div>
+        ) : (
+          recentWashes.map((batch) => (
+            <WashBatchCard
+              key={batch.id}
+              batch={batch}
+              clothNames={getClothNames(batch.clothesIds)}
+            />
+          ))
+        )}
+      </div>
+
+      {clothes.length > 0 && (
+        <div className="home-section">
+          <div className="home-section__header">
+            <span className="home-section__title">最近添加</span>
+            <button className="btn-link" onClick={() => navigate('/clothes')}>查看全部 →</button>
+          </div>
+          <div className="home-recent-clothes">
+            {clothes.slice(0, 4).map((c) => (
+              <div key={c.id} className="recent-cloth-item" onClick={() => navigate(`/clothes/${c.id}`)}>
+                <div className="recent-cloth-img">
+                  {c.images.length > 0 ? (
+                    <img src={c.images[0]} alt={c.name} />
+                  ) : (
+                    <span className="recent-cloth-placeholder">👔</span>
+                  )}
+                </div>
+                <div className="recent-cloth-name">{c.name}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="form-bottom-space" />
+    </div>
+  )
+}

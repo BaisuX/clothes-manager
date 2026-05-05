@@ -1,0 +1,185 @@
+.settings-page {
+  min-height: 100vh;
+}
+
+.settings-content {
+  padding: 12px 16px;
+}
+
+.settings-hint {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.settings-group {
+  background: #fff;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.settings-group__header {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.settings-group__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+.settings-group__count {
+  font-size: 12px;
+  color: #999;
+  margin-right: 8px;
+}
+
+.settings-group__arrow {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.settings-group__preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 12px;
+}
+
+.settings-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #666;
+}
+
+.settings-editor {
+  padding: 0 16px 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.settings-editor__list {
+  margin-bottom: 12px;
+}
+
+.settings-editor__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f8f8f8;
+}
+
+.settings-editor__item:last-child {
+  border-bottom: none;
+}
+
+.settings-editor__actions {
+  display: flex;
+  gap: 2px;
+}
+
+.settings-editor__btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #666;
+}
+
+.settings-editor__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.settings-editor__text {
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+}
+
+.settings-editor__remove {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: #fee;
+  color: #e07a5f;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.settings-editor__empty {
+  text-align: center;
+  color: #ccc;
+  padding: 20px;
+  font-size: 13px;
+}
+
+.settings-editor__add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.settings-editor__add .form-input {
+  flex: 1;
+  height: 36px;
+  font-size: 13px;
+}
+
+.btn-add-item {
+  flex-shrink: 0;
+  padding: 0 14px;
+  height: 36px;
+  background: #5B8C5A;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-add-item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.settings-editor__footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.settings-editor__footer .btn-cancel {
+  padding: 8px 18px;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #666;
+}
+
+.settings-editor__footer .btn-primary {
+  padding: 8px 18px;
+}

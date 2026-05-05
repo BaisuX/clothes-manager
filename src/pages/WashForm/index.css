@@ -1,0 +1,63 @@
+.wash-form-page {
+  padding-bottom: 20px;
+}
+
+.wash-cloth-selector {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.wash-cloth-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f5f5f5;
+  cursor: pointer;
+}
+
+.wash-cloth-option--selected {
+  background: #f0f7f0;
+}
+
+.wash-cloth-check {
+  font-size: 18px;
+}
+
+.wash-cloth-name {
+  font-size: 14px;
+  color: #333;
+}
+
+.select-all-row {
+  text-align: right;
+  margin-bottom: 4px;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: #5B8C5A;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.form-toggles {
+  display: flex;
+  gap: 20px;
+}
+
+.form-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+}
+
+.form-toggle input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #5B8C5A;
+}

@@ -1,0 +1,202 @@
+# 个人衣物管理 - H5 小程序
+
+## 快速开始
+
+```bash
+npm install
+npm run dev      # 开发模式，访问 http://localhost:3000
+npm run build    # 构建生产版本
+npm run preview  # 预览生产版本
+```
+
+## 技术栈
+
+| 类别 | 技术 |
+|------|------|
+| 框架 | React 19 + TypeScript 6 |
+| 构建 | Vite 8 |
+| 路由 | react-router-dom v7 |
+| 存储 | Supabase PostgreSQL + Supabase Storage（图片） |
+| 样式 | 纯 CSS + CSS Variables |
+
+## 项目结构
+
+```
+clothes-manager/
+├── docs/
+│   ├── PRD.md                      # 产品需求文档
+│   └── supabase.md                 # Supabase 配置与建表说明
+├── public/
+│   └── favicon.svg                 # 站点图标
+├── src/
+│   ├── main.tsx                    # 应用入口
+│   ├── App.tsx                     # 路由配置
+│   ├── types/
+│   │   └── index.ts               # 所有 TypeScript 类型定义
+│   ├── services/
+│   │   ├── supabase.ts            # Supabase 客户端初始化
+│   │   ├── db.ts                  # 数据库封装（Supabase Client）
+│   │   ├── clothesService.ts      # 衣物 CRUD 操作
+│   │   ├── washService.ts         # 清洗批次 CRUD 操作
+│   │   ├── dictionaryService.ts   # 字典数据 CRUD 操作
+│   │   ├── outfitService.ts       # 穿搭记录/套装 CRUD 操作
+│   │   ├── weatherService.ts      # 天气数据获取（wttr.in + IP 定位）
+│   │   └── imageService.ts        # 图片压缩 + Supabase Storage 上传/删除
+│   ├── hooks/
+│   │   ├── useClothes.ts          # 衣物数据 hooks
+│   │   ├── useWash.ts             # 清洗数据 hooks
+│   │   ├── useOutfit.ts           # 穿搭记录 hooks
+│   │   └── useOutfitSet.ts        # 搭配套装 hooks
+│   ├── contexts/
+│   │   ├── DictionaryContext.tsx   # 字典全局上下文
+│   │   └── WeatherContext.tsx     # 天气全局上下文
+│   ├── utils/
+│   │   ├── constants.ts           # 默认枚举常量
+│   │   ├── dateUtils.ts           # 日期格式化工具
+│   │   ├── id.ts                  # UUID 生成
+│   │   ├── validators.ts          # 表单校验
+│   │   └── recommendations.ts     # 穿搭推荐算法
+│   ├── components/
+│   │   ├── Layout/                # 底部 Tab 导航布局
+│   │   ├── ClothCard/             # 衣物卡片
+│   │   ├── FilterBar/             # 搜索 + 筛选栏
+│   │   ├── WashBatchCard/         # 清洗批次卡片
+│   │   └── EmptyState/            # 空状态占位
+│   ├── pages/
+│   │   ├── Home/                  # 首页（天气卡片/统计/快捷操作/最近记录）
+│   │   ├── ClothesList/           # 衣物列表（筛选/搜索）
+│   │   ├── ClothesDetail/         # 衣物详情（含清洗历史时间线）
+│   │   ├── ClothesForm/           # 衣物添加/编辑表单
+│   │   ├── Outfits/               # 穿搭主页（天气/推荐/记录列表）
+│   │   ├── OutfitForm/            # 穿搭记录表单
+│   │   ├── OutfitSets/            # 搭配套装列表
+│   │   ├── OutfitSetForm/         # 搭配套装表单
+│   │   ├── OutfitCalendar/        # 穿搭日历
+│   │   ├── WashList/              # 清洗记录列表
+│   │   ├── WashForm/              # 创建洗衣批次
+│   │   ├── Stats/                 # 数据统计看板
+│   │   ├── Settings/              # 字典管理
+│   │   └── Migrate/               # 图片迁移工具
+│   └── styles/
+│       ├── variables.css           # CSS 变量（主题色）
+│       └── global.css             # 全局样式重置
+├── index.html
+├── package.json
+├── vite.config.ts
+└── tsconfig.json
+```
+
+## 路由表
+
+| 路径 | 页面 | 说明 |
+|------|------|------|
+| `/` | Home | 首页概览 |
+| `/clothes` | ClothesList | 衣物列表 |
+| `/clothes/new` | ClothesForm | 添加衣物 |
+| `/clothes/:id` | ClothesDetail | 衣物详情 |
+| `/clothes/:id/edit` | ClothesForm | 编辑衣物 |
+| `/wash` | WashList | 清洗记录列表 |
+| `/wash/new` | WashForm | 创建洗衣批次 |
+| `/mine` | Mine | 我的（入口：字典管理/统计看板/图片迁移） |
+| `/stats` | Stats | 数据统计看板 |
+| `/settings` | Settings | 字典管理 |
+| `/outfits` | Outfits | 穿搭记录 |
+| `/outfits/new` | OutfitForm | 记录穿搭 |
+| `/outfit-sets` | OutfitSets | 搭配套装列表 |
+| `/outfit-sets/new` | OutfitSetForm | 新建套装 |
+| `/outfit-calendar` | OutfitCalendar | 穿搭日历 |
+| `/migrate` | Migrate | 图片迁移（一次性工具） |
+
+## 数据流
+
+```
+用户操作 → Page 组件 → Custom Hook → Service 函数 → Supabase PostgreSQL
+                                         ↓
+                                   刷新 state → 重新渲染
+```
+
+数据库使用 Supabase PostgreSQL，包含三个表：
+- `clothes` — 衣物数据
+- `washBatches` — 洗衣批次数据
+- `dictionaries` — 字典数据（品类/材质/颜色等可配置选项）
+
+## 环境变量
+
+复制 `.env.example` 为 `.env`，填入 Supabase 项目凭证：
+
+```env
+VITE_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
+```
+
+详细 Supabase 使用说明见 [docs/supabase.md](docs/supabase.md)。
+
+## 设计风格
+
+- 主色调 `#5B8C5A`（鼠尾草绿）
+- 辅助色 `#e07a5f`（暖珊瑚红，用于价格/删除）
+- 最大宽度 430px，居中布局，移动端适配
+- 底部五 Tab 导航：首页 / 衣物 / 穿搭 / 清洗 / 我的
+
+## 当前进度
+
+| 阶段 | 状态 | 说明 |
+|------|------|------|
+| V1.0 核心功能 | ✅ 已完成 | 衣物 CRUD、清洗管理、首页概览 |
+| 🔄 Supabase 迁移 | ✅ 已完成 | 方案一 Supabase PostgreSQL，支持多设备数据共享 |
+| V1.1 数据统计看板 | ✅ 已完成 | 数据统计看板、字典管理、图片迁移至 Supabase Storage |
+| V1.2 穿搭模块 | ✅ 已完成 | 穿搭记录、搭配套装、穿搭日历、天气联动推荐 |
+| V1.2.1 | ✅ 已完成 | "我的"入口页、首页快捷入口优化、最近添加图片固定尺寸 |
+| V1.2.2 | ✅ 已完成 | 存放位置字典化（chip 选择 + 列表筛选 + 字典管理） |
+| V1.3 智能提醒 | 🔜 待开始 | 清洗提醒、闲置提醒、生命周期追踪 |
+| V1.4 数据管理 | 🔜 待开始 | 导入导出、多设备同步、PWA |
+
+## 待开发功能
+
+按 PRD 文档 V1.3-V1.4 及 §8 未来扩展方向规划：
+
+- **V1.3**: 清洗提醒、闲置提醒、生命周期追踪、清洗寿命预测
+- **V1.4**: 数据导入导出、多设备同步、PWA
+
+## 已完成功能
+
+### V1.0 核心功能
+- [x] 衣物 CRUD（名称/图片/品类/品牌/价格/材质/颜色/尺码/季节/厚度/存放位置/洗涤要求/状态）
+- [x] 衣物列表（品类/季节/状态筛选 + 关键词搜索）
+- [x] 衣物详情（信息展示 + 清洗历史时间线）
+- [x] 洗衣批次管理（多选衣物/日期/方式/水温/柔顺剂/烘干/备注）
+- [x] 首页概览（衣物统计/总价值/快捷操作/最近清洗/最近添加）
+- [x] 图片上传（多图，自动压缩为 WebP + Supabase Storage 对象存储，向后兼容旧 base64 数据）
+- [x] Supabase PostgreSQL 持久化存储（方案一迁移完成）
+- [x] 局域网多设备访问兼容（UUID 生成兜底 + 错误提示）
+
+### V1.1 增强体验
+- [x] 数据统计看板（资产概览/品类分布/季节分布/颜色分布/清洗频次/消费排行）
+- [x] 字典管理（品类/材质/颜色/季节/厚度/洗涤要求/清洗方式，存储于 Supabase dictionaries 表）
+- [x] 动态字典全局上下文（DictionaryContext），修改实时同步所有页面
+- [x] 图片迁移至 Supabase Storage（自动压缩为 WebP，单张 50-150KB，向后兼容旧 base64 数据）
+
+### V1.2 穿搭模块
+- [x] 穿搭记录（每日穿搭记录，支持多选衣物/场景标签/天气快照/穿搭照片）
+- [x] 搭配套装管理（创建/编辑/删除套装，设置适用季节/温度范围/场景）
+- [x] 穿搭日历（月度日历视图，点击日期查看当日穿搭详情）
+- [x] 天气联动（IP 定位获取天气，首页天气卡片，基于天气推荐套装）
+- [x] 一键穿搭（从推荐套装一键记录为当日穿搭）
+
+### V1.2.1 体验优化
+- [x] "我的"入口页（统计摘要/字典管理/统计看板/图片迁移入口）
+- [x] 首页快捷操作优化（移除字典管理入口，新增记录穿搭入口）
+- [x] 首页最近添加图片固定 76×76 尺寸，横向滚动显示
+
+### V1.2.2 存放位置字典化
+- [x] 存放位置纳入字典管理（Settings 页面可增删排序）
+- [x] 衣物表单存放位置改为 chip 快捷选择 + 自定义输入
+- [x] 衣物列表新增存放位置筛选下拉框
+
+## 后续开发指引
+
+1. **新增页面**：在 `src/pages/` 下创建新目录，参考现有页面结构
+2. **新增数据表**：在 Supabase SQL Editor 中创建新表，并在 `src/services/` 下创建对应的 Service
+3. **新增路由**：在 `src/App.tsx` 中添加 Route
+4. **样式变量**：全局 CSS 变量定义在 `src/styles/variables.css`
+5. **常量**：品类/季节等枚举默认值在 `src/utils/constants.ts`，可通过字典管理页面动态修改
