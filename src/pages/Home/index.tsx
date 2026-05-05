@@ -4,7 +4,7 @@ import { useClothesList } from '../../hooks/useClothes'
 import WashBatchCard from '../../components/WashBatchCard'
 import { fetchRecentWashBatches } from '../../services/washService'
 import type { WashBatch } from '../../types'
-import { formatCurrency } from '../../utils/dateUtils'
+import { formatCurrency, formatDate } from '../../utils/dateUtils'
 import './index.css'
 
 export default function HomePage() {
@@ -25,6 +25,8 @@ export default function HomePage() {
       totalValue,
     }
   }, [clothes])
+
+  const [expandedUnwashed, setExpandedUnwashed] = useState(false)
 
   const reminders = useMemo(() => {
     const now = new Date()
@@ -111,18 +113,42 @@ export default function HomePage() {
             </div>
           )}
           {reminders.unwashedClothes.length > 0 && (
-            <div className="home-alert home-alert--info">
-              <div className="home-alert__title">久未清洗 ({reminders.unwashedClothes.length} 件)</div>
-              <div className="home-alert__list">
-                {reminders.unwashedClothes.slice(0, 3).map((c) => (
-                  <span key={c.id} className="home-alert__tag" onClick={() => navigate(`/clothes/${c.id}`)}>
-                    {c.name}
-                  </span>
-                ))}
-                {reminders.unwashedClothes.length > 3 && (
-                  <span className="home-alert__more">等 {reminders.unwashedClothes.length} 件</span>
-                )}
-              </div>
+            <div className={`home-alert home-alert--info home-alert--collapsible${expandedUnwashed ? ' is-expanded' : ''}`}>
+              <button
+                type="button"
+                className="home-alert__header"
+                aria-expanded={expandedUnwashed}
+                onClick={() => setExpandedUnwashed((prev) => !prev)}
+              >
+                <span className="home-alert__title">久未清洗 ({reminders.unwashedClothes.length} 件)</span>
+                <span className="home-alert__toggle">{expandedUnwashed ? '收起详情' : '查看详情'}</span>
+              </button>
+
+              {!expandedUnwashed && (
+                <div className="home-alert__list">
+                  {reminders.unwashedClothes.slice(0, 3).map((c) => (
+                    <span key={c.id} className="home-alert__tag" onClick={() => navigate(`/clothes/${c.id}`)}>
+                      {c.name}
+                    </span>
+                  ))}
+                  {reminders.unwashedClothes.length > 3 && (
+                    <span className="home-alert__more">等 {reminders.unwashedClothes.length} 件</span>
+                  )}
+                </div>
+              )}
+
+              {expandedUnwashed && (
+                <div className="home-alert__details">
+                  {reminders.unwashedClothes.map((c) => (
+                    <div key={c.id} className="home-alert__detail-item" onClick={() => navigate(`/clothes/${c.id}`)}>
+                      <span className="home-alert__detail-name">{c.name}</span>
+                      <span className="home-alert__detail-meta">
+                        穿搭 {c.wearCount ?? 0} 次 · 最后穿搭 {c.lastWornDate ? formatDate(c.lastWornDate) : '未记录'} · 上次清洗 {c.lastWashDate ? formatDate(c.lastWashDate) : '未记录'}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>

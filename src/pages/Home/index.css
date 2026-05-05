@@ -207,3 +207,51 @@
   font-size: 12px;
   color: #999;
 }
+
+.home-alert--collapsible {
+  position: relative;
+}
+
+.home-alert__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.home-alert__toggle {
+  font-size: 12px;
+  color: #5B8C5A;
+}
+
+.home-alert__details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-alert__detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.home-alert__detail-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.home-alert__detail-meta {
+  font-size: 12px;
+  color: #666;
+}
