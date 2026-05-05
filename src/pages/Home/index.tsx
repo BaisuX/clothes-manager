@@ -33,29 +33,6 @@ export default function HomePage() {
 
   const [expandedUnwashed, setExpandedUnwashed] = useState(false)
 
-  const reminders = useMemo(() => {
-    const now = new Date()
-    const idleThreshold = 90
-    const washThreshold = 7
-
-    const idleClothes = clothes.filter((c) => {
-      if (c.status !== 'active') return false
-      if (!c.lastWornDate) return false
-      const daysSince = Math.floor((now.getTime() - new Date(c.lastWornDate).getTime()) / (1000 * 60 * 60 * 24))
-      return daysSince >= idleThreshold
-    })
-
-    const unwashedClothes = clothes.filter((c) => {
-      if (c.status !== 'active') return false
-      if (c.wearCount === 0) return false
-      if (!c.lastWashDate) return true
-      const daysSince = Math.floor((now.getTime() - new Date(c.lastWashDate).getTime()) / (1000 * 60 * 60 * 24))
-      return daysSince >= washThreshold
-    })
-
-    return { idleClothes, unwashedClothes }
-  }, [clothes])
-
   const clothStats = useMemo(() => {
     const stats: Record<string, { wearCount: number; lastWornDate: string; lastWashDate: string }> = {}
     for (const c of clothes) {
@@ -69,8 +46,33 @@ export default function HomePage() {
         .sort((a, b) => b.localeCompare(a))[0] || ''
       stats[c.id] = { wearCount: outfits.length, lastWornDate, lastWashDate }
     }
-    return stats
+  return stats
   }, [clothes, allOutfits, allWashes])
+
+  const reminders = useMemo(() => {
+    const now = new Date()
+    const idleThreshold = 90
+    const washThreshold = 7
+
+    const idleClothes = clothes.filter((c) => {
+      if (c.status !== 'active') return false
+      const lastWorn = clothStats[c.id]?.lastWornDate
+      if (!lastWorn) return false
+      const daysSince = Math.floor((now.getTime() - new Date(lastWorn).getTime()) / (1000 * 60 * 60 * 24))
+      return daysSince >= idleThreshold
+    })
+
+    const unwashedClothes = clothes.filter((c) => {
+      if (c.status !== 'active') return false
+      const stat = clothStats[c.id]
+      if (!stat || stat.wearCount === 0) return false
+      if (!stat.lastWashDate) return true
+      const daysSince = Math.floor((now.getTime() - new Date(stat.lastWashDate).getTime()) / (1000 * 60 * 60 * 24))
+      return daysSince >= washThreshold
+    })
+
+    return { idleClothes, unwashedClothes }
+  }, [clothes, clothStats])
 
   const getClothNames = (ids: string[]) => {
     return ids
