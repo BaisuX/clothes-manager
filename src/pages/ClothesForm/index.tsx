@@ -1,11 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useClothesDetail, useSaveClothes, useDeleteClothes } from '../../hooks/useClothes'
 import { useDictionary } from '../../contexts/DictionaryContext'
 import type { ClothesFormData, WashRequirement } from '../../types'
 import { validateClothesForm, type ValidationErrors } from '../../utils/validators'
 import { todayStr } from '../../utils/dateUtils'
-import { uploadImage, deleteImage, isStorageUrl } from '../../services/imageService'
+import { uploadBlob, compressImage, deleteImage, isStorageUrl } from '../../services/imageService'
+import ImageCrop from '../../components/ImageCrop'
 import { generateId } from '../../utils/id'
 import './index.css'
 
@@ -29,6 +30,12 @@ const emptyForm: ClothesFormData = {
   status: 'active',
 }
 
+interface CropState {
+  file: File
+  objectUrl: string
+  remaining: File[]
+}
+
 export default function ClothesFormPage() {
   const { id } = useParams<{ id: string }>()
   const { clothes } = useClothesDetail(id)
@@ -41,6 +48,8 @@ export default function ClothesFormPage() {
   const [errors, setErrors] = useState<ValidationErrors>({})
   const [deleteConfirm, setDeleteConfirm] = useState(false)
   const [uploading, setUploading] = useState(false)
+  const [cropState, setCropState] = useState<CropState | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const clothesId = id || generateId()
 
@@ -89,23 +98,71 @@ export default function ClothesFormPage() {
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
-    if (!files) return
+    if (!files || files.length === 0) return
 
     const remaining = 5 - form.images.length
     if (remaining <= 0) return
 
+    const fileList = Array.from(files).slice(0, remaining)
+    const firstFile = fileList[0]
+    const restFiles = fileList.slice(1)
+
+    setCropState({
+      file: firstFile,
+      objectUrl: URL.createObjectURL(firstFile),
+      remaining: restFiles,
+    })
+
+    if (fileInputRef.current) fileInputRef.current.value = ''
+  }
+
+  const handleCropConfirm = async (blob: Blob) => {
+    if (!cropState) return
     setUploading(true)
     try {
-      const uploadPromises: Promise<string>[] = []
-      for (let i = 0; i < Math.min(files.length, remaining); i++) {
-        uploadPromises.push(uploadImage(files[i], clothesId))
-      }
-      const urls = await Promise.all(uploadPromises)
-      setForm((prev) => ({ ...prev, images: [...prev.images, ...urls] }))
+      const url = await uploadBlob(blob, clothesId)
+      setForm((prev) => ({ ...prev, images: [...prev.images, url] }))
+      processNextFile()
     } catch (err) {
       console.error('图片上传失败:', err)
       setErrors({ _form: '图片上传失败，请重试' })
-    } finally {
+      setUploading(false)
+    }
+  }
+
+  const handleCropUseOriginal = async () => {
+    if (!cropState) return
+    setUploading(true)
+    try {
+      const blob = await compressImage(cropState.file)
+      const url = await uploadBlob(blob, clothesId)
+      setForm((prev) => ({ ...prev, images: [...prev.images, url] }))
+      processNextFile()
+    } catch (err) {
+      console.error('图片上传失败:', err)
+      setErrors({ _form: '图片上传失败，请重试' })
+      setUploading(false)
+    }
+  }
+
+  const handleCropCancel = () => {
+    if (cropState?.objectUrl) URL.revokeObjectURL(cropState.objectUrl)
+    setCropState(null)
+    setUploading(false)
+  }
+
+  const processNextFile = () => {
+    if (cropState?.objectUrl) URL.revokeObjectURL(cropState.objectUrl)
+    const next = cropState?.remaining
+    if (next && next.length > 0) {
+      const file = next[0]
+      setCropState({
+        file,
+        objectUrl: URL.createObjectURL(file),
+        remaining: next.slice(1),
+      })
+    } else {
+      setCropState(null)
       setUploading(false)
     }
   }
@@ -171,7 +228,7 @@ export default function ClothesFormPage() {
           ))}
           {form.images.length < 5 && (
             <label className={`form-image-upload ${uploading ? 'form-image-upload--loading' : ''}`}>
-              <input type="file" accept="image/*" multiple onChange={handleImageUpload} hidden disabled={uploading} />
+              <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handleImageUpload} hidden disabled={uploading} />
               <span>{uploading ? '...' : '+'}</span>
             </label>
           )}
@@ -403,6 +460,15 @@ export default function ClothesFormPage() {
           </>
         )}
       </div>
+
+      {cropState && (
+        <ImageCrop
+          imageSrc={cropState.objectUrl}
+          onConfirm={handleCropConfirm}
+          onUseOriginal={handleCropUseOriginal}
+          onCancel={handleCropCancel}
+        />
+      )}
 
       <div className="form-bottom-space" />
     </div>
