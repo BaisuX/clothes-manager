@@ -102,7 +102,7 @@ export type BarStat = {
   color?: string
 }
 
-export type DictionaryType = 'categories' | 'materials' | 'colors' | 'seasons' | 'thicknessOptions' | 'washRequirements' | 'washMethods' | 'storageLocations' | 'purchaseSources'
+export type DictionaryType = 'categories' | 'materials' | 'colors' | 'seasons' | 'thicknessOptions' | 'washRequirements' | 'washMethods' | 'storageLocations' | 'purchaseSources' | 'userSettings'
 
 export interface DictionaryItem {
   id: DictionaryType
@@ -185,4 +185,16 @@ export interface ExportData {
   outfits: Outfit[]
   outfitSets: OutfitSet[]
   dictionaries: DictionaryItem[]
+}
+
+export type ReminderSettings = {
+  idleDaysThreshold: number
+  washReminderDays: number
+  wearCountReminder: number
+}
+
+export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
+  idleDaysThreshold: 90,
+  washReminderDays: 7,
+  wearCountReminder: 3,
 }

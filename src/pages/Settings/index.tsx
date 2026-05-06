@@ -5,7 +5,9 @@ import { saveDictionary } from '../../services/dictionaryService'
 import type { DictionaryType } from '../../types'
 import './index.css'
 
-const DICT_GROUPS: { key: DictionaryType; label: string }[] = [
+type StringDictionaryKey = Exclude<DictionaryType, 'userSettings'>
+
+const DICT_GROUPS: { key: StringDictionaryKey; label: string }[] = [
   { key: 'categories', label: '品类' },
   { key: 'materials', label: '材质' },
   { key: 'colors', label: '颜色' },
@@ -20,12 +22,12 @@ const DICT_GROUPS: { key: DictionaryType; label: string }[] = [
 export default function SettingsPage() {
   const { dictionaries, refresh } = useDictionary()
   const navigate = useNavigate()
-  const [editing, setEditing] = useState<DictionaryType | null>(null)
+  const [editing, setEditing] = useState<StringDictionaryKey | null>(null)
   const [draft, setDraft] = useState<string[]>([])
   const [newItem, setNewItem] = useState('')
   const [saving, setSaving] = useState(false)
 
-  const startEdit = (key: DictionaryType) => {
+  const startEdit = (key: StringDictionaryKey) => {
     setEditing(key)
     setDraft([...dictionaries[key]])
     setNewItem('')

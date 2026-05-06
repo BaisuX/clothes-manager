@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import type { ReactNode } from 'react'
-import type { ClothesCategory, Season, Thickness, WashRequirement, WashMethod } from '../types'
+import type { ClothesCategory, Season, Thickness, WashRequirement, WashMethod, ReminderSettings } from '../types'
+import { DEFAULT_REMINDER_SETTINGS } from '../types'
 import { fetchAllDictionaries } from '../services/dictionaryService'
 
 const DEFAULT_CATEGORIES: ClothesCategory[] = ['上衣', '裤子', '裙子', '外套', '内衣', '配饰', '鞋', '其他']
@@ -24,6 +25,7 @@ type DictionaryState = {
   washMethods: WashMethod[]
   storageLocations: string[]
   purchaseSources: string[]
+  reminderSettings: ReminderSettings
 }
 
 const defaultState: DictionaryState = {
@@ -36,6 +38,7 @@ const defaultState: DictionaryState = {
   washMethods: DEFAULT_WASH_METHODS,
   storageLocations: DEFAULT_STORAGE_LOCATIONS,
   purchaseSources: DEFAULT_PURCHASE_SOURCES,
+  reminderSettings: DEFAULT_REMINDER_SETTINGS,
 }
 
 type DictionaryContextType = {
@@ -49,6 +52,15 @@ const DictionaryContext = createContext<DictionaryContextType>({
   loading: false,
   refresh: async () => {},
 })
+
+function parseReminderSettings(items: string[] | undefined): ReminderSettings {
+  if (!items || items.length === 0) return DEFAULT_REMINDER_SETTINGS
+  try {
+    return JSON.parse(items[0]) as ReminderSettings
+  } catch {
+    return DEFAULT_REMINDER_SETTINGS
+  }
+}
 
 export function DictionaryProvider({ children }: { children: ReactNode }) {
   const [dictionaries, setDictionaries] = useState<DictionaryState>(defaultState)
@@ -68,6 +80,7 @@ export function DictionaryProvider({ children }: { children: ReactNode }) {
         washMethods: (map.get('washMethods') as WashMethod[]) || DEFAULT_WASH_METHODS,
         storageLocations: map.get('storageLocations') || DEFAULT_STORAGE_LOCATIONS,
         purchaseSources: map.get('purchaseSources') || DEFAULT_PURCHASE_SOURCES,
+        reminderSettings: parseReminderSettings(map.get('userSettings') as string[] | undefined),
       })
     } catch {
       setDictionaries(defaultState)
