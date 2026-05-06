@@ -48,6 +48,7 @@ export default function MinePage() {
   }
 
   const menuItems = [
+    { icon: '🔔', label: '提醒设置', desc: '自定义闲置/清洗提醒阈值', path: '/reminders' },
     { icon: '📊', label: '数据统计看板', desc: '品类/季节/颜色分布、消费分析', path: '/stats' },
     { icon: '⚙️', label: '字典管理', desc: '自定义品类、材质、颜色等选项', path: '/settings' },
     { icon: '🔄', label: '图片迁移', desc: '旧 base64 图片迁移至 Supabase Storage', path: '/migrate' },
