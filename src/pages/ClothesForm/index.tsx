@@ -228,7 +228,7 @@ export default function ClothesFormPage() {
           ))}
           {form.images.length < 5 && (
             <label className={`form-image-upload ${uploading ? 'form-image-upload--loading' : ''}`}>
-              <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handleImageUpload} hidden disabled={uploading} />
+              <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handleImageUpload} hidden disabled={uploading || cropState !== null} />
               <span>{uploading ? '...' : '+'}</span>
             </label>
           )}
@@ -467,6 +467,7 @@ export default function ClothesFormPage() {
           onConfirm={handleCropConfirm}
           onUseOriginal={handleCropUseOriginal}
           onCancel={handleCropCancel}
+          uploading={uploading}
         />
       )}
 

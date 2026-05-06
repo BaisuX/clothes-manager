@@ -23,12 +23,13 @@ interface ImageCropProps {
   onConfirm: (blob: Blob) => void
   onUseOriginal: () => void
   onCancel: () => void
+  uploading?: boolean
 }
 
 const HANDLE_SIZE = 12
 const MIN_SELECTION = 30
 
-export default function ImageCrop({ imageSrc, onConfirm, onUseOriginal, onCancel }: ImageCropProps) {
+export default function ImageCrop({ imageSrc, onConfirm, onUseOriginal, onCancel, uploading }: ImageCropProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const imgRef = useRef<HTMLImageElement | null>(null)
@@ -354,11 +355,11 @@ export default function ImageCrop({ imageSrc, onConfirm, onUseOriginal, onCancel
         <button
           className="image-crop-confirm"
           onClick={handleConfirm}
-          disabled={!hasValidSelection || cropping}
+          disabled={!hasValidSelection || cropping || uploading}
         >
-          {cropping ? '裁剪中...' : '确认裁剪'}
+          {cropping || uploading ? '处理中...' : '确认裁剪'}
         </button>
-        <button className="image-crop-original" onClick={onUseOriginal}>
+        <button className="image-crop-original" onClick={onUseOriginal} disabled={uploading}>
           使用原图
         </button>
       </div>

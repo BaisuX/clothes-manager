@@ -76,6 +76,10 @@
   cursor: pointer;
 }
 
+.image-crop-original:disabled {
+  opacity: 0.4;
+}
+
 .image-crop-error {
   font-size: 13px;
   color: #e07a5f;
