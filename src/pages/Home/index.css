@@ -179,6 +179,11 @@
   background: #f0f6ff;
 }
 
+.home-alert--wear {
+  border-left-color: #5B8C5A;
+  background: #f0f7f0;
+}
+
 .home-alert__title {
   font-size: 14px;
   font-weight: 600;

@@ -6,6 +6,8 @@ import { fetchRecentWashBatches, fetchAllWashBatches } from '../../services/wash
 import { fetchAllOutfits } from '../../services/outfitService'
 import type { WashBatch, Outfit } from '../../types'
 import { formatCurrency, formatDate } from '../../utils/dateUtils'
+import { useDictionary } from '../../contexts/DictionaryContext'
+import { DEFAULT_REMINDER_SETTINGS } from '../../types'
 import './index.css'
 
 export default function HomePage() {
@@ -14,6 +16,8 @@ export default function HomePage() {
   const [allWashes, setAllWashes] = useState<WashBatch[]>([])
   const [allOutfits, setAllOutfits] = useState<Outfit[]>([])
   const navigate = useNavigate()
+  const { dictionaries } = useDictionary()
+  const settings = dictionaries.reminderSettings || DEFAULT_REMINDER_SETTINGS
 
   useEffect(() => {
     reload()
@@ -34,7 +38,7 @@ export default function HomePage() {
   const [expandedUnwashed, setExpandedUnwashed] = useState(false)
 
   const clothStats = useMemo(() => {
-    const stats: Record<string, { wearCount: number; lastWornDate: string; lastWashDate: string }> = {}
+    const stats: Record<string, { wearCount: number; lastWornDate: string; lastWashDate: string; wearsSinceLastWash: number }> = {}
     for (const c of clothes) {
       const outfits = allOutfits.filter((o) => o.clothesIds.includes(c.id))
       const washes = allWashes.filter((w) => w.clothesIds.includes(c.id))
@@ -44,35 +48,49 @@ export default function HomePage() {
       const lastWashDate = washes
         .map((w) => w.washDate)
         .sort((a, b) => b.localeCompare(a))[0] || ''
-      stats[c.id] = { wearCount: outfits.length, lastWornDate, lastWashDate }
+      const wearsSinceLastWash = lastWashDate
+        ? outfits.filter((o) => o.date > lastWashDate).length
+        : outfits.length
+      stats[c.id] = { wearCount: outfits.length, lastWornDate, lastWashDate, wearsSinceLastWash }
     }
-  return stats
+    return stats
   }, [clothes, allOutfits, allWashes])
 
   const reminders = useMemo(() => {
     const now = new Date()
-    const idleThreshold = 90
-    const washThreshold = 7
 
-    const idleClothes = clothes.filter((c) => {
-      if (c.status !== 'active') return false
-      const lastWorn = clothStats[c.id]?.lastWornDate
-      if (!lastWorn) return false
-      const daysSince = Math.floor((now.getTime() - new Date(lastWorn).getTime()) / (1000 * 60 * 60 * 24))
-      return daysSince >= idleThreshold
-    })
+    const idleClothes = settings.idleDaysThreshold > 0
+      ? clothes.filter((c) => {
+          if (c.status !== 'active') return false
+          const lastWorn = clothStats[c.id]?.lastWornDate
+          if (!lastWorn) return false
+          const daysSince = Math.floor((now.getTime() - new Date(lastWorn).getTime()) / (1000 * 60 * 60 * 24))
+          return daysSince >= settings.idleDaysThreshold
+        })
+      : []
 
-    const unwashedClothes = clothes.filter((c) => {
-      if (c.status !== 'active') return false
-      const stat = clothStats[c.id]
-      if (!stat || stat.wearCount === 0) return false
-      if (!stat.lastWashDate) return true
-      const daysSince = Math.floor((now.getTime() - new Date(stat.lastWashDate).getTime()) / (1000 * 60 * 60 * 24))
-      return daysSince >= washThreshold
-    })
+    const unwashedClothes = settings.washReminderDays > 0
+      ? clothes.filter((c) => {
+          if (c.status !== 'active') return false
+          const stat = clothStats[c.id]
+          if (!stat || stat.wearCount === 0) return false
+          if (!stat.lastWashDate) return true
+          const daysSince = Math.floor((now.getTime() - new Date(stat.lastWashDate).getTime()) / (1000 * 60 * 60 * 24))
+          return daysSince >= settings.washReminderDays
+        })
+      : []
 
-    return { idleClothes, unwashedClothes }
-  }, [clothes, clothStats])
+    const wearCountClothes = settings.wearCountReminder > 0
+      ? clothes.filter((c) => {
+          if (c.status !== 'active') return false
+          const stat = clothStats[c.id]
+          if (!stat) return false
+          return stat.wearsSinceLastWash >= settings.wearCountReminder
+        })
+      : []
+
+    return { idleClothes, unwashedClothes, wearCountClothes }
+  }, [clothes, clothStats, settings])
 
   const getClothNames = (ids: string[]) => {
     return ids
@@ -115,7 +133,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      {(reminders.idleClothes.length > 0 || reminders.unwashedClothes.length > 0) && (
+      {(reminders.idleClothes.length > 0 || reminders.unwashedClothes.length > 0 || reminders.wearCountClothes.length > 0) && (
         <div className="home-section">
           <div className="home-section__header">
             <span className="home-section__title">⚠️ 提醒</span>
@@ -175,6 +193,21 @@ export default function HomePage() {
                   })}
                 </div>
               )}
+            </div>
+          )}
+          {reminders.wearCountClothes.length > 0 && (
+            <div className="home-alert home-alert--wear">
+              <div className="home-alert__title">穿搭次数提醒 ({reminders.wearCountClothes.length} 件)</div>
+              <div className="home-alert__list">
+                {reminders.wearCountClothes.slice(0, 3).map((c) => (
+                  <span key={c.id} className="home-alert__tag" onClick={() => navigate(`/clothes/${c.id}`)}>
+                    {c.name}
+                  </span>
+                ))}
+                {reminders.wearCountClothes.length > 3 && (
+                  <span className="home-alert__more">等 {reminders.wearCountClothes.length} 件</span>
+                )}
+              </div>
             </div>
           )}
         </div>
