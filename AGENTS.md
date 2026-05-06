@@ -6,7 +6,7 @@
 - **Storage**: Supabase PostgreSQL (production), via `src/services/supabase.ts`
 - **Style**: Pure CSS + CSS Variables, mobile-first (max 430px), sage green `#5B8C5A` primary
 - **State**: Custom React hooks (`src/hooks/`) + Supabase direct queries
-- **Status**: V1.0 complete, V1.1-V1.4 pending (see README.md for roadmap)
+- **Status**: V1.0-V1.3.2 complete, V1.4 pending (see README.md for roadmap)
 
 ## Conventions
 

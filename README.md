@@ -41,6 +41,7 @@ clothes-manager/
 │   │   ├── dictionaryService.ts   # 字典数据 CRUD 操作
 │   │   ├── outfitService.ts       # 穿搭记录/套装 CRUD 操作
 │   │   ├── weatherService.ts      # 天气数据获取（wttr.in + IP 定位）
+│   │   ├── exportService.ts       # 数据导入导出
 │   │   └── imageService.ts        # 图片压缩 + Supabase Storage 上传/删除
 │   ├── hooks/
 │   │   ├── useClothes.ts          # 衣物数据 hooks
@@ -51,7 +52,7 @@ clothes-manager/
 │   │   ├── DictionaryContext.tsx   # 字典全局上下文
 │   │   └── WeatherContext.tsx     # 天气全局上下文
 │   ├── utils/
-│   │   ├── constants.ts           # 默认枚举常量
+│   │   ├── constants.ts           # 默认枚举常量 + WASH_LIFE_LIMITS + DISCARD_REASONS
 │   │   ├── dateUtils.ts           # 日期格式化工具
 │   │   ├── id.ts                  # UUID 生成
 │   │   ├── validators.ts          # 表单校验
@@ -61,21 +62,24 @@ clothes-manager/
 │   │   ├── ClothCard/             # 衣物卡片
 │   │   ├── FilterBar/             # 搜索 + 筛选栏
 │   │   ├── WashBatchCard/         # 清洗批次卡片
+│   │   ├── ImageCrop/             # 图片裁剪（Canvas 矩形框选）
 │   │   └── EmptyState/            # 空状态占位
 │   ├── pages/
-│   │   ├── Home/                  # 首页（天气卡片/统计/快捷操作/最近记录）
+│   │   ├── Home/                  # 首页（天气卡片/统计/提醒/快捷操作/最近记录）
 │   │   ├── ClothesList/           # 衣物列表（筛选/搜索）
-│   │   ├── ClothesDetail/         # 衣物详情（含清洗历史时间线）
-│   │   ├── ClothesForm/           # 衣物添加/编辑表单
+│   │   ├── ClothesDetail/         # 衣物详情（生命周期进度条/淘汰信息/清洗时间线）
+│   │   ├── ClothesForm/           # 衣物添加/编辑表单（含淘汰信息/裁剪上传/删除确认）
 │   │   ├── Outfits/               # 穿搭主页（天气/推荐/记录列表）
-│   │   ├── OutfitForm/            # 穿搭记录表单
+│   │   ├── OutfitForm/            # 穿搭记录/编辑表单
 │   │   ├── OutfitSets/            # 搭配套装列表
 │   │   ├── OutfitSetForm/         # 搭配套装表单
 │   │   ├── OutfitCalendar/        # 穿搭日历
 │   │   ├── WashList/              # 清洗记录列表
 │   │   ├── WashForm/              # 创建洗衣批次
-│   │   ├── Stats/                 # 数据统计看板
+│   │   ├── Stats/                 # 数据统计看板（含清洗寿命提醒）
 │   │   ├── Settings/              # 字典管理
+│   │   ├── Reminders/             # 提醒设置
+│   │   ├── Mine/                  # 我的（入口页）
 │   │   └── Migrate/               # 图片迁移工具
 │   └── styles/
 │       ├── variables.css           # CSS 变量（主题色）
@@ -97,9 +101,10 @@ clothes-manager/
 | `/clothes/:id/edit` | ClothesForm | 编辑衣物 |
 | `/wash` | WashList | 清洗记录列表 |
 | `/wash/new` | WashForm | 创建洗衣批次 |
-| `/mine` | Mine | 我的（入口：字典管理/统计看板/图片迁移） |
+| `/mine` | Mine | 我的（入口：字典管理/统计看板/提醒设置/图片迁移） |
 | `/stats` | Stats | 数据统计看板 |
 | `/settings` | Settings | 字典管理 |
+| `/reminders` | Reminders | 提醒设置 |
 | `/outfits` | Outfits | 穿搭记录 |
 | `/outfits/new` | OutfitForm | 记录穿搭 |
 | `/outfits/:id/edit` | OutfitForm | 编辑穿搭 |
@@ -160,10 +165,8 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 
 ## 待开发功能
 
-按 PRD 文档 V1.3-V1.4 及 §8 未来扩展方向规划：
+按 PRD 文档 V1.4 及 §8 未来扩展方向规划：
 
-- **V1.3**: 清洗提醒、闲置提醒、生命周期追踪、清洗寿命预测
-- **V1.3.1**: 清洗寿命预测、淘汰/转卖记录、衣物状态扩展（已捐赠/转卖）、实际使用成本 ✅
 - **V1.4**: 数据导入导出、多设备同步、PWA
 
 ## 已完成功能
