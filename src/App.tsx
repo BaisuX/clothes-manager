@@ -9,6 +9,7 @@ import WashFormPage from './pages/WashForm'
 import StatsPage from './pages/Stats'
 import SettingsPage from './pages/Settings'
 import MigratePage from './pages/Migrate'
+import RemindersPage from './pages/Reminders'
 import OutfitsPage from './pages/Outfits'
 import OutfitFormPage from './pages/OutfitForm'
 import OutfitSetsPage from './pages/OutfitSets'
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="/stats" element={<StatsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/migrate" element={<MigratePage />} />
+          <Route path="/reminders" element={<RemindersPage />} />
           <Route path="/outfits" element={<OutfitsPage />} />
           <Route path="/outfits/new" element={<OutfitFormPage />} />
           <Route path="/outfits/:id/edit" element={<OutfitFormPage />} />
