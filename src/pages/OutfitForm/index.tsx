@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useSearchParams, useParams } from 'react-router-dom'
-import { useSaveOutfit, useDeleteOutfit } from '../../hooks/useOutfit'
+import { useSaveOutfit, useDeleteOutfit, useOutfitDetail } from '../../hooks/useOutfit'
 import { useClothesList } from '../../hooks/useClothes'
 import { useOutfitSetList } from '../../hooks/useOutfitSet'
 import { useWeather } from '../../contexts/WeatherContext'
@@ -17,30 +17,50 @@ export default function OutfitFormPage() {
   const { id } = useParams<{ id: string }>()
   const [searchParams] = useSearchParams()
   const setId = searchParams.get('setId') || undefined
+  const dateParam = searchParams.get('date') || undefined
 
   const { clothes } = useClothesList()
   const { sets } = useOutfitSetList()
   const { weather } = useWeather()
   const { save, saving } = useSaveOutfit()
   const { remove, deleting } = useDeleteOutfit()
+  const { outfit: existingOutfit } = useOutfitDetail(id)
   const navigate = useNavigate()
 
   const outfitId = id || generateId()
+  const isEditing = !!id
 
   const [form, setForm] = useState<OutfitFormData>({
     clothesIds: [],
-    date: todayStr(),
+    date: dateParam || todayStr(),
     weather: weather || null,
     scene: '',
     image: '',
     notes: '',
   })
+  const [originalClothesIds, setOriginalClothesIds] = useState<string[]>([])
   const [search, setSearch] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [uploading, setUploading] = useState(false)
+  const formInitialized = useRef(false)
 
   useEffect(() => {
-    if (setId) {
+    if (isEditing && existingOutfit && !formInitialized.current) {
+      formInitialized.current = true
+      setForm({
+        clothesIds: existingOutfit.clothesIds,
+        date: existingOutfit.date,
+        weather: existingOutfit.weather,
+        scene: existingOutfit.scene,
+        image: existingOutfit.image,
+        notes: existingOutfit.notes,
+      })
+      setOriginalClothesIds(existingOutfit.clothesIds)
+    }
+  }, [isEditing, existingOutfit])
+
+  useEffect(() => {
+    if (!isEditing && setId) {
       const set = sets.find((s) => s.id === setId)
       if (set) {
         setForm((prev) => ({
@@ -50,13 +70,13 @@ export default function OutfitFormPage() {
         }))
       }
     }
-  }, [setId, sets])
+  }, [isEditing, setId, sets])
 
   useEffect(() => {
-    if (weather) {
+    if (!isEditing && weather) {
       setForm((prev) => ({ ...prev, weather }))
     }
-  }, [weather])
+  }, [isEditing, weather])
 
   const activeClothes = clothes.filter((c) => c.status === 'active' || c.status === 'idle')
 
@@ -109,7 +129,10 @@ export default function OutfitFormPage() {
 
     try {
       await save(form, outfitId)
-      for (const cid of form.clothesIds) {
+      const newClothesIds = isEditing
+        ? form.clothesIds.filter((cid) => !originalClothesIds.includes(cid))
+        : form.clothesIds
+      for (const cid of newClothesIds) {
         await incrementWearCount(cid, form.date)
       }
       navigate('/outfits')
@@ -133,7 +156,7 @@ export default function OutfitFormPage() {
     <div className="outfit-form-page">
       <div className="page-header">
         <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
-        <h1 className="page-title">记录穿搭</h1>
+        <h1 className="page-title">{isEditing ? '编辑穿搭' : '记录穿搭'}</h1>
         <div />
       </div>
 

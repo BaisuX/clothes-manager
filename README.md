@@ -102,6 +102,7 @@ clothes-manager/
 | `/settings` | Settings | 字典管理 |
 | `/outfits` | Outfits | 穿搭记录 |
 | `/outfits/new` | OutfitForm | 记录穿搭 |
+| `/outfits/:id/edit` | OutfitForm | 编辑穿搭 |
 | `/outfit-sets` | OutfitSets | 搭配套装列表 |
 | `/outfit-sets/new` | OutfitSetForm | 新建套装 |
 | `/outfit-calendar` | OutfitCalendar | 穿搭日历 |
@@ -151,6 +152,7 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 | V1.2.3 | ✅ 已完成 | 首页"久未清洗"提醒新增可展开详情：穿搭次数、最后穿搭时间、上次清洗时间 |
 | V1.2.4 | ✅ 已完成 | 图片裁剪上传（自由矩形框选 + 使用原图 + 逐张裁剪） |
 | V1.3.0 智能提醒 | ✅ 已完成 | 提醒阈值可配置、穿搭次数清洗提醒、提醒设置页 |
+| V1.3.2 穿搭编辑 | ✅ 已完成 | 穿搭记录可编辑回填、编辑入口、穿着次数修正、日期预填 |
 | V1.3.1 生命周期 | 🔜 待开始 | 清洗寿命预测、淘汰/转卖记录 |
 | V1.4 数据管理 | 🔜 待开始 | 导入导出、多设备同步、PWA |
 
@@ -209,6 +211,13 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 - [x] 提醒设置页（/reminders，支持自定义阈值和恢复默认）
 - [x] 首页提醒改造（三类提醒分区展示，阈值从配置读取）
 - [x] "我的"页新增提醒设置入口
+
+### V1.3.2 穿搭编辑
+- [x] 编辑模式表单回填已有穿搭数据（日期/场景/衣物/照片/备注/天气）
+- [x] 穿搭列表/今日穿搭/日历详情添加点击编辑入口
+- [x] 编辑保存时仅对新增衣物增加穿着次数（修复重复计算）
+- [x] 支持 ?date= 查询参数预填日期（日历"记录"按钮生效）
+- [x] 编辑模式标题显示"编辑穿搭"
 
 ## 后续开发指引
 

@@ -136,7 +136,7 @@ export default function OutfitCalendarPage() {
               <div className="outfit-calendar-detail__empty">当日无穿搭记录</div>
             ) : (
               selectedOutfits.map((outfit) => (
-                <div key={outfit.id} className="outfit-calendar-detail__card">
+                <div key={outfit.id} className="outfit-calendar-detail__card" onClick={() => navigate(`/outfits/${outfit.id}/edit`)}>
                   <div className="outfit-calendar-detail__clothes">
                     {outfit.clothesIds.map((cid) => {
                       const c = clothesMap.get(cid)
@@ -153,6 +153,7 @@ export default function OutfitCalendarPage() {
                     </div>
                   )}
                   {outfit.scene && <div className="outfit-calendar-detail__scene">{outfit.scene}</div>}
+                  <div className="outfit-calendar-detail__edit">点击编辑 ›</div>
                 </div>
               ))
             )}

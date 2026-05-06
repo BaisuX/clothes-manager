@@ -94,7 +94,7 @@ export default function OutfitsPage() {
           <div className="outfits-section">
             <h2 className="outfits-section__title">今日穿搭</h2>
             {todayOutfits.map((outfit) => (
-              <div key={outfit.id} className="outfits-today-card">
+              <div key={outfit.id} className="outfits-today-card" onClick={() => navigate(`/outfits/${outfit.id}/edit`)}>
                 <div className="outfits-today-card__clothes">
                   {outfit.clothesIds.map((cid) => {
                     const c = clothesMap.get(cid)
@@ -107,6 +107,7 @@ export default function OutfitsPage() {
                 </div>
                 {outfit.scene && <div className="outfits-today-card__scene">{outfit.scene}</div>}
                 {outfit.notes && <div className="outfits-today-card__notes">{outfit.notes}</div>}
+                <div className="outfits-today-card__edit">点击编辑 ›</div>
               </div>
             ))}
           </div>
@@ -122,7 +123,7 @@ export default function OutfitsPage() {
           ) : (
             <div className="outfits-history-list">
               {outfits.slice(0, 20).map((outfit) => (
-                <div key={outfit.id} className="outfits-history-item">
+                <div key={outfit.id} className="outfits-history-item" onClick={() => navigate(`/outfits/${outfit.id}/edit`)}>
                   <div className="outfits-history-item__date">{formatDate(outfit.date)}</div>
                   <div className="outfits-history-item__clothes">
                     {outfit.clothesIds.map((cid) => {
