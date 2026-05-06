@@ -21,6 +21,7 @@ export async function saveClothes(formData: ClothesFormData, clothesId: string):
     ...formData,
     id: clothesId,
     purchasePrice: formData.purchasePrice ? Number(formData.purchasePrice) : 0,
+    resalePrice: formData.resalePrice ? Number(formData.resalePrice) : 0,
     wearCount: existing?.wearCount || 0,
     lastWornDate: existing?.lastWornDate || '',
     lastWashDate: existing?.lastWashDate || '',

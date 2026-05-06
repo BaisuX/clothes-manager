@@ -134,6 +134,16 @@ CREATE POLICY "anon_all_outfits" ON outfits FOR ALL USING (true);
 CREATE POLICY "anon_all_outfitSets" ON "outfitSets" FOR ALL USING (true);
 ```
 
+### 2.1.3 生命周期模块字段（V1.3.1）
+
+在 Supabase Dashboard → **SQL Editor** 中执行：
+
+```sql
+ALTER TABLE clothes ADD COLUMN IF NOT EXISTS "discardDate" TEXT DEFAULT '';
+ALTER TABLE clothes ADD COLUMN IF NOT EXISTS "discardReason" TEXT DEFAULT '';
+ALTER TABLE clothes ADD COLUMN IF NOT EXISTS "resalePrice" NUMERIC DEFAULT 0;
+```
+
 ### 2.2 表说明
 
 #### clothes — 衣物表
@@ -157,10 +167,13 @@ CREATE POLICY "anon_all_outfitSets" ON "outfitSets" FOR ALL USING (true);
 | `storageLocation` | TEXT | 存放位置 |
 | `washRequirement` | TEXT | 洗涤要求：水洗/干洗/手洗/不可水洗 |
 | `notes` | TEXT | 备注 |
-| `status` | TEXT | 状态：active/idle/discarded |
+| `status` | TEXT | 状态：active/idle/discarded/donated |
 | `wearCount` | INTEGER | 穿搭次数 |
 | `lastWornDate` | TEXT | 最后穿搭日期 |
 | `lastWashDate` | TEXT | 最后清洗日期 |
+| `discardDate` | TEXT | 淘汰/转卖日期 |
+| `discardReason` | TEXT | 淘汰原因：磨损/过时/不合身/不喜欢/其他 |
+| `resalePrice` | NUMERIC | 转卖价格（0 表示未转卖） |
 | `createdAt` | TEXT NOT NULL | 创建时间 ISO 字符串 |
 | `updatedAt` | TEXT NOT NULL | 更新时间 ISO 字符串 |
 

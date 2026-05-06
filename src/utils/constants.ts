@@ -18,7 +18,16 @@ export const STATUS_OPTIONS: { value: ClothesStatus; label: string }[] = [
   { value: 'active', label: '使用中' },
   { value: 'idle', label: '闲置' },
   { value: 'discarded', label: '已淘汰' },
+  { value: 'donated', label: '已捐赠/转卖' },
 ]
+
+export const DISCARD_REASONS = ['磨损', '过时', '不合身', '不喜欢', '其他']
+
+export const WASH_LIFE_LIMITS: Record<string, number> = {
+  '棉': 50, '麻': 40, '丝': 20, '羊毛': 30,
+  '涤纶': 60, '锦纶': 60, '羊绒': 15, '皮革': 10,
+  '牛仔': 50, '雪纺': 25, '莫代尔': 40, '氨纶': 50,
+}
 
 export const CATEGORY_ICONS: Record<ClothesCategory, string> = {
   '上衣': '👕',

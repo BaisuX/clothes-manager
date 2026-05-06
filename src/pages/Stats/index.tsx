@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useClothesList } from '../../hooks/useClothes'
 import { useWashBatches } from '../../hooks/useWash'
 import { useDictionary } from '../../contexts/DictionaryContext'
-import { CATEGORY_ICONS } from '../../utils/constants'
+import { CATEGORY_ICONS, WASH_LIFE_LIMITS } from '../../utils/constants'
 import { formatCurrency } from '../../utils/dateUtils'
 import type { BarStat } from '../../types'
 import './index.css'
@@ -20,8 +20,9 @@ export default function StatsPage() {
     const active = clothes.filter((c) => c.status === 'active')
     const idle = clothes.filter((c) => c.status === 'idle')
     const discarded = clothes.filter((c) => c.status === 'discarded')
+    const donated = clothes.filter((c) => c.status === 'donated')
     const totalValue = clothes.reduce((sum, c) => sum + c.purchasePrice, 0)
-    return { total: clothes.length, active: active.length, idle: idle.length, discarded: discarded.length, totalValue }
+    return { total: clothes.length, active: active.length, idle: idle.length, discarded: discarded.length, donated: donated.length, totalValue }
   }, [clothes])
 
   const categoryStats = useMemo(() => {
@@ -89,14 +90,15 @@ export default function StatsPage() {
   }, [clothes, dictionaries.categories])
 
   const valueByStatus = useMemo(() => {
-    const groups = { active: 0, idle: 0, discarded: 0 }
+    const groups: Record<string, number> = { active: 0, idle: 0, discarded: 0, donated: 0 }
     for (const c of clothes) {
-      groups[c.status] += c.purchasePrice
+      groups[c.status] = (groups[c.status] || 0) + c.purchasePrice
     }
     return [
       { label: '使用中', count: groups.active, color: '#5B8C5A' },
       { label: '闲置', count: groups.idle, color: '#f0a030' },
       { label: '已淘汰', count: groups.discarded, color: '#999' },
+      { label: '已捐赠/转卖', count: groups.donated, color: '#4a90d9' },
     ].filter((s) => s.count > 0)
   }, [clothes])
 
@@ -148,6 +150,10 @@ export default function StatsPage() {
               <div className="stats-overview__item">
                 <div className="stats-overview__value stats-overview__value--muted">{overview.discarded}</div>
                 <div className="stats-overview__label">已淘汰</div>
+              </div>
+              <div className="stats-overview__item">
+                <div className="stats-overview__value stats-overview__value--info">{overview.donated}</div>
+                <div className="stats-overview__label">已捐赠/转卖</div>
               </div>
             </div>
             <div className="stats-overview__total">
@@ -281,6 +287,55 @@ export default function StatsPage() {
                       />
                     </div>
                     <span className="stats-bar-count">{formatCurrency(c.costPerWear)}/次</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )
+        })()}
+
+        {(() => {
+          const washCountMap = new Map<string, number>()
+          for (const b of batches) {
+            for (const cid of b.clothesIds) {
+              washCountMap.set(cid, (washCountMap.get(cid) || 0) + 1)
+            }
+          }
+          const lifeClothes = clothes
+            .filter((c) => c.status === 'active' || c.status === 'idle')
+            .map((c) => {
+              const limits = c.materials
+                .map((m) => WASH_LIFE_LIMITS[m])
+                .filter((l): l is number => l !== undefined)
+              if (limits.length === 0) return null
+              const limit = Math.min(...limits)
+              const current = washCountMap.get(c.id) || 0
+              const percent = Math.min((current / limit) * 100, 100)
+              return { ...c, washLifeLimit: limit, washLifeCurrent: current, washLifePercent: percent }
+            })
+            .filter((c): c is NonNullable<typeof c> => c !== null && c.washLifePercent >= 60)
+            .sort((a, b) => b.washLifePercent - a.washLifePercent)
+            .slice(0, 10)
+          if (lifeClothes.length === 0) return null
+          return (
+            <div className="stats-section">
+              <h2 className="stats-section__title">清洗寿命提醒 TOP 10</h2>
+              <div className="stats-bars">
+                {lifeClothes.map((c) => (
+                  <div key={c.id} className="stats-bar-row">
+                    <span className="stats-bar-label">{c.name}</span>
+                    <div className="stats-bar-track">
+                      <div
+                        className="stats-bar-fill"
+                        style={{
+                          width: `${c.washLifePercent}%`,
+                          backgroundColor: c.washLifePercent >= 100 ? '#e07a5f' : c.washLifePercent >= 80 ? '#f0a030' : '#5B8C5A',
+                        }}
+                      />
+                    </div>
+                    <span className="stats-bar-count" style={{ color: c.washLifePercent >= 100 ? '#e07a5f' : c.washLifePercent >= 80 ? '#f0a030' : '#666' }}>
+                      {c.washLifeCurrent}/{c.washLifeLimit}
+                    </span>
                   </div>
                 ))}
               </div>

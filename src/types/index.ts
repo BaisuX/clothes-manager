@@ -20,6 +20,9 @@ export interface Clothes {
   wearCount: number
   lastWornDate: string
   lastWashDate: string
+  discardDate: string
+  discardReason: string
+  resalePrice: number
   createdAt: string
   updatedAt: string
 }
@@ -40,7 +43,7 @@ export type Thickness = '' | '薄' | '适中' | '厚' | '加厚'
 
 export type WashRequirement = '' | '水洗' | '干洗' | '手洗' | '不可水洗'
 
-export type ClothesStatus = 'active' | 'idle' | 'discarded'
+export type ClothesStatus = 'active' | 'idle' | 'discarded' | 'donated'
 
 export type WashMethod = '机洗' | '手洗' | '干洗'
 
@@ -76,6 +79,9 @@ export interface ClothesFormData {
   washRequirement: WashRequirement
   notes: string
   status: ClothesStatus
+  discardDate: string
+  discardReason: string
+  resalePrice: string
 }
 
 export interface WashBatchFormData {

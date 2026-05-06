@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { useClothesDetail } from '../../hooks/useClothes'
-import { CATEGORY_ICONS, STATUS_OPTIONS } from '../../utils/constants'
+import { CATEGORY_ICONS, STATUS_OPTIONS, WASH_LIFE_LIMITS } from '../../utils/constants'
 import { formatDate, formatCurrency, formatDateRelative } from '../../utils/dateUtils'
 import { useEffect, useState, useMemo } from 'react'
 import type { WashBatch } from '../../types'
@@ -34,6 +34,26 @@ export default function ClothesDetailPage() {
     if (!clothes?.purchasePrice || !clothes.wearCount) return null
     return clothes.purchasePrice / clothes.wearCount
   }, [clothes?.purchasePrice, clothes?.wearCount])
+
+  const actualCostPerWear = useMemo(() => {
+    if (!clothes?.purchasePrice || !clothes.wearCount) return null
+    const resale = clothes.resalePrice || 0
+    const netCost = clothes.purchasePrice - resale
+    if (netCost <= 0) return 0
+    return netCost / clothes.wearCount
+  }, [clothes?.purchasePrice, clothes?.wearCount, clothes?.resalePrice])
+
+  const washLifeInfo = useMemo(() => {
+    if (!clothes || washHistory.length === 0) return null
+    const limits = clothes.materials
+      .map((m) => WASH_LIFE_LIMITS[m])
+      .filter((l): l is number => l !== undefined)
+    if (limits.length === 0) return null
+    const limit = Math.min(...limits)
+    const current = washHistory.length
+    const percent = Math.min((current / limit) * 100, 100)
+    return { limit, current, percent }
+  }, [clothes, washHistory.length])
 
   if (loading || !clothes) {
     return (
@@ -209,8 +229,63 @@ export default function ClothesDetailPage() {
                   <span className="detail-value detail-value--price">{formatCurrency(costPerWear)}</span>
                 </div>
               )}
+              {actualCostPerWear !== null && (clothes.resalePrice > 0 || clothes.status === 'donated') && (
+                <div className="detail-item">
+                  <span className="detail-label">实际使用成本</span>
+                  <span className="detail-value detail-value--price">{actualCostPerWear === 0 ? '已回本' : formatCurrency(actualCostPerWear)}</span>
+                </div>
+              )}
             </div>
+
+            {washLifeInfo && (
+              <div className="detail-life-bar">
+                <div className="detail-life-bar__header">
+                  <span className="detail-life-bar__label">清洗寿命</span>
+                  <span className={`detail-life-bar__ratio ${washLifeInfo.percent >= 100 ? 'detail-life-bar__ratio--danger' : washLifeInfo.percent >= 80 ? 'detail-life-bar__ratio--warn' : ''}`}>
+                    {washLifeInfo.current} / {washLifeInfo.limit} 次
+                  </span>
+                </div>
+                <div className="detail-life-bar__track">
+                  <div
+                    className={`detail-life-bar__fill ${washLifeInfo.percent >= 100 ? 'detail-life-bar__fill--danger' : washLifeInfo.percent >= 80 ? 'detail-life-bar__fill--warn' : ''}`}
+                    style={{ width: `${washLifeInfo.percent}%` }}
+                  />
+                </div>
+                {washLifeInfo.percent >= 100 && (
+                  <div className="detail-life-bar__hint detail-life-bar__hint--danger">已超过建议清洗上限，建议关注衣物状态</div>
+                )}
+                {washLifeInfo.percent >= 80 && washLifeInfo.percent < 100 && (
+                  <div className="detail-life-bar__hint detail-life-bar__hint--warn">接近建议清洗上限</div>
+                )}
+              </div>
+            )}
           </div>
+
+          {(clothes.discardDate || clothes.discardReason) && (
+            <div className="detail-section">
+              <div className="detail-section-title">淘汰/转卖信息</div>
+              <div className="detail-grid">
+                {clothes.discardDate && (
+                  <div className="detail-item">
+                    <span className="detail-label">日期</span>
+                    <span className="detail-value">{formatDate(clothes.discardDate)}</span>
+                  </div>
+                )}
+                {clothes.discardReason && (
+                  <div className="detail-item">
+                    <span className="detail-label">原因</span>
+                    <span className="detail-value">{clothes.discardReason}</span>
+                  </div>
+                )}
+                {clothes.resalePrice > 0 && (
+                  <div className="detail-item">
+                    <span className="detail-label">转卖价格</span>
+                    <span className="detail-value detail-value--price">{formatCurrency(clothes.resalePrice)}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

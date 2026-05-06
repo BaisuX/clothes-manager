@@ -68,7 +68,7 @@ export default function MigratePage() {
       }
 
       try {
-        await saveClothes({ ...cloth, images: newImages, purchasePrice: String(cloth.purchasePrice) }, cloth.id)
+        await saveClothes({ ...cloth, images: newImages, purchasePrice: String(cloth.purchasePrice), resalePrice: String(cloth.resalePrice || '') }, cloth.id)
         migrated++
         setMigratedCount(migrated)
         appendLog(`  ✅ 衣物保存成功`)

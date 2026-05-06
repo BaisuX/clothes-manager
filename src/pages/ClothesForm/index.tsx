@@ -6,6 +6,7 @@ import type { ClothesFormData, WashRequirement } from '../../types'
 import { validateClothesForm, type ValidationErrors } from '../../utils/validators'
 import { todayStr } from '../../utils/dateUtils'
 import { uploadBlob, compressImage, deleteImage, isStorageUrl } from '../../services/imageService'
+import { DISCARD_REASONS } from '../../utils/constants'
 import ImageCrop from '../../components/ImageCrop'
 import { generateId } from '../../utils/id'
 import './index.css'
@@ -28,6 +29,9 @@ const emptyForm: ClothesFormData = {
   washRequirement: '',
   notes: '',
   status: 'active',
+  discardDate: '',
+  discardReason: '',
+  resalePrice: '',
 }
 
 interface CropState {
@@ -73,6 +77,9 @@ export default function ClothesFormPage() {
         washRequirement: clothes.washRequirement,
         notes: clothes.notes,
         status: clothes.status,
+        discardDate: clothes.discardDate || '',
+        discardReason: clothes.discardReason || '',
+        resalePrice: clothes.resalePrice ? String(clothes.resalePrice) : '',
       })
     }
   }, [id, clothes])
@@ -418,17 +425,67 @@ export default function ClothesFormPage() {
       <div className="form-section">
         <label className="form-label">状态</label>
         <div className="form-chips">
-          {(['active', 'idle', 'discarded'] as const).map((s) => (
+          {(['active', 'idle', 'discarded', 'donated'] as const).map((s) => (
             <span
               key={s}
               className={`form-chip ${form.status === s ? 'form-chip--active' : ''}`}
-              onClick={() => update('status', s)}
+              onClick={() => {
+                update('status', s)
+                if (s !== 'discarded' && s !== 'donated') {
+                  update('discardDate', '')
+                  update('discardReason', '')
+                  update('resalePrice', '')
+                }
+              }}
             >
-              {s === 'active' ? '使用中' : s === 'idle' ? '闲置' : '已淘汰'}
+              {s === 'active' ? '使用中' : s === 'idle' ? '闲置' : s === 'discarded' ? '已淘汰' : '已捐赠/转卖'}
             </span>
           ))}
         </div>
       </div>
+
+      {(form.status === 'discarded' || form.status === 'donated') && (
+        <div className="form-discard-section">
+          <div className="form-section">
+            <label className="form-label">淘汰/转卖日期</label>
+            <input
+              type="date"
+              className="form-input"
+              value={form.discardDate}
+              onChange={(e) => update('discardDate', e.target.value)}
+              max={todayStr()}
+            />
+          </div>
+          <div className="form-section">
+            <label className="form-label">原因</label>
+            <div className="form-chips form-chips--small">
+              {DISCARD_REASONS.map((r) => (
+                <span
+                  key={r}
+                  className={`form-chip form-chip--small ${form.discardReason === r ? 'form-chip--active' : ''}`}
+                  onClick={() => update('discardReason', form.discardReason === r ? '' : r)}
+                >
+                  {r}
+                </span>
+              ))}
+            </div>
+          </div>
+          {form.status === 'donated' && (
+            <div className="form-section">
+              <label className="form-label">转卖价格</label>
+              <input
+                type="number"
+                className="form-input"
+                value={form.resalePrice}
+                onChange={(e) => update('resalePrice', e.target.value)}
+                placeholder="¥"
+                min="0"
+                step="0.01"
+              />
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="form-section">
         <label className="form-label">备注</label>

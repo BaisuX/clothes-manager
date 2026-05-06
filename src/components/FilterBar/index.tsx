@@ -74,6 +74,7 @@ export default function FilterBar({
           <option value="active">使用中</option>
           <option value="idle">闲置</option>
           <option value="discarded">已淘汰</option>
+          <option value="donated">已捐赠/转卖</option>
         </select>
         <select
           value={storageLocation}

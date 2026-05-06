@@ -32,7 +32,7 @@
 
 .stats-overview__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   text-align: center;
 }
@@ -59,6 +59,10 @@
 
 .stats-overview__value--muted {
   color: #999;
+}
+
+.stats-overview__value--info {
+  color: #4a90d9;
 }
 
 .stats-overview__label {

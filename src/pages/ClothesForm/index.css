@@ -170,6 +170,23 @@
   color: #5B8C5A;
 }
 
+.form-discard-section {
+  margin: 0 16px 16px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #f0f0f0;
+}
+
+.form-discard-section .form-section {
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.form-discard-section .form-section:last-child {
+  margin-bottom: 0;
+}
+
 .form-actions {
   padding: 24px 16px;
 }
