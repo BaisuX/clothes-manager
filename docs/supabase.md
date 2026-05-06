@@ -52,6 +52,7 @@ CREATE TABLE clothes (
   "purchaseDate" TEXT DEFAULT '',
   "purchasePrice" NUMERIC DEFAULT 0,
   "purchaseChannel" TEXT DEFAULT '',
+  "purchaseSource" TEXT DEFAULT '',
   color TEXT DEFAULT '',
   size TEXT DEFAULT '',
   materials JSONB DEFAULT '[]'::jsonb,
@@ -61,6 +62,9 @@ CREATE TABLE clothes (
   "washRequirement" TEXT DEFAULT '',
   notes TEXT DEFAULT '',
   status TEXT DEFAULT 'active',
+  "wearCount" INTEGER DEFAULT 0,
+  "lastWornDate" TEXT DEFAULT '',
+  "lastWashDate" TEXT DEFAULT '',
   "createdAt" TEXT NOT NULL,
   "updatedAt" TEXT NOT NULL
 );
@@ -144,6 +148,7 @@ CREATE POLICY "anon_all_outfitSets" ON "outfitSets" FOR ALL USING (true);
 | `purchaseDate` | TEXT | 购买日期 ISO 字符串 |
 | `purchasePrice` | NUMERIC | 购买价格 |
 | `purchaseChannel` | TEXT | 购买渠道 |
+| `purchaseSource` | TEXT | 购买来源 |
 | `color` | TEXT | 颜色 |
 | `size` | TEXT | 尺码 |
 | `materials` | JSONB | 材质数组，如 `["棉","涤纶"]` |
@@ -153,6 +158,9 @@ CREATE POLICY "anon_all_outfitSets" ON "outfitSets" FOR ALL USING (true);
 | `washRequirement` | TEXT | 洗涤要求：水洗/干洗/手洗/不可水洗 |
 | `notes` | TEXT | 备注 |
 | `status` | TEXT | 状态：active/idle/discarded |
+| `wearCount` | INTEGER | 穿搭次数 |
+| `lastWornDate` | TEXT | 最后穿搭日期 |
+| `lastWashDate` | TEXT | 最后清洗日期 |
 | `createdAt` | TEXT NOT NULL | 创建时间 ISO 字符串 |
 | `updatedAt` | TEXT NOT NULL | 更新时间 ISO 字符串 |
 
