@@ -87,7 +87,7 @@
 - 列表底部展示总记录数
 - 空数据展示 EmptyState 占位
 
-#### 2.2.3 清洗提醒（待实现）
+#### 2.2.3 清洗提醒（V1.3.0 已完成）
 - 用户可设置单件衣物的"清洗间隔提醒"（如穿着 N 次后提醒清洗）
 - 首页展示"待清洗"衣物列表
 
@@ -139,7 +139,7 @@
 
 ---
 
-### 2.5 衣物生命周期管理（待实现）
+### 2.5 衣物生命周期管理（V1.3.1 已完成）
 
 #### 2.5.1 衣物状态标记
 - 状态：正常使用中 / 闲置 / 已淘汰/丢弃 / 已捐赠/转卖
@@ -147,10 +147,11 @@
 
 #### 2.5.2 清洗寿命追踪
 - 系统根据材质设定建议清洗次数上限（如棉质 T 恤建议机洗 50 次后考虑更换）
-- 当接近上限时提醒用户关注衣物状态
+- 当接近上限（≥80%）时橙色警告，达到上限时红色提示
+- 统计看板展示清洗寿命提醒 TOP 10
 
 #### 2.5.3 淘汰/转卖记录
-- 记录淘汰原因、转卖价格
+- 记录淘汰原因（磨损/过时/不合身/不喜欢/其他）、转卖价格
 - 统计"实际使用成本" = (购买价格 - 转卖价格) / 总穿着次数
 
 ---
@@ -213,7 +214,7 @@
 | `storageLocation` | TEXT | 存放位置 |
 | `washRequirement` | TEXT | 洗涤要求枚举 |
 | `notes` | TEXT | 备注 |
-| `status` | TEXT | 状态：active / idle / discarded，默认 active |
+| `status` | TEXT | 状态：active / idle / discarded / donated，默认 active |
 | `createdAt` | TEXT NOT NULL | 创建时间 ISO 字符串 |
 | `updatedAt` | TEXT NOT NULL | 更新时间 ISO 字符串 |
 
@@ -256,6 +257,7 @@
 | `/wash/new` | WashFormPage | 创建洗衣批次表单 |
 | `/stats` | StatsPage | 数据统计看板 |
 | `/settings` | SettingsPage | 字典管理（品类/材质/颜色等动态配置） |
+| `/reminders` | RemindersPage | 提醒阈值配置 |
 
 所有页面包裹在 Layout 组件下，Layout 提供底部四 Tab 导航栏和 `<Outlet />` 内容区。
 
@@ -367,32 +369,48 @@ clothes-manager/
 │   │   ├── clothesService.ts       # 衣物业务逻辑
 │   │   ├── washService.ts          # 清洗批次业务逻辑
 │   │   ├── dictionaryService.ts    # 字典数据 CRUD
+│   │   ├── outfitService.ts       # 穿搭记录/套装 CRUD 操作
+│   │   ├── weatherService.ts      # 天气数据获取（wttr.in + IP 定位）
+│   │   ├── exportService.ts       # 数据导入导出
 │   │   └── imageService.ts         # 图片压缩 + Supabase Storage 上传/删除
 │   ├── hooks/
 │   │   ├── useClothes.ts           # 衣物数据 hooks（列表/详情/保存/删除）
-│   │   └── useWash.ts              # 清洗数据 hooks（列表/保存）
+│   │   ├── useWash.ts              # 清洗数据 hooks（列表/保存）
+│   │   ├── useOutfit.ts            # 穿搭记录 hooks
+│   │   └── useOutfitSet.ts         # 搭配套装 hooks
 │   ├── contexts/
-│   │   └── DictionaryContext.tsx    # 字典全局上下文
+│   │   ├── DictionaryContext.tsx    # 字典全局上下文
+│   │   └── WeatherContext.tsx       # 天气全局上下文
 │   ├── components/
-│   │   ├── Layout/                 # 底部 4 Tab 导航布局（index.tsx + index.css）
+│   │   ├── Layout/                 # 底部 5 Tab 导航布局（index.tsx + index.css）
 │   │   ├── ClothCard/              # 衣物卡片组件
-│   │   ├── FilterBar/              # 搜索 + 品类/季节/状态筛选
+│   │   ├── FilterBar/              # 搜索 + 品类/季节/状态/存放位置筛选
 │   │   ├── WashBatchCard/          # 清洗批次卡片
+│   │   ├── ImageCrop/              # 图片裁剪组件（Canvas 矩形框选）
 │   │   └── EmptyState/             # 空状态占位（图标 + 标题 + 描述）
 │   ├── pages/
-│   │   ├── Home/                   # 首页（统计卡片 + 快捷操作 + 最近清洗 + 最近添加）
+│   │   ├── Home/                   # 首页（天气卡片/统计/快捷操作/提醒/最近记录）
 │   │   ├── ClothesList/            # 衣物列表（筛选/搜索/卡片展示）
-│   │   ├── ClothesDetail/          # 衣物详情（信息展示 + 清洗历史时间线）
-│   │   ├── ClothesForm/            # 衣物添加/编辑表单（含删除确认）
+│   │   ├── ClothesDetail/          # 衣物详情（生命周期进度条/淘汰信息/清洗时间线）
+│   │   ├── ClothesForm/            # 衣物添加/编辑表单（含淘汰信息/删除确认）
+│   │   ├── Outfits/                # 穿搭主页（天气/推荐/今日穿搭/历史记录）
+│   │   ├── OutfitForm/             # 穿搭记录/编辑表单
+│   │   ├── OutfitSets/             # 搭配套装列表
+│   │   ├── OutfitSetForm/          # 搭配套装表单
+│   │   ├── OutfitCalendar/         # 穿搭日历
 │   │   ├── WashList/               # 清洗记录列表
 │   │   ├── WashForm/               # 创建洗衣批次（衣物多选器）
-│   │   ├── Stats/                  # 数据统计看板
-│   │   └── Settings/               # 字典管理
+│   │   ├── Stats/                  # 数据统计看板（含清洗寿命提醒）
+│   │   ├── Settings/               # 字典管理
+│   │   ├── Reminders/              # 提醒设置
+│   │   ├── Mine/                   # 我的（入口页）
+│   │   └── Migrate/                # 图片迁移工具
 │   ├── utils/
-│   │   ├── constants.ts            # 默认枚举常量（品类/季节/材质/颜色等）
+│   │   ├── constants.ts            # 默认枚举常量 + WASH_LIFE_LIMITS + DISCARD_REASONS
 │   │   ├── dateUtils.ts            # 日期格式化（formatDate / formatCurrency / formatDateRelative / todayStr）
 │   │   ├── id.ts                   # UUID 生成（含 crypto.randomUUID 兜底）
-│   │   └── validators.ts           # 表单校验（validateClothesForm / ValidationErrors）
+│   │   ├── validators.ts           # 表单校验（validateClothesForm / ValidationErrors）
+│   │   └── recommendations.ts      # 穿搭推荐算法
 │   └── styles/
 │       ├── variables.css           # CSS 变量（主题色/圆角/字体颜色）
 │       └── global.css              # 全局样式重置 + 通用样式
@@ -421,9 +439,8 @@ clothes-manager/
 | V1.2.1 | 体验优化 | "我的"入口页、首页快捷入口优化、最近添加图片固定尺寸 | ✅ 已完成 |
 | V1.2.2 | 存放位置字典化 | 存放位置纳入字典管理、chip 快捷选择、列表筛选 | ✅ 已完成 |
 | V1.2.3 | 体验优化 | 首页"久未清洗"提醒新增可展开详情：穿搭次数、最后穿搭时间、上次清洗时间 | ✅ 已完成 |
-| V1.3 | 智能提醒 | 清洗提醒、闲置提醒、生命周期追踪 | 🔜 待开始 |
+| V1.3 | 智能提醒 | 清洗提醒、闲置提醒、生命周期追踪 | ✅ 已完成 |
 | V1.4 | 数据管理 | 导入导出、多设备同步、PWA | 🔜 待开始 |
-
 ---
 
 ## 7. 风险与注意事项

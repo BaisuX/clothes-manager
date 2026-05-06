@@ -116,10 +116,12 @@ clothes-manager/
                                    刷新 state → 重新渲染
 ```
 
-数据库使用 Supabase PostgreSQL，包含三个表：
-- `clothes` — 衣物数据
+数据库使用 Supabase PostgreSQL，包含五个表：
+- `clothes` — 衣物数据（含生命周期字段：淘汰/转卖日期、原因、转卖价格）
 - `washBatches` — 洗衣批次数据
-- `dictionaries` — 字典数据（品类/材质/颜色等可配置选项）
+- `outfits` — 穿搭记录数据
+- `outfitSets` — 搭配套装数据
+- `dictionaries` — 字典数据（品类/材质/颜色等可配置选项 + 提醒设置）
 
 ## 环境变量
 
@@ -161,7 +163,7 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 按 PRD 文档 V1.3-V1.4 及 §8 未来扩展方向规划：
 
 - **V1.3**: 清洗提醒、闲置提醒、生命周期追踪、清洗寿命预测
-- **V1.3.1**: 清洗寿命预测、淘汰/转卖记录、衣物状态扩展（已捐赠/转卖）、实际使用成本
+- **V1.3.1**: 清洗寿命预测、淘汰/转卖记录、衣物状态扩展（已捐赠/转卖）、实际使用成本 ✅
 - **V1.4**: 数据导入导出、多设备同步、PWA
 
 ## 已完成功能
