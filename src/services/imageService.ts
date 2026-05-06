@@ -46,6 +46,53 @@ export async function compressImage(file: File): Promise<Blob> {
   })
 }
 
+export async function cropImage(
+  imageSrc: string,
+  selection: { x: number; y: number; width: number; height: number },
+  displaySize: { width: number; height: number },
+  naturalSize: { width: number; height: number }
+): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => {
+      const scaleX = naturalSize.width / displaySize.width
+      const scaleY = naturalSize.height / displaySize.height
+
+      const sx = selection.x * scaleX
+      const sy = selection.y * scaleY
+      const sw = selection.width * scaleX
+      const sh = selection.height * scaleY
+
+      let outWidth = sw
+      let outHeight = sh
+      if (outWidth > MAX_WIDTH) {
+        outHeight = (outHeight * MAX_WIDTH) / outWidth
+        outWidth = MAX_WIDTH
+      }
+
+      const canvas = document.createElement('canvas')
+      canvas.width = outWidth
+      canvas.height = outHeight
+
+      const ctx = canvas.getContext('2d')
+      if (!ctx) { reject(new Error('Canvas not available')); return }
+
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outWidth, outHeight)
+
+      canvas.toBlob(
+        (blob) => {
+          if (blob) resolve(blob)
+          else reject(new Error('Crop failed'))
+        },
+        'image/webp',
+        QUALITY
+      )
+    }
+    img.onerror = () => reject(new Error('Failed to load image'))
+    img.src = imageSrc
+  })
+}
+
 export async function uploadImage(file: File, clothesId: string): Promise<string> {
   const compressed = await compressImage(file)
   const filename = `${Date.now()}-${generateId().slice(0, 8)}.webp`
@@ -61,6 +108,23 @@ export async function uploadImage(file: File, clothesId: string): Promise<string
   if (error) {
     throw new Error(`Upload failed: ${error.message}`)
   }
+
+  const { data } = supabase.storage.from(BUCKET_NAME).getPublicUrl(path)
+  return data.publicUrl
+}
+
+export async function uploadBlob(blob: Blob, clothesId: string): Promise<string> {
+  const filename = `${Date.now()}-${generateId().slice(0, 8)}.webp`
+  const path = `${clothesId}/${filename}`
+
+  const { error } = await supabase.storage
+    .from(BUCKET_NAME)
+    .upload(path, blob, {
+      contentType: 'image/webp',
+      upsert: false,
+    })
+
+  if (error) throw new Error(`Upload failed: ${error.message}`)
 
   const { data } = supabase.storage.from(BUCKET_NAME).getPublicUrl(path)
   return data.publicUrl
