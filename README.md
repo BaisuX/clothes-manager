@@ -146,7 +146,9 @@ VITE_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 ```
 
-也可在应用内「我的 → Supabase 配置」页面运行时修改，保存后自动刷新生效。优先级：App 内设置 > 环境变量。
+也可在应用内「我的 → Supabase 配置」页面运行时修改，保存后自动刷新生效。优先级：App 内设置 > 环境变量（仅开发环境）。
+
+**注意**：生产构建不会包含 `.env` 信息，用户需要手动配置 Supabase 连接。
 
 详细 Supabase 使用说明见 [docs/supabase.md](docs/supabase.md)。
 
@@ -173,6 +175,7 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 | V1.3.2 穿搭编辑 | ✅ 已完成 | 穿搭记录可编辑回填、编辑入口、穿着次数修正、日期预填 |
 | V1.3.1 生命周期 | ✅ 已完成 | 衣物状态扩展、淘汰/转卖记录、清洗寿命追踪、实际使用成本 |
 | V1.4 数据管理 | ✅ 已完成 | 导入导出增强（CSV/ZIP/预览/策略）、PWA（App Shell 缓存/安装提示）、多设备同步 UI |
+| V1.4.1 安全增强 | ✅ 已完成 | 移除构建产物中的环境变量、生产环境强制手动配置、路由守卫自动跳转 |
 
 ## 待开发功能
 
@@ -252,6 +255,12 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 - [x] 导入策略（合并/追加/覆盖三种模式）
 - [x] Supabase 运行时配置（App 内设置页修改 URL/Key，无需重新构建）
 - [x] HBuilderX APK 打包支持（相对路径 base、打包指南）
+
+### V1.4.1 安全增强
+- [x] 移除构建产物中的环境变量信息（生产构建时替换为空字符串）
+- [x] 开发环境优先使用 `.env`，生产环境强制手动配置
+- [x] 路由守卫：未配置时自动跳转到 `/supabase-config` 页面
+- [x] 配置页面增强：添加输入验证、格式检查、提示信息
 
 ## 后续开发指引
 

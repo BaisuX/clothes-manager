@@ -1,7 +1,7 @@
 import './index.css'
 
 interface Props {
-  icon: string
+  icon: React.ReactNode
   title: string
   description: string
 }

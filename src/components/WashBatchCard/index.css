@@ -23,6 +23,12 @@
   color: #5B8C5A;
 }
 
+.wash-card__method-icon {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+}
+
 .wash-card__count {
   font-size: 12px;
   color: #999;

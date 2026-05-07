@@ -12,6 +12,11 @@
   margin-bottom: 16px;
 }
 
+.empty-state__icon-svg {
+  width: 56px;
+  height: 56px;
+}
+
 .empty-state__title {
   font-size: 17px;
   font-weight: 600;

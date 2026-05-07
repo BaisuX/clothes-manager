@@ -35,7 +35,7 @@ export default function WashListPage() {
           <div className="loading">加载中...</div>
         ) : batches.length === 0 ? (
           <EmptyState
-            icon="🧺"
+            icon={<img src="/icons/wash.svg" alt="清洗" className="empty-state__icon-svg" />}
             title="还没有清洗记录"
             description="点击右上角记录你的第一次洗衣吧"
           />

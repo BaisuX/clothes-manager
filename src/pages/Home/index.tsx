@@ -219,7 +219,9 @@ export default function HomePage() {
           <span>添加衣物</span>
         </button>
         <button className="home-action" onClick={() => navigate('/wash/new')}>
-          <span className="home-action__icon">🧺</span>
+          <span className="home-action__icon">
+            <img src="/icons/wash.svg" alt="清洗" className="home-action__icon-svg" />
+          </span>
           <span>记录洗衣</span>
         </button>
         <button className="home-action" onClick={() => navigate('/outfits/new')}>

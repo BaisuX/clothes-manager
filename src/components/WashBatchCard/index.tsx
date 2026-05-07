@@ -14,12 +14,18 @@ export default function WashBatchCard({ batch, clothNames }: Props) {
     '干洗': '🧴',
   }
 
+  const renderMethodIcon = (method: string) => {
+    const icon = methodIcons[method]
+    if (icon) return icon
+    return <img src="/icons/wash.svg" alt="清洗" className="wash-card__method-icon" />
+  }
+
   return (
     <div className="wash-card">
       <div className="wash-card__header">
         <span className="wash-card__date">{formatDateRelative(batch.washDate)}</span>
         <span className="wash-card__method">
-          {methodIcons[batch.washMethod] || '🧺'} {batch.washMethod}
+          {renderMethodIcon(batch.washMethod)} {batch.washMethod}
         </span>
         <span className="wash-card__count">{clothNames.length} 件</span>
       </div>
