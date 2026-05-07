@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import HomePage from './pages/Home'
 import ClothesListPage from './pages/ClothesList'
@@ -20,7 +20,7 @@ import SupabaseConfigPage from './pages/SupabaseConfig'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
@@ -45,6 +45,6 @@ export default function App() {
           <Route path="/supabase-config" element={<SupabaseConfigPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
