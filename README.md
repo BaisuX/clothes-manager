@@ -14,7 +14,7 @@ npm run preview  # 预览生产版本
 | 类别 | 技术 |
 |------|------|
 | 框架 | React 19 + TypeScript 6 |
-| 构建 | Vite 8 |
+| 构建 | Vite 8 + vite-plugin-pwa |
 | 路由 | react-router-dom v7 |
 | 存储 | Supabase PostgreSQL + Supabase Storage（图片） |
 | 样式 | 纯 CSS + CSS Variables |
@@ -25,7 +25,8 @@ npm run preview  # 预览生产版本
 clothes-manager/
 ├── docs/
 │   ├── PRD.md                      # 产品需求文档
-│   └── supabase.md                 # Supabase 配置与建表说明
+│   ├── supabase.md                 # Supabase 配置与建表说明
+│   └── hbuilderx-package-guide.md  # HBuilderX 打包指南
 ├── public/
 │   └── favicon.svg                 # 站点图标
 ├── src/
@@ -34,20 +35,22 @@ clothes-manager/
 │   ├── types/
 │   │   └── index.ts               # 所有 TypeScript 类型定义
 │   ├── services/
-│   │   ├── supabase.ts            # Supabase 客户端初始化
+│   │   ├── supabase.ts            # Supabase 客户端初始化（支持运行时配置）
 │   │   ├── db.ts                  # 数据库封装（Supabase Client）
 │   │   ├── clothesService.ts      # 衣物 CRUD 操作
 │   │   ├── washService.ts         # 清洗批次 CRUD 操作
 │   │   ├── dictionaryService.ts   # 字典数据 CRUD 操作
 │   │   ├── outfitService.ts       # 穿搭记录/套装 CRUD 操作
 │   │   ├── weatherService.ts      # 天气数据获取（wttr.in + IP 定位）
-│   │   ├── exportService.ts       # 数据导入导出
+│   │   ├── exportService.ts       # 数据导入导出（JSON/CSV/ZIP + 策略选择）
 │   │   └── imageService.ts        # 图片压缩 + Supabase Storage 上传/删除
 │   ├── hooks/
 │   │   ├── useClothes.ts          # 衣物数据 hooks
 │   │   ├── useWash.ts             # 清洗数据 hooks
 │   │   ├── useOutfit.ts           # 穿搭记录 hooks
-│   │   └── useOutfitSet.ts        # 搭配套装 hooks
+│   │   ├── useOutfitSet.ts        # 搭配套装 hooks
+│   │   ├── useOnlineStatus.ts     # 网络在线/离线状态
+│   │   └── useSyncStatus.ts      # 同步时间状态
 │   ├── contexts/
 │   │   ├── DictionaryContext.tsx   # 字典全局上下文
 │   │   └── WeatherContext.tsx     # 天气全局上下文
@@ -56,14 +59,18 @@ clothes-manager/
 │   │   ├── dateUtils.ts           # 日期格式化工具
 │   │   ├── id.ts                  # UUID 生成
 │   │   ├── validators.ts          # 表单校验
-│   │   └── recommendations.ts     # 穿搭推荐算法
+│   │   ├── recommendations.ts     # 穿搭推荐算法
+│   │   └── zip.ts                 # ZIP 打包/解压工具（jszip）
 │   ├── components/
-│   │   ├── Layout/                # 底部 Tab 导航布局
+│   │   ├── Layout/                # 底部 Tab 导航布局 + InstallPrompt
 │   │   ├── ClothCard/             # 衣物卡片
 │   │   ├── FilterBar/             # 搜索 + 筛选栏
 │   │   ├── WashBatchCard/         # 清洗批次卡片
 │   │   ├── ImageCrop/             # 图片裁剪（Canvas 矩形框选）
-│   │   └── EmptyState/            # 空状态占位
+│   │   ├── EmptyState/            # 空状态占位
+│   │   ├── InstallPrompt/         # PWA 安装提示横幅
+│   │   ├── ExportMenu/            # 导出选项弹窗（JSON/CSV/ZIP）
+│   │   └── ImportWizard/          # 导入多步向导
 │   ├── pages/
 │   │   ├── Home/                  # 首页（天气卡片/统计/提醒/快捷操作/最近记录）
 │   │   ├── ClothesList/           # 衣物列表（筛选/搜索）
@@ -79,6 +86,7 @@ clothes-manager/
 │   │   ├── Stats/                 # 数据统计看板（含清洗寿命提醒）
 │   │   ├── Settings/              # 字典管理
 │   │   ├── Reminders/             # 提醒设置
+│   │   ├── SupabaseConfig/        # Supabase 连接配置（运行时修改）
 │   │   ├── Mine/                  # 我的（入口页）
 │   │   └── Migrate/               # 图片迁移工具
 │   └── styles/
@@ -101,10 +109,11 @@ clothes-manager/
 | `/clothes/:id/edit` | ClothesForm | 编辑衣物 |
 | `/wash` | WashList | 清洗记录列表 |
 | `/wash/new` | WashForm | 创建洗衣批次 |
-| `/mine` | Mine | 我的（入口：字典管理/统计看板/提醒设置/图片迁移） |
+| `/mine` | Mine | 我的（入口：字典管理/统计看板/提醒设置/图片迁移/Supabase配置/导出导入） |
 | `/stats` | Stats | 数据统计看板 |
 | `/settings` | Settings | 字典管理 |
 | `/reminders` | Reminders | 提醒设置 |
+| `/supabase-config` | SupabaseConfig | Supabase 连接配置（运行时修改） |
 | `/outfits` | Outfits | 穿搭记录 |
 | `/outfits/new` | OutfitForm | 记录穿搭 |
 | `/outfits/:id/edit` | OutfitForm | 编辑穿搭 |
@@ -136,6 +145,8 @@ clothes-manager/
 VITE_SUPABASE_URL=https://xxxxxxxxxxxx.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 ```
+
+也可在应用内「我的 → Supabase 配置」页面运行时修改，保存后自动刷新生效。优先级：App 内设置 > 环境变量。
 
 详细 Supabase 使用说明见 [docs/supabase.md](docs/supabase.md)。
 
@@ -239,6 +250,8 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 - [x] ZIP 导出（JSON 数据 + 衣物图片打包备份）
 - [x] 导入增强（多步向导：选文件 → 预览 → 策略选择 → 确认）
 - [x] 导入策略（合并/追加/覆盖三种模式）
+- [x] Supabase 运行时配置（App 内设置页修改 URL/Key，无需重新构建）
+- [x] HBuilderX APK 打包支持（相对路径 base、打包指南）
 
 ## 后续开发指引
 

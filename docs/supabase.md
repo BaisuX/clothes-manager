@@ -324,15 +324,28 @@ src/services/
 
 ### 3.2 客户端初始化
 
+支持两种配置方式：环境变量（构建时）和运行时配置（App 内设置页）。
+
 ```ts
 // src/services/supabase.ts
 import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+// 优先从 localStorage 读取（运行时配置），回退到环境变量
+export function getSupabaseConfig(): { url: string; anonKey: string } {
+  return {
+    url: localStorage.getItem('supabase_url') || import.meta.env.VITE_SUPABASE_URL || '',
+    anonKey: localStorage.getItem('supabase_anon_key') || import.meta.env.VITE_SUPABASE_ANON_KEY || '',
+  }
+}
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+export function setSupabaseConfig(url: string, anonKey: string): void { ... }
+export function clearSupabaseConfig(): void { ... }
+
+const config = getSupabaseConfig()
+export const supabase = createClient(config.url, config.anonKey)
 ```
+
+**运行时配置**：在「我的 → Supabase 配置」页面可修改 URL 和 Key，保存后自动刷新生效。适用于 APK 打包后无法修改环境变量的场景。
 
 ### 3.3 通用 CRUD
 
@@ -431,3 +444,6 @@ Dashboard 左侧 **Database → Backups** 可创建手动备份，或启用自�
 
 ### Q: 如何从 IndexedDB 旧数据迁移？
 可以写一个一次性脚本，从浏览器 IndexedDB 读取所有数据，通过 Supabase API 批量写入。或者手动重新录入。
+
+### Q: HBuilderX 打包后如何配置 Supabase？
+APK 打包后无法修改环境变量。打开 App → 我的 → Supabase 配置，输入 Project URL 和 Anon Key，保存后自动刷新即可。详见 [HBuilderX 打包指南](hbuilderx-package-guide.md)。

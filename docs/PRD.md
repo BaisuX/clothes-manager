@@ -156,10 +156,11 @@
 
 ---
 
-### 2.6 数据备份与导出（待实现）
+### 2.6 数据备份与导出（✅ 已完成）
 
-- 支持导出 JSON / CSV 备份
-- 支持导入恢复数据
+- 支持导出 JSON / CSV / ZIP（含图片）备份
+- 支持导入恢复数据（预览 + 策略选择：合并/追加/覆盖）
+- 支持运行时修改 Supabase 连接配置
 
 ---
 
@@ -270,6 +271,7 @@
 | `/stats` | StatsPage | 数据统计看板（含清洗寿命提醒） |
 | `/settings` | SettingsPage | 字典管理（品类/材质/颜色等动态配置） |
 | `/reminders` | RemindersPage | 提醒阈值配置 |
+| `/supabase-config` | SupabaseConfigPage | Supabase 连接配置（运行时修改） |
 | `/mine` | MinePage | 我的（入口页） |
 | `/migrate` | MigratePage | 图片迁移工具 |
 
@@ -359,11 +361,15 @@ DictionaryProvider（main.tsx 全局挂载）
 └── 清洗寿命提醒 TOP 10
 
 我的 (/mine)
+├── 同步状态栏（最后同步时间/网络状态/手动刷新）
 ├── 统计摘要
 ├── 字典管理 → /settings
 ├── 统计看板 → /stats
 ├── 提醒设置 → /reminders
-└── 图片迁移 → /migrate
+├── 图片迁移 → /migrate
+├── Supabase 配置 → /supabase-config
+├── 导出数据（JSON/CSV/ZIP 弹窗）
+└── 导入数据（多步向导）
 
 字典管理 (/settings)
 ├── 品类字典（增删改排序）
@@ -475,14 +481,14 @@ clothes-manager/
 | V1.3.0 | 智能提醒 | 提醒阈值可配置、穿搭次数清洗提醒、提醒设置页 | ✅ 已完成 |
 | V1.3.1 | 生命周期 | 衣物状态扩展、淘汰/转卖记录、清洗寿命追踪、实际使用成本 | ✅ 已完成 |
 | V1.3.2 | 穿搭编辑 | 穿搭记录可编辑回填、编辑入口、穿着次数修正、日期预填 | ✅ 已完成 |
-| V1.4 | 数据管理 | 导入导出、多设备同步、PWA | 🔜 待开始 |
+| V1.4 | 数据管理 | 导入导出、多设备同步、PWA | ✅ 已完成 |
 ---
 
 ## 7. 风险与注意事项
 
 - **数据安全**：数据存储在 Supabase PostgreSQL，依赖云服务可用性。当前使用匿名密钥，数据对知道 URL 和 anon key 的人可见。如需私有化，后续可接入 Supabase Auth + 用户级 RLS
 - **图片体积**：已迁移至 Supabase Storage 对象存储，上传前自动压缩为 WebP（最大宽度 1200px，质量 80%），单张约 50-150KB。Free 计划 1GB Storage 可存储约 2000 件衣物各 5 张图片
-- **Supabase 依赖**：应用强依赖 Supabase 服务可用性，无离线缓存兜底。建议后续添加 Service Worker + IndexedDB 缓存层
+- **Supabase 依赖**：应用强依赖 Supabase 服务可用性。V1.4 已添加 PWA App Shell 缓存（Service Worker），离线时可打开应用但数据查询仍需网络
 - **数据备份**：Supabase Dashboard 提供手动/自动备份功能，Free 计划需手动操作
 - **浏览器兼容**：部分旧浏览器不支持 `crypto.randomUUID()`，已通过 `src/utils/id.ts` 实现 UUID 生成兜底
 
@@ -678,5 +684,5 @@ CREATE TABLE outfitSets (
 1. ~~**V1.1**：数据统计看板 → 数据基础就绪~~ ✅ 已完成
 2. ~~**V1.2**：天气联动穿搭（核心差异化）→ 天气卡片 + 穿搭推荐 + 穿搭日历~~ ✅ 已完成
 3. ~~**V1.3**：断舍离报告 + 清洗寿命预测 → 智能提醒~~ ✅ 已完成
-4. **V1.4**：数据导入导出 + PWA → 数据管理
+4. ~~**V1.4**：数据导入导出 + PWA → 数据管理~~ ✅ 已完成
 5. **V2.0**：AI 归类的初步尝试 → 照片上传时做品类自动识别
