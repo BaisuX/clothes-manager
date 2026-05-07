@@ -1,34 +1,49 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { getSupabaseConfig, setSupabaseConfig, clearSupabaseConfig } from '../../services/supabase'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { getSupabaseConfig, setSupabaseConfig, hasSupabaseConfig } from '../../services/supabase'
 import './index.css'
 
 export default function SupabaseConfigPage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const current = getSupabaseConfig()
   const [url, setUrl] = useState(current.url)
   const [anonKey, setAnonKey] = useState(current.anonKey)
   const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const [testing, setTesting] = useState(false)
 
-  const handleSave = () => {
-    if (!url.trim() || !anonKey.trim()) {
-      setMessage('URL 和 Key 不能为空')
-      setTimeout(() => setMessage(''), 3000)
-      return
-    }
-    setSupabaseConfig(url.trim(), anonKey.trim())
-    setMessage('保存成功，即将刷新页面')
-    setTimeout(() => {
-      window.location.reload()
-    }, 1500)
+  const isFromGuard = !hasSupabaseConfig() && location.key === 'default'
+
+  const validateConfig = (url: string, key: string): string | null => {
+    if (!url.trim()) return 'URL 不能为空'
+    if (!key.trim()) return 'Key 不能为空'
+    if (!url.includes('supabase.co')) return 'URL 格式不正确'
+    if (!key.startsWith('eyJ')) return 'Key 格式不正确'
+    return null
   }
 
-  const handleReset = () => {
-    clearSupabaseConfig()
-    setMessage('已重置为默认配置，即将刷新页面')
-    setTimeout(() => {
-      window.location.reload()
-    }, 1500)
+  const handleSave = async () => {
+    const validationError = validateConfig(url, anonKey)
+    if (validationError) {
+      setError(validationError)
+      return
+    }
+    setError('')
+    setTesting(true)
+    
+    try {
+      setSupabaseConfig(url.trim(), anonKey.trim())
+      setMessage('保存成功，即将跳转到首页')
+      setTimeout(() => {
+        navigate('/', { replace: true })
+        window.location.reload()
+      }, 1500)
+    } catch {
+      setError('保存失败，请重试')
+    } finally {
+      setTesting(false)
+    }
   }
 
   return (
@@ -39,7 +54,14 @@ export default function SupabaseConfigPage() {
         <div />
       </div>
 
+      {isFromGuard && (
+        <div className="supabase-config-warning">
+          请先配置 Supabase 连接信息才能使用应用
+        </div>
+      )}
+
       {message && <div className="supabase-config-message">{message}</div>}
+      {error && <div className="supabase-config-error">{error}</div>}
 
       <div className="supabase-config-content">
         <div className="form-group">
@@ -65,12 +87,17 @@ export default function SupabaseConfigPage() {
         </div>
 
         <div className="supabase-config-hint">
-          修改后需刷新页面生效。可在 Supabase Dashboard → Settings → API 获取。
+          可在 Supabase Dashboard → Settings → API 获取配置信息。
         </div>
 
         <div className="supabase-config-actions">
-          <button className="btn-cancel" onClick={handleReset}>重置默认</button>
-          <button className="btn-primary" onClick={handleSave}>保存并刷新</button>
+          <button 
+            className="btn-primary" 
+            onClick={handleSave}
+            disabled={testing}
+          >
+            {testing ? '测试中...' : '保存并跳转'}
+          </button>
         </div>
       </div>
 

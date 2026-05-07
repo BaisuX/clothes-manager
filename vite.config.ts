@@ -45,6 +45,10 @@ export default defineConfig({
     target: 'es2020',
     cssTarget: 'chrome61',
   },
+  define: {
+    'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(''),
+    'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(''),
+  },
   server: {
     host: '0.0.0.0',
     port: 3000,

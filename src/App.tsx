@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout'
 import HomePage from './pages/Home'
 import ClothesListPage from './pages/ClothesList'
@@ -17,32 +17,40 @@ import OutfitSetFormPage from './pages/OutfitSetForm'
 import OutfitCalendarPage from './pages/OutfitCalendar'
 import MinePage from './pages/Mine'
 import SupabaseConfigPage from './pages/SupabaseConfig'
+import { hasSupabaseConfig } from './services/supabase'
+
+function RequireConfig({ children }: { children: React.ReactNode }) {
+  if (!hasSupabaseConfig()) {
+    return <Navigate to="/supabase-config" replace />
+  }
+  return <>{children}</>
+}
 
 export default function App() {
   return (
     <HashRouter>
       <Routes>
+        <Route path="/supabase-config" element={<SupabaseConfigPage />} />
         <Route element={<Layout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/clothes" element={<ClothesListPage />} />
-          <Route path="/clothes/new" element={<ClothesFormPage />} />
-          <Route path="/clothes/:id" element={<ClothesDetailPage />} />
-          <Route path="/clothes/:id/edit" element={<ClothesFormPage />} />
-          <Route path="/wash" element={<WashListPage />} />
-          <Route path="/wash/new" element={<WashFormPage />} />
-          <Route path="/stats" element={<StatsPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/migrate" element={<MigratePage />} />
-          <Route path="/reminders" element={<RemindersPage />} />
-          <Route path="/outfits" element={<OutfitsPage />} />
-          <Route path="/outfits/new" element={<OutfitFormPage />} />
-          <Route path="/outfits/:id/edit" element={<OutfitFormPage />} />
-          <Route path="/outfit-sets" element={<OutfitSetsPage />} />
-          <Route path="/outfit-sets/new" element={<OutfitSetFormPage />} />
-          <Route path="/outfit-sets/:id/edit" element={<OutfitSetFormPage />} />
-          <Route path="/outfit-calendar" element={<OutfitCalendarPage />} />
-          <Route path="/mine" element={<MinePage />} />
-          <Route path="/supabase-config" element={<SupabaseConfigPage />} />
+          <Route path="/" element={<RequireConfig><HomePage /></RequireConfig>} />
+          <Route path="/clothes" element={<RequireConfig><ClothesListPage /></RequireConfig>} />
+          <Route path="/clothes/new" element={<RequireConfig><ClothesFormPage /></RequireConfig>} />
+          <Route path="/clothes/:id" element={<RequireConfig><ClothesDetailPage /></RequireConfig>} />
+          <Route path="/clothes/:id/edit" element={<RequireConfig><ClothesFormPage /></RequireConfig>} />
+          <Route path="/wash" element={<RequireConfig><WashListPage /></RequireConfig>} />
+          <Route path="/wash/new" element={<RequireConfig><WashFormPage /></RequireConfig>} />
+          <Route path="/stats" element={<RequireConfig><StatsPage /></RequireConfig>} />
+          <Route path="/settings" element={<RequireConfig><SettingsPage /></RequireConfig>} />
+          <Route path="/migrate" element={<RequireConfig><MigratePage /></RequireConfig>} />
+          <Route path="/reminders" element={<RequireConfig><RemindersPage /></RequireConfig>} />
+          <Route path="/outfits" element={<RequireConfig><OutfitsPage /></RequireConfig>} />
+          <Route path="/outfits/new" element={<RequireConfig><OutfitFormPage /></RequireConfig>} />
+          <Route path="/outfits/:id/edit" element={<RequireConfig><OutfitFormPage /></RequireConfig>} />
+          <Route path="/outfit-sets" element={<RequireConfig><OutfitSetsPage /></RequireConfig>} />
+          <Route path="/outfit-sets/new" element={<RequireConfig><OutfitSetFormPage /></RequireConfig>} />
+          <Route path="/outfit-sets/:id/edit" element={<RequireConfig><OutfitSetFormPage /></RequireConfig>} />
+          <Route path="/outfit-calendar" element={<RequireConfig><OutfitCalendarPage /></RequireConfig>} />
+          <Route path="/mine" element={<RequireConfig><MinePage /></RequireConfig>} />
         </Route>
       </Routes>
     </HashRouter>

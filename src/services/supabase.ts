@@ -4,10 +4,22 @@ const STORAGE_URL_KEY = 'supabase_url'
 const STORAGE_KEY_KEY = 'supabase_anon_key'
 
 export function getSupabaseConfig(): { url: string; anonKey: string } {
-  return {
-    url: localStorage.getItem(STORAGE_URL_KEY) || import.meta.env.VITE_SUPABASE_URL || '',
-    anonKey: localStorage.getItem(STORAGE_KEY_KEY) || import.meta.env.VITE_SUPABASE_ANON_KEY || '',
+  const localStorageUrl = localStorage.getItem(STORAGE_URL_KEY)
+  const localStorageKey = localStorage.getItem(STORAGE_KEY_KEY)
+  
+  if (localStorageUrl && localStorageKey) {
+    return { url: localStorageUrl, anonKey: localStorageKey }
   }
+  
+  if (import.meta.env.DEV) {
+    const envUrl = import.meta.env.VITE_SUPABASE_URL
+    const envKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+    if (envUrl && envKey) {
+      return { url: envUrl, anonKey: envKey }
+    }
+  }
+  
+  return { url: '', anonKey: '' }
 }
 
 export function setSupabaseConfig(url: string, anonKey: string): void {
