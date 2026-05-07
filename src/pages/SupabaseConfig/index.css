@@ -1,0 +1,38 @@
+.supabase-config-page {
+  min-height: 100vh;
+}
+
+.supabase-config-content {
+  padding: 16px;
+}
+
+.supabase-config-message {
+  margin: 0 16px 12px;
+  padding: 10px 14px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.supabase-config-hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  padding: 8px 0;
+  line-height: 1.5;
+}
+
+.supabase-config-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.supabase-config-actions .btn-cancel {
+  flex: 1;
+}
+
+.supabase-config-actions .btn-primary {
+  flex: 2;
+}

@@ -16,6 +16,7 @@ import OutfitSetsPage from './pages/OutfitSets'
 import OutfitSetFormPage from './pages/OutfitSetForm'
 import OutfitCalendarPage from './pages/OutfitCalendar'
 import MinePage from './pages/Mine'
+import SupabaseConfigPage from './pages/SupabaseConfig'
 
 export default function App() {
   return (
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="/outfit-sets/:id/edit" element={<OutfitSetFormPage />} />
           <Route path="/outfit-calendar" element={<OutfitCalendarPage />} />
           <Route path="/mine" element={<MinePage />} />
+          <Route path="/supabase-config" element={<SupabaseConfigPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

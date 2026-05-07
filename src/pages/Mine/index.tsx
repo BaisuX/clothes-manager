@@ -49,6 +49,7 @@ export default function MinePage() {
     { icon: '📊', label: '数据统计看板', desc: '品类/季节/颜色分布、消费分析', path: '/stats' },
     { icon: '⚙️', label: '字典管理', desc: '自定义品类、材质、颜色等选项', path: '/settings' },
     { icon: '🔄', label: '图片迁移', desc: '旧 base64 图片迁移至 Supabase Storage', path: '/migrate' },
+    { icon: '🗄️', label: 'Supabase 配置', desc: '修改数据库连接地址和密钥', path: '/supabase-config' },
   ]
 
   return (
