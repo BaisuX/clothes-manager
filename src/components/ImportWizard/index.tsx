@@ -91,7 +91,7 @@ export default function ImportWizard({ onClose, onComplete }: ImportWizardProps)
         </div>
 
         <div className="import-wizard__steps">
-          <div className={`import-step ${step === 'select' ? 'import-step--active' : step !== 'select' ? 'import-step--done' : ''}`}>1</div>
+          <div className={`import-step ${step === 'select' ? 'import-step--active' : 'import-step--done'}`}>1</div>
           <div className="import-step-line" />
           <div className={`import-step ${step === 'preview' ? 'import-step--active' : ['strategy', 'confirm'].includes(step) ? 'import-step--done' : ''}`}>2</div>
           <div className="import-step-line" />
