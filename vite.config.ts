@@ -1,23 +1,11 @@
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-
-function removeModuleAttrs(): Plugin {
-  return {
-    name: 'remove-module-attrs',
-    transformIndexHtml(html) {
-      return html
-        .replace(/ type="module"/g, '')
-        .replace(/ crossorigin/g, '')
-    },
-  }
-}
 
 export default defineConfig({
   base: './',
   plugins: [
     react(),
-    removeModuleAttrs(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png'],
@@ -54,16 +42,8 @@ export default defineConfig({
     }),
   ],
   build: {
-    target: 'es2015',
+    target: 'es2020',
     cssTarget: 'chrome61',
-    rollupOptions: {
-      output: {
-        format: 'iife',
-        entryFileNames: 'assets/[name].js',
-        chunkFileNames: 'assets/[name].js',
-        assetFileNames: 'assets/[name].[ext]',
-      },
-    },
   },
   server: {
     host: '0.0.0.0',
