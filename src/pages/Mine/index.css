@@ -142,3 +142,38 @@
   margin-bottom: 8px;
   padding: 0 4px;
 }
+
+.mine-sync {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.mine-sync--offline {
+  color: var(--color-danger);
+}
+
+.mine-sync__status {
+  font-size: 10px;
+}
+
+.mine-sync--offline .mine-sync__status {
+  color: var(--color-danger);
+}
+
+.mine-sync__text {
+  flex: 1;
+}
+
+.mine-sync__refresh {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-size: 11px;
+  color: var(--color-primary);
+  cursor: pointer;
+}

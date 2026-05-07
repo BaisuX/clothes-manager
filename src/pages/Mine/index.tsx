@@ -1,50 +1,47 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useClothesList } from '../../hooks/useClothes'
 import { useOutfitList } from '../../hooks/useOutfit'
 import { useWashBatches } from '../../hooks/useWash'
+import { useOnlineStatus } from '../../hooks/useOnlineStatus'
+import { useSyncStatus } from '../../hooks/useSyncStatus'
 import { formatCurrency } from '../../utils/dateUtils'
-import { exportAll, downloadJson, importAll } from '../../services/exportService'
-import type { ExportData } from '../../types'
+import ExportMenu from '../../components/ExportMenu'
+import ImportWizard from '../../components/ImportWizard'
 import './index.css'
 
 export default function MinePage() {
-  const { clothes } = useClothesList()
-  const { outfits } = useOutfitList()
-  const { batches } = useWashBatches()
+  const { clothes, reload: reloadClothes } = useClothesList()
+  const { outfits, reload: reloadOutfits } = useOutfitList()
+  const { batches, reload: reloadBatches } = useWashBatches()
   const navigate = useNavigate()
-  const [importing, setImporting] = useState(false)
+  const online = useOnlineStatus()
+  const { updateSyncTime, formatLastSync } = useSyncStatus()
+  const [showExport, setShowExport] = useState(false)
+  const [showImport, setShowImport] = useState(false)
   const [message, setMessage] = useState('')
 
   const totalValue = clothes.reduce((sum, c) => sum + c.purchasePrice, 0)
 
-  const handleExport = async () => {
-    try {
-      const data = await exportAll()
-      downloadJson(data)
-      setMessage('导出成功')
-    } catch (e) {
-      setMessage('导出失败')
+  useEffect(() => {
+    if (clothes.length > 0 || outfits.length > 0 || batches.length > 0) {
+      updateSyncTime()
     }
-    setTimeout(() => setMessage(''), 3000)
+  }, [clothes.length, outfits.length, batches.length, updateSyncTime])
+
+  const handleRefresh = async () => {
+    await Promise.all([reloadClothes(), reloadOutfits(), reloadBatches()])
+    setMessage('刷新成功')
+    setTimeout(() => setMessage(''), 2000)
   }
 
-  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    setImporting(true)
-    try {
-      const text = await file.text()
-      const data: ExportData = JSON.parse(text)
-      if (!data.version) throw new Error('无效的备份文件')
-      await importAll(data)
-      setMessage('导入成功，刷新页面查看')
-    } catch (err) {
-      setMessage('导入失败：文件格式错误')
-    } finally {
-      setImporting(false)
-      setTimeout(() => setMessage(''), 3000)
-    }
+  const handleImportComplete = () => {
+    setShowImport(false)
+    reloadClothes()
+    reloadOutfits()
+    reloadBatches()
+    setMessage('导入成功')
+    setTimeout(() => setMessage(''), 3000)
   }
 
   const menuItems = [
@@ -64,7 +61,13 @@ export default function MinePage() {
         </div>
       </div>
 
-      {message && <div className="mine-message">{message}</div>}
+      <div className={`mine-sync ${!online ? 'mine-sync--offline' : ''}`}>
+        <span className="mine-sync__status">{online ? '●' : '○'}</span>
+        <span className="mine-sync__text">{online ? formatLastSync() : '网络不可用'}</span>
+        {online && (
+          <button className="mine-sync__refresh" onClick={handleRefresh}>刷新</button>
+        )}
+      </div>
 
       <div className="mine-stats">
         <div className="mine-stats__item">
@@ -88,6 +91,8 @@ export default function MinePage() {
         </div>
       </div>
 
+      {message && <div className="mine-message">{message}</div>}
+
       <div className="mine-menu">
         {menuItems.map((item) => (
           <div key={item.path} className="mine-menu-item" onClick={() => navigate(item.path)}>
@@ -103,27 +108,29 @@ export default function MinePage() {
 
       <div className="mine-menu">
         <div className="mine-menu-section-title">数据管理</div>
-        <div className="mine-menu-item" onClick={handleExport}>
+        <div className="mine-menu-item" onClick={() => setShowExport(true)}>
           <span className="mine-menu-item__icon">📤</span>
           <div className="mine-menu-item__info">
             <div className="mine-menu-item__label">导出数据</div>
-            <div className="mine-menu-item__desc">导出所有数据为 JSON 文件</div>
+            <div className="mine-menu-item__desc">导出为 JSON / CSV / 含图片备份</div>
           </div>
           <span className="mine-menu-item__arrow">›</span>
         </div>
-        <label className="mine-menu-item">
+        <div className="mine-menu-item" onClick={() => setShowImport(true)}>
           <span className="mine-menu-item__icon">📥</span>
           <div className="mine-menu-item__info">
             <div className="mine-menu-item__label">导入数据</div>
-            <div className="mine-menu-item__desc">{importing ? '导入中...' : '从 JSON 文件恢复数据'}</div>
+            <div className="mine-menu-item__desc">从备份文件恢复数据</div>
           </div>
-          <input type="file" accept=".json" onChange={handleImport} hidden disabled={importing} />
           <span className="mine-menu-item__arrow">›</span>
-        </label>
+        </div>
       </div>
 
-      <div className="mine-version">v2.0.0</div>
+      <div className="mine-version">v1.4.0</div>
       <div className="form-bottom-space" />
+
+      {showExport && <ExportMenu onClose={() => setShowExport(false)} />}
+      {showImport && <ImportWizard onClose={() => setShowImport(false)} onComplete={handleImportComplete} />}
     </div>
   )
 }
