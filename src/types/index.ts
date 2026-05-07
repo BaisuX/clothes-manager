@@ -193,6 +193,16 @@ export interface ExportData {
   dictionaries: DictionaryItem[]
 }
 
+export type ImportStrategy = 'merge' | 'overwrite' | 'append'
+
+export type ImportPreview = {
+  clothes: number
+  washBatches: number
+  outfits: number
+  outfitSets: number
+  dictionaries: number
+}
+
 export type ReminderSettings = {
   idleDaysThreshold: number
   washReminderDays: number
