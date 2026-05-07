@@ -1,4 +1,6 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { useEffect } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import InstallPrompt from '../InstallPrompt'
 import './index.css'
 
 const tabs = [
@@ -10,9 +12,21 @@ const tabs = [
 ]
 
 export default function Layout() {
+  const location = useLocation()
+
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        window.dispatchEvent(new CustomEvent('app:focus'))
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+    return () => document.removeEventListener('visibilitychange', handleVisibility)
+  }, [])
+
   return (
     <div className="layout">
-      <main className="layout-main">
+      <main className="layout-main" key={location.pathname}>
         <Outlet />
       </main>
       <nav className="layout-tabs">
@@ -28,6 +42,7 @@ export default function Layout() {
           </NavLink>
         ))}
       </nav>
+      <InstallPrompt />
     </div>
   )
 }
