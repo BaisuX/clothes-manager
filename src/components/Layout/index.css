@@ -21,7 +21,7 @@
   height: 60px;
   background: var(--color-bg-card);
   border-top: none;
-  box-shadow: 0 -2px 12px rgba(45, 52, 54, 0.06);
+  box-shadow: var(--shadow-nav);
   padding-bottom: env(safe-area-inset-bottom);
   position: sticky;
   bottom: 0;
@@ -36,8 +36,8 @@
   gap: 3px;
   text-decoration: none;
   color: var(--color-text-placeholder);
-  font-size: 11px;
-  font-weight: 500;
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-micro-weight);
   flex: 1;
   height: 100%;
   transition: color var(--transition-fast);
@@ -54,7 +54,7 @@
 }
 
 .tab-item--active .tab-icon {
-  transform: scale(1.1);
+  transform: scale(1.06);
 }
 
 .tab-icon-svg {
@@ -64,7 +64,7 @@
 }
 
 .tab-item--active .tab-icon-svg {
-  transform: scale(1.1);
+  transform: scale(1.06);
 }
 
 .tab-label {

@@ -3,14 +3,14 @@
 }
 
 .outfit-calendar-content {
-  padding: 12px 16px;
+  padding: var(--space-md) var(--space-base);
 }
 
 .outfit-calendar-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-base);
 }
 
 .outfit-calendar-nav__btn {
@@ -19,7 +19,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-bg-card);
-  font-size: 20px;
+  font-size: var(--font-stat-value-size);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -27,23 +27,31 @@
   color: var(--color-text);
 }
 
+.outfit-calendar-nav__btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-tight);
+}
+
 .outfit-calendar-nav__title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--font-section-title-size);
+  font-weight: var(--font-section-title-weight);
+  line-height: var(--font-section-title-line);
   color: var(--color-text);
 }
 
 .outfit-calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-sm);
 }
 
 .outfit-calendar-weekday {
   text-align: center;
-  font-size: 12px;
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-micro-weight);
+  line-height: var(--font-micro-line);
   color: var(--color-text-muted);
-  padding: 4px 0;
+  padding: var(--space-xs) 0;
 }
 
 .outfit-calendar-grid {
@@ -52,7 +60,7 @@
   gap: var(--space-xs);
   background: var(--color-bg-card);
   border-radius: var(--radius-md);
-  padding: 8px;
+  padding: var(--space-sm);
 }
 
 .outfit-calendar-day {
@@ -92,67 +100,69 @@
 }
 
 .outfit-calendar-day--has-outfit .outfit-calendar-day__number {
-  font-weight: 600;
+  font-weight: var(--font-card-title-weight);
   color: var(--color-text);
 }
 
 .outfit-calendar-day__number {
-  font-size: 14px;
+  font-size: var(--font-body-sm-size);
+  font-weight: var(--font-body-sm-weight);
+  line-height: var(--font-body-sm-line);
   color: var(--color-text-secondary);
 }
 
 .outfit-calendar-day__dots {
   display: flex;
-  gap: 3px;
+  gap: 2px;
 }
 
 .outfit-calendar-day__dot {
-  width: 4px;
-  height: 4px;
+  width: var(--space-xs);
+  height: var(--space-xs);
   border-radius: 50%;
   background: var(--color-primary);
 }
 
 .outfit-calendar-detail {
-  margin-top: 16px;
+  margin-top: var(--space-base);
   background: var(--color-bg-card);
   border-radius: var(--radius-md);
-  padding: 14px;
+  padding: var(--space-md);
 }
 
 .outfit-calendar-detail__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-md);
 }
 
 .outfit-calendar-detail__date {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-card-title-size);
+  font-weight: var(--font-card-title-weight);
+  line-height: var(--font-card-title-line);
   color: var(--color-text);
 }
 
 .outfit-calendar-detail__empty {
   text-align: center;
-  padding: 16px;
+  padding: var(--space-base);
   color: var(--color-text-placeholder);
-  font-size: 13px;
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
 }
 
 .outfit-calendar-detail__card {
-  padding: 10px 0;
+  padding: var(--space-md) 0;
   border-bottom: 1px solid var(--color-bg);
   cursor: pointer;
   transition: background var(--transition-fast);
 }
 
 .outfit-calendar-detail__card:hover {
-.outfit-calendar-detail__card:hover {
-  box-shadow: var(--shadow-sm);
-}
-
   background: var(--color-bg-hover);
+  box-shadow: var(--shadow-sm);
 }
 
 .outfit-calendar-detail__card:last-child {
@@ -163,33 +173,41 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  margin-bottom: 4px;
+  margin-bottom: var(--space-xs);
 }
 
 .outfit-calendar-detail__tag {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 2px 8px;
+  padding: 2px var(--space-sm);
   background: var(--color-bg);
   border-radius: var(--radius-md);
-  font-size: 12px;
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-micro-weight);
+  line-height: var(--font-micro-line);
   color: var(--color-text-secondary);
 }
 
 .outfit-calendar-detail__weather {
-  font-size: 12px;
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-micro-weight);
+  line-height: var(--font-micro-line);
   color: var(--color-text-muted);
   margin-bottom: 2px;
 }
 
 .outfit-calendar-detail__scene {
-  font-size: 12px;
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-micro-weight);
+  line-height: var(--font-micro-line);
   color: var(--color-primary);
 }
 
 .outfit-calendar-detail__edit {
-  font-size: 12px;
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-micro-weight);
+  line-height: var(--font-micro-line);
   color: var(--color-primary);
   margin-top: 2px;
 }

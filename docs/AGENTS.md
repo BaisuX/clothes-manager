@@ -12,6 +12,7 @@
 | File | Description |
 |------|-------------|
 | `PRD.md` | 产品需求文档 |
+| `UI_DESIGN_SYSTEM.md` | UI 设计规范（色彩、排版、组件与关键页面布局说明） |
 | `supabase.md` | Supabase 配置、表结构与相关说明 |
 
 ## Subdirectories

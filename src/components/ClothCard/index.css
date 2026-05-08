@@ -45,8 +45,9 @@
 }
 
 .cloth-card__name {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-card-title-size);
+  font-weight: var(--font-card-title-weight);
+  line-height: var(--font-card-title-line);
   color: var(--color-text);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -56,13 +57,14 @@
 .cloth-card__meta {
   display: flex;
   gap: var(--space-sm);
-  font-size: 12px;
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
   color: var(--color-text-muted);
 }
 
 .cloth-card__category {
   color: var(--color-primary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .cloth-card__footer {
@@ -72,12 +74,14 @@
 }
 
 .cloth-card__price {
-  font-size: 14px;
+  font-size: var(--font-body-sm-size);
+  line-height: var(--font-body-sm-line);
   color: var(--color-danger);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .cloth-card__date {
-  font-size: 11px;
+  font-size: var(--font-micro-size);
+  line-height: var(--font-micro-line);
   color: var(--color-text-faint);
 }

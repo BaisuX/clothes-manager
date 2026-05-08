@@ -3,7 +3,7 @@
 }
 
 .outfit-sets-content {
-  padding: 12px 16px;
+  padding: var(--space-md) var(--space-base);
 }
 
 .outfit-sets-list {
@@ -15,7 +15,7 @@
 .outfit-set-card {
   background: var(--color-bg-card);
   border-radius: var(--radius-md);
-  padding: 14px;
+  padding: var(--space-md);
   cursor: pointer;
   border-left: 3px solid var(--color-primary);
   transition: transform var(--transition-fast);
@@ -33,21 +33,24 @@
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-sm);
 }
 
 .outfit-set-card__name {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-card-title-size);
+  font-weight: var(--font-card-title-weight);
+  line-height: var(--font-card-title-line);
   color: var(--color-text);
   flex: 1;
 }
 
 .outfit-set-card__scene {
-  font-size: 11px;
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-micro-weight);
+  line-height: var(--font-micro-line);
   color: var(--color-primary);
   background: var(--color-primary-light);
-  padding: 2px 8px;
+  padding: 2px var(--space-sm);
   border-radius: var(--radius-md);
 }
 
@@ -55,23 +58,27 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-sm);
 }
 
 .outfit-set-card__tag {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 2px 8px;
+  padding: 2px var(--space-sm);
   background: var(--color-bg);
   border-radius: var(--radius-md);
-  font-size: 12px;
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-micro-weight);
+  line-height: var(--font-micro-line);
   color: var(--color-text-secondary);
 }
 
 .outfit-set-card__meta {
   display: flex;
   gap: var(--space-lg);
-  font-size: 12px;
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-micro-weight);
+  line-height: var(--font-micro-line);
   color: var(--color-text-muted);
 }

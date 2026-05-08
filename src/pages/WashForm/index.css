@@ -1,5 +1,5 @@
 .wash-form-page {
-  padding-bottom: 20px;
+  padding-bottom: var(--space-lg);
 }
 
 .wash-cloth-selector {
@@ -11,8 +11,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-base);
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--color-bg);
+  padding: var(--space-md) var(--space-md);
+  border-bottom: 1px solid var(--color-divider);
   cursor: pointer;
 }
 
@@ -21,37 +21,43 @@
 }
 
 .wash-cloth-check {
-  font-size: 18px;
+  font-size: var(--font-body-size);
 }
 
 .wash-cloth-name {
-  font-size: 14px;
+  font-size: var(--font-body-sm-size);
+  font-weight: var(--font-body-sm-weight);
+  line-height: var(--font-body-sm-line);
   color: var(--color-text);
 }
 
 .select-all-row {
   text-align: right;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-xs);
 }
 
 .btn-text {
   background: none;
   border: none;
   color: var(--color-primary);
-  font-size: 13px;
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
   cursor: pointer;
 }
 
 .form-toggles {
   display: flex;
-  gap: 20px;
+  gap: var(--space-lg);
 }
 
 .form-toggle {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  font-size: 14px;
+  font-size: var(--font-body-sm-size);
+  font-weight: var(--font-body-sm-weight);
+  line-height: var(--font-body-sm-line);
   color: var(--color-text);
   cursor: pointer;
 }

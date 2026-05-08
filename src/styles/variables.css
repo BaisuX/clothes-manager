@@ -1,48 +1,129 @@
 :root {
-  /* ── Primary: Warm Sage (温暖鼠尾草) ── */
-  --color-primary: #6B9B6A;
-  --color-primary-light: #EDF5EC;
-  --color-primary-dark: #4E7A4D;
-  --color-primary-end: #8FBF8E;
-  --color-primary-gradient: linear-gradient(135deg, #6B9B6A, #8FBF8E);
+  /* ── RGB helpers（阴影 / 焦点环，勿在组件中手写 magic rgba）── */
+  --color-primary-rgb: 91, 140, 90;
+  --color-danger-rgb: 224, 122, 95;
+  --color-text-rgb: 45, 52, 54;
 
-  /* ── Danger: Warm Coral (暖珊瑚) ── */
-  --color-danger: #E8836B;
-  --color-danger-light: #FFF0EC;
-  --color-danger-dark: #D06A52;
-  --color-danger-end: #F5A88E;
-  --color-danger-border: #FFD6CC;
-  --color-danger-gradient: linear-gradient(135deg, #E8836B, #F5A88E);
+  /* ── Primary: Sage（README #5B8C5A）── */
+  --color-primary: #5b8c5a;
+  --color-primary-light: #e8f1e7;
+  --color-primary-dark: #466a45;
+  --color-primary-end: #76a675;
+  --color-primary-soft: #9bc499;
+  --color-primary-gradient: linear-gradient(135deg, #5b8c5a, #76a675);
+  --color-primary-gradient-hero: linear-gradient(
+    135deg,
+    #5b8c5a 0%,
+    #76a675 60%,
+    #9bc499 100%
+  );
 
-  /* ── Warn: Honey Amber (蜂蜜琥珀) ── */
-  --color-warn: #F0A830;
-  --color-warn-light: #FFF7E8;
-  --color-warn-dark: #D49220;
+  /* ── Danger: Coral（README #e07a5f）── */
+  --color-danger: #e07a5f;
+  --color-danger-light: #fdf0ec;
+  --color-danger-dark: #c86a52;
+  --color-danger-end: #ec9580;
+  --color-danger-border: #ffd6cc;
+  --color-danger-gradient: linear-gradient(135deg, #e07a5f, #ec9580);
 
-  /* ── Info: Soft Teal (柔和青) ── */
-  --color-info: #5BA0C8;
-  --color-info-light: #EBF4FA;
-  --color-info-dark: #4888AD;
+  /* ── Warn / Info ── */
+  --color-warn: #f0a830;
+  --color-warn-light: #fff7e8;
+  --color-warn-dark: #d49220;
 
-  /* ── Neutral Text ── */
-  --color-text: #2D3436;
-  --color-text-secondary: #636E72;
-  --color-text-muted: #9CA3A8;
-  --color-text-placeholder: #C4CCD0;
-  --color-text-faint: #B8C2C6;
+  --color-info: #5ba0c8;
+  --color-info-light: #ebf4fa;
+  --color-info-dark: #4888ad;
 
-  /* ── Background & Surface ── */
-  --color-bg: #F7F4F0;
-  --color-bg-card: #FFFFFF;
-  --color-bg-elevated: #FAF8F6;
-  --color-bg-search: #F0EDE8;
-  --color-bg-hover: #F5F2EE;
-  --color-white: #FFFFFF;
+  /* ── Neutral text ── */
+  --color-text: #2d3436;
+  --color-text-secondary: #636e72;
+  --color-text-muted: #9ca3a8;
+  --color-text-placeholder: #c4ccd0;
+  --color-text-faint: #b8c2c6;
 
-  /* ── Border & Divider ── */
-  --color-border: #E8E4DE;
-  --color-border-light: #F0ECE6;
-  --color-divider: #EDE9E3;
+  /* ── Background & surface ── */
+  --color-bg: #f7f4f0;
+  --color-bg-card: #ffffff;
+  --color-bg-elevated: #faf8f6;
+  --color-bg-search: #f0ede8;
+  --color-bg-hover: #f5f2ee;
+  --color-white: #ffffff;
+  --color-on-primary: #ffffff;
+
+  /* ── Border ── */
+  --color-border: #e8e4de;
+  --color-border-light: #f0ece6;
+  --color-divider: #ede9e3;
+  --border-width: 1px;
+  --color-fill-muted: rgba(var(--color-text-rgb), 0.05);
+  --color-fill-elevated: rgba(255, 255, 255, 0.65);
+
+  /* ── Overlay / Hero / Code 表面（统一 modal 与英雄区光斑） ── */
+  --color-overlay-soft: rgba(0, 0, 0, 0.4);
+  --color-overlay-strong: rgba(0, 0, 0, 0.6);
+  --color-overlay-image: rgba(0, 0, 0, 0.8);
+  --color-overlay-thumb: rgba(0, 0, 0, 0.5);
+  --color-on-primary-veil-08: rgba(255, 255, 255, 0.08);
+  --color-on-primary-veil-22: rgba(255, 255, 255, 0.22);
+  --color-on-primary-border: rgba(255, 255, 255, 0.2);
+  --color-on-dark-secondary: rgba(255, 255, 255, 0.7);
+  --color-on-dark-muted: rgba(255, 255, 255, 0.6);
+  --color-code-bg: #1e1e1e;
+  --color-code-bg-elevated: #2a2a2a;
+  --color-code-text: #d4d4d4;
+  --color-canvas-black: #000;
+  --shadow-install: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+  /* ── Typography scale ── */
+  --font-family-base: -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, 'Helvetica Neue',
+    arial, sans-serif;
+
+  --font-page-title-size: 1.375rem;
+  --font-page-title-weight: 800;
+  --font-page-title-line: 1.25;
+  --font-page-title-tracking: -0.02em;
+
+  --font-section-title-size: 1rem;
+  --font-section-title-weight: 600;
+  --font-section-title-line: 1.35;
+
+  --font-body-size: 0.9375rem;
+  --font-body-weight: 400;
+  --font-body-line: 1.55;
+
+  --font-body-sm-size: 0.875rem;
+  --font-body-sm-weight: 400;
+  --font-body-sm-line: 1.5;
+
+  --font-caption-size: 0.8125rem;
+  --font-caption-weight: 500;
+  --font-caption-line: 1.4;
+
+  --font-micro-size: 0.6875rem;
+  --font-micro-weight: 500;
+  --font-micro-line: 1.3;
+
+  --font-card-title-size: 0.9375rem;
+  --font-card-title-weight: 600;
+  --font-card-title-line: 1.35;
+
+  --font-stat-value-size: 1.25rem;
+  --font-stat-value-weight: 700;
+  --font-stat-value-line: 1.3;
+
+  --font-lead-size: 1.0625rem;
+  --font-lead-weight: 600;
+  --font-lead-line: 1.45;
+
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ── Touch / control ── */
+  --control-height-sm: 40px;
+  --control-height-md: 44px;
+  --control-height-lg: 46px;
 
   /* ── Radius ── */
   --radius-xs: 8px;
@@ -52,11 +133,27 @@
   --radius-xl: 22px;
   --radius-full: 9999px;
 
-  /* ── Shadow (更柔和的暖色阴影) ── */
-  --shadow-sm: 0 1px 4px rgba(45, 52, 54, 0.06);
-  --shadow-md: 0 4px 12px rgba(45, 52, 54, 0.08);
-  --shadow-lg: 0 8px 24px rgba(45, 52, 54, 0.12);
-  --shadow-card: 0 2px 8px rgba(45, 52, 54, 0.06), 0 0 1px rgba(45, 52, 54, 0.08);
+  /* ── Shadow ── */
+  --shadow-sm: 0 1px 4px rgba(var(--color-text-rgb), 0.06);
+  --shadow-md: 0 4px 12px rgba(var(--color-text-rgb), 0.08);
+  --shadow-lg: 0 8px 24px rgba(var(--color-text-rgb), 0.12);
+  --shadow-card: 0 2px 8px rgba(var(--color-text-rgb), 0.06), 0 0 1px rgba(var(--color-text-rgb), 0.08);
+  --shadow-nav: 0 -2px 12px rgba(var(--color-text-rgb), 0.06);
+  --shadow-filter-bar: 0 2px 8px rgba(var(--color-text-rgb), 0.04);
+
+  --shadow-primary-md: 0 4px 12px rgba(var(--color-primary-rgb), 0.22);
+  --shadow-primary-sm: 0 2px 6px rgba(var(--color-primary-rgb), 0.18);
+  --shadow-primary-glow: 0 2px 8px rgba(var(--color-primary-rgb), 0.28);
+
+  --shadow-danger-md: 0 4px 12px rgba(var(--color-danger-rgb), 0.22);
+  --shadow-danger-sm: 0 2px 6px rgba(var(--color-danger-rgb), 0.18);
+
+  --shadow-outfits-hero: 0 4px 16px rgba(var(--color-primary-rgb), 0.26);
+
+  /* ── Focus ── */
+  --focus-ring-width: 3px;
+  --focus-ring: 0 0 0 var(--focus-ring-width) rgba(var(--color-primary-rgb), 0.22);
+  --focus-ring-tight: 0 0 0 2px rgba(var(--color-primary-rgb), 0.2);
 
   /* ── Spacing ── */
   --space-xs: 4px;
@@ -68,7 +165,7 @@
   --space-2xl: 32px;
   --space-3xl: 40px;
 
-  /* ── Transition ── */
+  /* ── Motion ── */
   --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
