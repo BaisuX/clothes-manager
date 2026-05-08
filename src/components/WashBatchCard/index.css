@@ -1,26 +1,26 @@
 .wash-card {
   padding: 14px 16px;
-  background: #fff;
-  border-radius: 12px;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
   margin-bottom: 10px;
 }
 
 .wash-card__header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-base);
   margin-bottom: 10px;
 }
 
 .wash-card__date {
   font-size: 14px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text);
 }
 
 .wash-card__method {
   font-size: 13px;
-  color: #5B8C5A;
+  color: var(--color-primary);
 }
 
 .wash-card__method-icon {
@@ -31,29 +31,29 @@
 
 .wash-card__count {
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
   margin-left: auto;
 }
 
 .wash-card__clothes {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-sm);
 }
 
 .wash-card__cloth-tag {
   font-size: 12px;
   padding: 3px 8px;
-  background: #f0f7f0;
-  color: #5B8C5A;
-  border-radius: 12px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
   white-space: nowrap;
 }
 
 .wash-card__notes {
   margin-top: 8px;
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
   padding-top: 8px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--color-divider);
 }

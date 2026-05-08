@@ -15,7 +15,7 @@
 
 .form-row {
   display: flex;
-  gap: 12px;
+  gap: var(--space-lg);
   padding: 0 16px;
   margin-bottom: 16px;
 }
@@ -24,30 +24,30 @@
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: #666;
+  color: var(--color-text-secondary);
   margin-bottom: 6px;
 }
 
 .form-input {
   width: 100%;
   height: 40px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   padding: 0 12px;
   font-size: 14px;
-  color: #333;
-  background: #fff;
+  color: var(--color-text);
+  background: var(--color-bg-card);
   outline: none;
   box-sizing: border-box;
-  transition: border-color 0.2s;
+  transition: border-color var(--transition-base);
 }
 
 .form-input:focus {
-  border-color: #5B8C5A;
+  border-color: var(--color-primary);
 }
 
 .form-input--error {
-  border-color: #e07a5f;
+  border-color: var(--color-danger);
 }
 
 .form-input--mt {
@@ -56,28 +56,28 @@
 
 .form-error {
   font-size: 12px;
-  color: #e07a5f;
+  color: var(--color-danger);
   margin-top: 4px;
 }
 
 .form-error--block {
   font-size: 13px;
   padding: 10px 12px;
-  background: #fff5f5;
-  border: 1px solid #ffd0d0;
-  border-radius: 8px;
+  background: var(--color-danger-light);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-sm);
   margin-bottom: 12px;
   margin-top: 0;
 }
 
 .form-textarea {
   width: 100%;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   padding: 10px 12px;
   font-size: 14px;
-  color: #333;
-  background: #fff;
+  color: var(--color-text);
+  background: var(--color-bg-card);
   outline: none;
   box-sizing: border-box;
   resize: vertical;
@@ -85,19 +85,19 @@
 }
 
 .form-textarea:focus {
-  border-color: #5B8C5A;
+  border-color: var(--color-primary);
 }
 
 .form-images {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-md);
 }
 
 .form-image-item {
   width: 72px;
   height: 72px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   position: relative;
 }
@@ -115,7 +115,7 @@
   width: 20px;
   height: 20px;
   background: rgba(0, 0, 0, 0.5);
-  color: #fff;
+  color: var(--color-white);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -127,35 +127,35 @@
 .form-image-upload {
   width: 72px;
   height: 72px;
-  border: 2px dashed #ddd;
-  border-radius: 8px;
+  border: 2px dashed var(--color-border-light);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #ccc;
+  color: var(--color-text-placeholder);
   font-size: 28px;
 }
 
 .form-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-md);
 }
 
 .form-chips--small {
-  gap: 6px;
+  gap: var(--space-sm);
 }
 
 .form-chip {
   font-size: 13px;
   padding: 5px 12px;
-  border-radius: 16px;
-  border: 1px solid #e0e0e0;
-  background: #fff;
-  color: #666;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+  color: var(--color-text-secondary);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all var(--transition-fast);
   user-select: none;
 }
 
@@ -165,17 +165,17 @@
 }
 
 .form-chip--active {
-  border-color: #5B8C5A;
-  background: #f0f7f0;
-  color: #5B8C5A;
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
 }
 
 .form-discard-section {
   margin: 0 16px 16px;
   padding: 12px;
-  background: #fafafa;
-  border-radius: 10px;
-  border: 1px solid #f0f0f0;
+  background: var(--color-bg-hover);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-divider);
 }
 
 .form-discard-section .form-section {
@@ -194,10 +194,10 @@
 .btn-primary {
   width: 100%;
   height: 46px;
-  background: #5B8C5A;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-white);
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
@@ -211,9 +211,9 @@
   width: 100%;
   height: 44px;
   background: transparent;
-  color: #e07a5f;
-  border: 1px solid #e07a5f;
-  border-radius: 10px;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
   font-size: 14px;
   cursor: pointer;
   margin-top: 12px;
@@ -222,19 +222,19 @@
 .form-delete-confirm {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-base);
   margin-top: 12px;
   font-size: 14px;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .btn-danger {
   height: 36px;
   padding: 0 16px;
-  background: #e07a5f;
-  color: #fff;
+  background: var(--color-danger);
+  color: var(--color-white);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   cursor: pointer;
 }
@@ -242,10 +242,10 @@
 .btn-cancel {
   height: 36px;
   padding: 0 16px;
-  background: #f5f5f5;
-  color: #666;
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   cursor: pointer;
 }
@@ -254,7 +254,7 @@
   background: none;
   border: none;
   font-size: 14px;
-  color: #5B8C5A;
+  color: var(--color-primary);
   cursor: pointer;
   padding: 0;
 }

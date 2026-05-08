@@ -1,0 +1,9 @@
+project_id = "clothes-manager"
+
+[api]
+enabled = true
+
+[db]
+shadow_port = 54320
+major_version = 15
+

@@ -7,7 +7,7 @@ import { formatCurrency } from '../../utils/dateUtils'
 import type { BarStat } from '../../types'
 import './index.css'
 
-const BAR_COLORS = ['#5B8C5A', '#e07a5f', '#4a90d9', '#f0a030', '#9b59b6', '#1abc9c', '#e74c3c', '#34495e']
+const BAR_COLORS = ['var(--color-primary)', 'var(--color-danger)', 'var(--color-info)', 'var(--color-warn)', '#9b59b6', '#1abc9c', '#e74c3c', '#34495e']
 
 export default function StatsPage() {
   const { clothes, loading: clothesLoading } = useClothesList()
@@ -95,10 +95,10 @@ export default function StatsPage() {
       groups[c.status] = (groups[c.status] || 0) + c.purchasePrice
     }
     return [
-      { label: '使用中', count: groups.active, color: '#5B8C5A' },
-      { label: '闲置', count: groups.idle, color: '#f0a030' },
-      { label: '已淘汰', count: groups.discarded, color: '#999' },
-      { label: '已捐赠/转卖', count: groups.donated, color: '#4a90d9' },
+      { label: '使用中', count: groups.active, color: 'var(--color-primary)' },
+      { label: '闲置', count: groups.idle, color: 'var(--color-warn)' },
+      { label: '已淘汰', count: groups.discarded, color: 'var(--color-text-muted)' },
+      { label: '已捐赠/转卖', count: groups.donated, color: 'var(--color-info)' },
     ].filter((s) => s.count > 0)
   }, [clothes])
 
@@ -283,7 +283,7 @@ export default function StatsPage() {
                     <div className="stats-bar-track">
                       <div
                         className="stats-bar-fill"
-                        style={{ width: `${(c.costPerWear / max) * 100}%`, backgroundColor: '#5B8C5A' }}
+                        style={{ width: `${(c.costPerWear / max) * 100}%`, backgroundColor: 'var(--color-primary)' }}
                       />
                     </div>
                     <span className="stats-bar-count">{formatCurrency(c.costPerWear)}/次</span>
@@ -329,11 +329,11 @@ export default function StatsPage() {
                         className="stats-bar-fill"
                         style={{
                           width: `${c.washLifePercent}%`,
-                          backgroundColor: c.washLifePercent >= 100 ? '#e07a5f' : c.washLifePercent >= 80 ? '#f0a030' : '#5B8C5A',
+                          backgroundColor: c.washLifePercent >= 100 ? 'var(--color-danger)' : c.washLifePercent >= 80 ? 'var(--color-warn)' : 'var(--color-primary)',
                         }}
                       />
                     </div>
-                    <span className="stats-bar-count" style={{ color: c.washLifePercent >= 100 ? '#e07a5f' : c.washLifePercent >= 80 ? '#f0a030' : '#666' }}>
+                    <span className="stats-bar-count" style={{ color: c.washLifePercent >= 100 ? 'var(--color-danger)' : c.washLifePercent >= 80 ? 'var(--color-warn)' : 'var(--color-text-secondary)' }}>
                       {c.washLifeCurrent}/{c.washLifeLimit}
                     </span>
                   </div>

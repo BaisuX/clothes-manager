@@ -2,47 +2,6 @@
   min-height: 100vh;
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 16px 0;
-}
-
-.page-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #333;
-  margin: 0;
-}
-
-.btn-add {
-  background: #5B8C5A;
-  color: #fff;
-  border: none;
-  border-radius: 20px;
-  padding: 6px 16px;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.page-content {
-  padding: 12px 16px;
-}
-
 .cloth-list {
   padding-bottom: 20px;
-}
-
-.list-footer {
-  text-align: center;
-  color: #ccc;
-  font-size: 12px;
-  padding: 10px 0;
-}
-
-.loading {
-  text-align: center;
-  padding: 40px;
-  color: #999;
 }

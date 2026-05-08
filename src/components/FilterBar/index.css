@@ -1,59 +1,71 @@
 .filter-bar {
   padding: 12px 16px;
-  background: #fff;
+  background: var(--color-bg-card);
   position: sticky;
   top: 0;
   z-index: 50;
+  box-shadow: 0 2px 8px rgba(45, 52, 54, 0.04);
 }
 
 .filter-bar__search {
   display: flex;
   align-items: center;
-  background: #f5f5f5;
-  border-radius: 8px;
-  padding: 0 12px;
+  background: var(--color-bg-search);
+  border-radius: var(--radius-md);
+  padding: 0 14px;
   margin-bottom: 10px;
+  transition: box-shadow var(--transition-fast);
+}
+
+.filter-bar__search:focus-within {
+  box-shadow: 0 0 0 2px rgba(107, 155, 106, 0.2);
 }
 
 .filter-bar__search-icon {
   font-size: 14px;
   margin-right: 8px;
+  color: var(--color-text-muted);
 }
 
 .filter-bar__input {
   flex: 1;
   border: none;
   background: transparent;
-  height: 36px;
+  height: 40px;
   font-size: 14px;
   outline: none;
-  color: #333;
+  color: var(--color-text);
 }
 
 .filter-bar__clear {
   font-size: 14px;
-  color: #ccc;
+  color: var(--color-text-placeholder);
   cursor: pointer;
   padding: 4px;
 }
 
 .filter-bar__selects {
   display: flex;
-  gap: 8px;
+  gap: var(--space-sm);
 }
 
 .filter-bar__select {
   flex: 1;
-  height: 32px;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  padding: 0 8px;
+  height: 34px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0 10px;
   font-size: 12px;
-  color: #666;
-  background: #fff;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-card);
   outline: none;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23999' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%239CA3A8' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 6px center;
+  background-position: right 8px center;
+  transition: border-color var(--transition-fast);
+}
+
+.filter-bar__select:focus {
+  border-color: var(--color-primary);
 }

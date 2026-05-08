@@ -18,7 +18,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   color: var(--color-text);
   background: var(--color-bg);
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overscroll-behavior: none;
@@ -40,4 +40,136 @@ a {
 
 ::-webkit-scrollbar {
   display: none;
+}
+
+/* ── Shared Page Layout ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xl) var(--space-base) 0;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-text);
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.btn-add {
+  background: var(--color-primary-gradient);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: var(--space-sm) var(--space-base);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(107, 155, 106, 0.3);
+  transition: all var(--transition-fast);
+}
+
+.btn-add:active {
+  opacity: 0.85;
+  transform: scale(0.96);
+  box-shadow: 0 1px 4px rgba(107, 155, 106, 0.2);
+}
+
+.page-content {
+  padding: var(--space-md) var(--space-base);
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--color-text-muted);
+}
+
+.list-footer {
+  text-align: center;
+  color: var(--color-text-placeholder);
+  font-size: 12px;
+  padding: var(--space-base) 0;
+}
+
+/* ── Card System (温暖有机风格) ── */
+.cloth-card,
+.mine-menu-item,
+.outfit-set-card,
+.outfits-recommend-card,
+.outfits-today-card,
+.outfits-history-item,
+.wash-card,
+.stats-overview,
+.stats-bars,
+.stats-columns,
+.outfit-calendar-detail,
+.home-alert,
+.settings-group {
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.cloth-card:hover,
+.outfits-recommend-card:hover,
+.outfits-today-card:hover,
+.outfits-history-item:hover,
+.outfit-set-card:hover,
+.wash-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ── Press Feedback ── */
+button:active,
+.cloth-card:active,
+.mine-menu-item:active,
+.outfit-set-card:active,
+.outfits-recommend-card:active,
+.wash-card:active {
+  transform: scale(0.98);
+}
+
+/* ── Form Focus Glow ── */
+.form-input:focus,
+.form-textarea:focus,
+.filter-bar__input:focus,
+.reminders-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(107, 155, 106, 0.18);
+  outline: none;
+}
+
+/* ── Button Active States ── */
+.btn-primary:active {
+  background: var(--color-primary-dark);
+  transform: scale(0.98);
+}
+
+.btn-danger:active,
+.btn-delete-outline:active {
+  background: var(--color-danger-dark);
+  transform: scale(0.98);
+}
+
+/* ── Chip Interaction ── */
+.form-chip {
+  transition: all var(--transition-fast);
+}
+
+.form-chip:active {
+  transform: scale(0.95);
+}
+
+.home-action {
+  transition: all var(--transition-fast);
+  border: 1.5px dashed var(--color-primary);
+  background: var(--color-bg-card);
+}
+
+.home-action:active {
+  transform: scale(0.96);
+  background: var(--color-primary-light);
 }

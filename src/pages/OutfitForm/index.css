@@ -7,19 +7,19 @@
 }
 
 .outfit-form-weather {
-  background: #f0f8f0;
-  border-radius: 8px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-sm);
   padding: 10px 14px;
   margin-bottom: 16px;
   font-size: 13px;
-  color: #5B8C5A;
+  color: var(--color-primary);
 }
 
 .outfit-form-image {
   position: relative;
   width: 120px;
   height: 120px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   margin-bottom: 12px;
 }
@@ -37,7 +37,7 @@
   width: 20px;
   height: 20px;
   background: rgba(0, 0, 0, 0.6);
-  color: #fff;
+  color: var(--color-white);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -49,14 +49,14 @@
 .outfit-form-select-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-lg);
   margin-bottom: 8px;
 }
 
 .btn-text {
   background: none;
   border: none;
-  color: #5B8C5A;
+  color: var(--color-primary);
   font-size: 13px;
   cursor: pointer;
   padding: 0;
@@ -64,7 +64,7 @@
 
 .outfit-form-selected-count {
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
   margin-left: auto;
 }
 
@@ -80,19 +80,19 @@
 .outfit-form-selected {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-sm);
   margin-bottom: 12px;
 }
 
 .outfit-form-selected-tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-xs);
   padding: 4px 10px;
-  background: #e8f5e8;
-  border-radius: 12px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-md);
   font-size: 12px;
-  color: #5B8C5A;
+  color: var(--color-primary);
 }
 
 .outfit-form-selected-tag__remove {
@@ -108,84 +108,84 @@
 .outfit-form-clothes-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-xs);
   max-height: 400px;
   overflow-y: auto;
-  border: 1px solid #f0f0f0;
-  border-radius: 8px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
 }
 
 .outfit-form-clothes-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-base);
   padding: 10px 12px;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--transition-fast);
 }
 
 .outfit-form-clothes-item:hover {
-  background: #f8f8f8;
+  background: var(--color-bg-elevated);
 }
 
 .outfit-form-clothes-item--selected {
-  background: #f0f8f0;
+  background: var(--color-primary-light);
 }
 
 .outfit-form-clothes-item__check {
   width: 20px;
   height: 20px;
-  border: 2px solid #ddd;
+  border: 2px solid var(--color-border-light);
   border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  color: #5B8C5A;
+  color: var(--color-primary);
   flex-shrink: 0;
 }
 
 .outfit-form-clothes-item--selected .outfit-form-clothes-item__check {
-  background: #5B8C5A;
-  border-color: #5B8C5A;
-  color: #fff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .outfit-form-clothes-item__name {
   flex: 1;
   font-size: 14px;
-  color: #333;
+  color: var(--color-text);
 }
 
 .outfit-form-clothes-item__category {
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
 }
 
 .outfit-form-clothes-empty {
   text-align: center;
   padding: 24px;
-  color: #ccc;
+  color: var(--color-text-placeholder);
   font-size: 13px;
 }
 
 .form-image-upload {
   width: 80px;
   height: 80px;
-  border: 2px dashed #ddd;
-  border-radius: 8px;
+  border: 2px dashed var(--color-border-light);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-size: 24px;
-  color: #999;
+  color: var(--color-text-muted);
   transition: border-color 0.15s;
 }
 
 .form-image-upload:hover {
-  border-color: #5B8C5A;
-  color: #5B8C5A;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .form-image-upload--loading {

@@ -12,7 +12,7 @@
 }
 
 .import-wizard {
-  background: #fff;
+  background: var(--color-bg-card);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   width: 100%;
   max-width: 430px;
@@ -74,12 +74,12 @@
 
 .import-step--active {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-white);
 }
 
 .import-step--done {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-white);
   opacity: 0.6;
 }
 
@@ -93,7 +93,7 @@
 .import-wizard__error {
   margin-bottom: 12px;
   padding: 8px 12px;
-  background: #fff0f0;
+  background: var(--color-danger-light);
   border-radius: var(--radius-sm);
   font-size: 13px;
   color: var(--color-danger);
@@ -109,12 +109,12 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-md);
   padding: 40px 20px;
   border: 2px dashed var(--color-border);
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: border-color var(--transition-base);
 }
 
 .import-upload:active {
@@ -163,19 +163,19 @@
 .import-strategies {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-base);
 }
 
 .import-strategy {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--space-base);
   padding: 14px 16px;
   background: var(--color-bg);
   border-radius: var(--radius-md);
   border: 2px solid transparent;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: border-color var(--transition-base);
 }
 
 .import-strategy input[type="radio"] {
@@ -205,7 +205,7 @@
 
 .import-wizard__actions {
   display: flex;
-  gap: 12px;
+  gap: var(--space-lg);
   margin-top: 20px;
 }
 
@@ -227,7 +227,7 @@
 
 .import-btn--primary {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-white);
 }
 
 .import-btn--secondary {

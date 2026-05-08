@@ -6,20 +6,35 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 24px 16px 20px;
-  background: linear-gradient(135deg, #5B8C5A 0%, #7ab87a 100%);
-  color: #fff;
+  padding: 28px 16px 24px;
+  background: linear-gradient(135deg, #6B9B6A 0%, #8FBF8E 60%, #A8D4A7 100%);
+  color: var(--color-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.mine-header::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -20%;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
 }
 
 .mine-header__avatar {
-  width: 52px;
-  height: 52px;
-  background: rgba(255, 255, 255, 0.2);
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.22);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
+  font-size: 28px;
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 .mine-header__title {
@@ -36,12 +51,13 @@
 .mine-stats {
   display: flex;
   align-items: center;
-  background: #fff;
-  margin: -10px 16px 16px;
-  border-radius: 12px;
-  padding: 16px 0;
+  background: var(--color-bg-card);
+  margin: -14px 16px 16px;
+  border-radius: var(--radius-lg);
+  padding: 18px 0;
   position: relative;
   z-index: 1;
+  box-shadow: var(--shadow-lg);
 }
 
 .mine-stats__item {
@@ -49,24 +65,24 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-xs);
 }
 
 .mine-stats__value {
   font-size: 18px;
   font-weight: 700;
-  color: #333;
+  color: var(--color-text);
 }
 
 .mine-stats__label {
   font-size: 11px;
-  color: #999;
+  color: var(--color-text-muted);
 }
 
 .mine-stats__divider {
   width: 1px;
   height: 28px;
-  background: #f0f0f0;
+  background: var(--color-divider);
 }
 
 .mine-menu {
@@ -76,13 +92,13 @@
 .mine-menu-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: #fff;
+  gap: var(--space-lg);
+  background: var(--color-bg-card);
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   margin-bottom: 10px;
   cursor: pointer;
-  transition: transform 0.15s;
+  transition: transform var(--transition-fast);
 }
 
 .mine-menu-item:active {
@@ -102,25 +118,25 @@
 .mine-menu-item__label {
   font-size: 15px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text);
 }
 
 .mine-menu-item__desc {
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
   margin-top: 2px;
 }
 
 .mine-menu-item__arrow {
   font-size: 18px;
-  color: #ccc;
+  color: var(--color-text-placeholder);
   flex-shrink: 0;
 }
 
 .mine-version {
   text-align: center;
   font-size: 12px;
-  color: #ccc;
+  color: var(--color-text-placeholder);
   margin-top: 24px;
   padding-bottom: 8px;
 }
@@ -128,17 +144,17 @@
 .mine-message {
   margin: 0 16px 12px;
   padding: 10px 14px;
-  background: #f0f8f0;
-  border-radius: 8px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-sm);
   font-size: 13px;
-  color: #5B8C5A;
+  color: var(--color-primary);
   text-align: center;
 }
 
 .mine-menu-section-title {
   font-size: 13px;
   font-weight: 600;
-  color: #999;
+  color: var(--color-text-muted);
   margin-bottom: 8px;
   padding: 0 4px;
 }
@@ -146,7 +162,7 @@
 .mine-sync {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-sm);
   padding: 8px 16px;
   font-size: 12px;
   color: var(--color-text-muted);

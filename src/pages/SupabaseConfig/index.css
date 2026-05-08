@@ -19,20 +19,20 @@
 .supabase-config-error {
   margin: 0 16px 12px;
   padding: 10px 14px;
-  background: #fee2e2;
+  background: var(--color-danger-light);
   border-radius: var(--radius-sm);
   font-size: 13px;
-  color: #dc2626;
+  color: var(--color-danger);
   text-align: center;
 }
 
 .supabase-config-warning {
   margin: 0 16px 12px;
   padding: 10px 14px;
-  background: #fef3c7;
+  background: var(--color-warn-light);
   border-radius: var(--radius-sm);
   font-size: 13px;
-  color: #d97706;
+  color: var(--color-warn-dark);
   text-align: center;
 }
 
@@ -45,7 +45,7 @@
 
 .supabase-config-actions {
   display: flex;
-  gap: 12px;
+  gap: var(--space-lg);
   margin-top: 24px;
 }
 

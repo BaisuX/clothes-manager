@@ -1,12 +1,12 @@
 .cloth-card {
   display: flex;
-  gap: 12px;
-  padding: 12px;
-  background: #fff;
-  border-radius: 12px;
-  margin-bottom: 10px;
+  gap: var(--space-md);
+  padding: 14px;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-sm);
   cursor: pointer;
-  transition: transform 0.15s;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .cloth-card:active {
@@ -14,11 +14,11 @@
 }
 
 .cloth-card__image {
-  width: 72px;
-  height: 72px;
-  border-radius: 8px;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-md);
   overflow: hidden;
-  background: #f0f0f0;
+  background: var(--color-bg-search);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,7 +32,8 @@
 }
 
 .cloth-card__placeholder {
-  font-size: 36px;
+  font-size: 32px;
+  opacity: 0.6;
 }
 
 .cloth-card__info {
@@ -46,7 +47,7 @@
 .cloth-card__name {
   font-size: 15px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -54,13 +55,14 @@
 
 .cloth-card__meta {
   display: flex;
-  gap: 8px;
+  gap: var(--space-sm);
   font-size: 12px;
-  color: #888;
+  color: var(--color-text-muted);
 }
 
 .cloth-card__category {
-  color: #5B8C5A;
+  color: var(--color-primary);
+  font-weight: 500;
 }
 
 .cloth-card__footer {
@@ -71,11 +73,11 @@
 
 .cloth-card__price {
   font-size: 14px;
-  color: #e07a5f;
-  font-weight: 600;
+  color: var(--color-danger);
+  font-weight: 700;
 }
 
 .cloth-card__date {
   font-size: 11px;
-  color: #bbb;
+  color: var(--color-text-faint);
 }

@@ -4,17 +4,17 @@
 
 .outfits-header__actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-md);
 }
 
 .btn-icon {
   background: none;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   padding: 4px 10px;
   font-size: 13px;
   cursor: pointer;
-  color: #5B8C5A;
+  color: var(--color-primary);
 }
 
 .outfits-content {
@@ -24,13 +24,27 @@
 .outfits-weather {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: linear-gradient(135deg, #5B8C5A 0%, #7ab87a 100%);
-  border-radius: 12px;
-  padding: 16px;
-  color: #fff;
+  gap: var(--space-md);
+  background: linear-gradient(135deg, #6B9B6A 0%, #8FBF8E 60%, #A8D4A7 100%);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  color: var(--color-white);
   cursor: pointer;
   margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(107, 155, 106, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.outfits-weather::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -15%;
+  width: 160px;
+  height: 160px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
 }
 
 .outfits-weather__icon {
@@ -77,7 +91,7 @@
 .outfits-section__title {
   font-size: 15px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text);
   margin-bottom: 10px;
 }
 
@@ -86,10 +100,10 @@
 }
 
 .btn-add-small {
-  background: #5B8C5A;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-white);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 6px 12px;
   font-size: 13px;
   cursor: pointer;
@@ -98,28 +112,28 @@
 .outfits-recommend-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-base);
 }
 
 .outfits-recommend-card {
-  background: #fff;
-  border-radius: 12px;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
   padding: 14px;
   cursor: pointer;
-  border-left: 3px solid #5B8C5A;
+  border-left: 3px solid var(--color-primary);
 }
 
 .outfits-recommend-card__name {
   font-size: 15px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text);
   margin-bottom: 6px;
 }
 
 .outfits-recommend-card__clothes {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-sm);
   margin-bottom: 8px;
 }
 
@@ -128,35 +142,35 @@
   align-items: center;
   gap: 2px;
   padding: 2px 8px;
-  background: #f5f5f5;
-  border-radius: 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
   font-size: 12px;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .outfits-recommend-card__action {
   font-size: 13px;
-  color: #5B8C5A;
+  color: var(--color-primary);
   font-weight: 500;
 }
 
 .outfits-today-card {
-  background: #fff;
-  border-radius: 12px;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
   padding: 14px;
-  border-left: 3px solid #e07a5f;
+  border-left: 3px solid var(--color-danger);
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--transition-fast);
 }
 
 .outfits-today-card:hover {
-  background: #fef8f6;
+  background: var(--color-danger-light);
 }
 
 .outfits-today-card__clothes {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-sm);
   margin-bottom: 6px;
 }
 
@@ -165,58 +179,58 @@
   align-items: center;
   gap: 2px;
   padding: 2px 8px;
-  background: #f5f5f5;
-  border-radius: 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
   font-size: 12px;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .outfits-today-card__scene {
   font-size: 12px;
-  color: #5B8C5A;
+  color: var(--color-primary);
   margin-bottom: 4px;
 }
 
 .outfits-today-card__notes {
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
 }
 
 .outfits-today-card__edit {
   font-size: 12px;
-  color: #5B8C5A;
+  color: var(--color-primary);
   margin-top: 4px;
 }
 
 .outfits-history-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-md);
 }
 
 .outfits-history-item {
-  background: #fff;
-  border-radius: 12px;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
   padding: 12px 14px;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background var(--transition-fast);
 }
 
 .outfits-history-item:hover {
-  background: #f8faf8;
+  background: var(--color-bg-hover);
 }
 
 .outfits-history-item__date {
   font-size: 13px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text);
   margin-bottom: 6px;
 }
 
 .outfits-history-item__clothes {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-sm);
   margin-bottom: 4px;
 }
 
@@ -225,13 +239,13 @@
   align-items: center;
   gap: 2px;
   padding: 2px 8px;
-  background: #f5f5f5;
-  border-radius: 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
   font-size: 12px;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .outfits-history-item__weather {
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
 }

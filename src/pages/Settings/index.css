@@ -8,14 +8,14 @@
 
 .settings-hint {
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
   margin-bottom: 16px;
   line-height: 1.5;
 }
 
 .settings-group {
-  background: #fff;
-  border-radius: 12px;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
   margin-bottom: 12px;
   overflow: hidden;
 }
@@ -30,40 +30,40 @@
 .settings-group__title {
   font-size: 15px;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text);
   flex: 1;
 }
 
 .settings-group__count {
   font-size: 12px;
-  color: #999;
+  color: var(--color-text-muted);
   margin-right: 8px;
 }
 
 .settings-group__arrow {
   font-size: 14px;
-  color: #ccc;
+  color: var(--color-text-placeholder);
 }
 
 .settings-group__preview {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-sm);
   padding: 0 16px 12px;
 }
 
 .settings-tag {
   display: inline-block;
   padding: 3px 10px;
-  background: #f5f5f5;
-  border-radius: 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
   font-size: 12px;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .settings-editor {
   padding: 0 16px 16px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--color-divider);
 }
 
 .settings-editor__list {
@@ -73,9 +73,9 @@
 .settings-editor__item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-md);
   padding: 8px 0;
-  border-bottom: 1px solid #f8f8f8;
+  border-bottom: 1px solid var(--color-bg-elevated);
 }
 
 .settings-editor__item:last-child {
@@ -90,16 +90,16 @@
 .settings-editor__btn {
   width: 24px;
   height: 24px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: #fff;
+  background: var(--color-bg-card);
   font-size: 12px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .settings-editor__btn:disabled {
@@ -110,7 +110,7 @@
 .settings-editor__text {
   flex: 1;
   font-size: 14px;
-  color: #333;
+  color: var(--color-text);
 }
 
 .settings-editor__remove {
@@ -118,8 +118,8 @@
   height: 24px;
   border: none;
   border-radius: 50%;
-  background: #fee;
-  color: #e07a5f;
+  background: var(--color-danger-light);
+  color: var(--color-danger);
   font-size: 12px;
   cursor: pointer;
   display: flex;
@@ -130,14 +130,14 @@
 
 .settings-editor__empty {
   text-align: center;
-  color: #ccc;
+  color: var(--color-text-placeholder);
   padding: 20px;
   font-size: 13px;
 }
 
 .settings-editor__add {
   display: flex;
-  gap: 8px;
+  gap: var(--space-md);
   margin-bottom: 12px;
 }
 
@@ -151,10 +151,10 @@
   flex-shrink: 0;
   padding: 0 14px;
   height: 36px;
-  background: #5B8C5A;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-white);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   cursor: pointer;
 }
@@ -166,18 +166,18 @@
 
 .settings-editor__footer {
   display: flex;
-  gap: 10px;
+  gap: var(--space-base);
   justify-content: flex-end;
 }
 
 .settings-editor__footer .btn-cancel {
   padding: 8px 18px;
-  background: #f5f5f5;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   font-size: 13px;
   cursor: pointer;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .settings-editor__footer .btn-primary {
