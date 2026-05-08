@@ -28,13 +28,13 @@
       "last_updated": "2026-05-07T15:24:52Z"
     },
     "4db0c16c-d78c-4c0c-a972-f14d2dd1cde6": {
-      "user_message_count": 1,
-      "agent_message_count": 10,
+      "user_message_count": 2,
+      "agent_message_count": 46,
       "start_timestamp": "2026-05-08T09:13:03+08:00",
       "end_timestamp": "2026-05-08T09:13:03+08:00",
-      "markdown_size_bytes": 16318,
+      "markdown_size_bytes": 49173,
       "provider": "cursoride",
-      "last_updated": "2026-05-08T01:14:15Z"
+      "last_updated": "2026-05-08T01:40:16Z"
     },
     "69778833-1d21-44a6-bbda-cf3b35a926fd": {
       "user_message_count": 0,
