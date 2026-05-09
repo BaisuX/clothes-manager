@@ -176,6 +176,7 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 | V1.3.1 生命周期 | ✅ 已完成 | 衣物状态扩展、淘汰/转卖记录、清洗寿命追踪、实际使用成本 |
 | V1.4 数据管理 | ✅ 已完成 | 导入导出增强（CSV/ZIP/预览/策略）、PWA（App Shell 缓存/安装提示）、多设备同步 UI |
 | V1.4.1 安全增强 | ✅ 已完成 | 移除构建产物中的环境变量、生产环境强制手动配置、路由守卫自动跳转 |
+| V1.4.2 Bug 修复 | ✅ 已完成 | 修复 washBatches 表缺少 duration 列导致的 PGRST204 错误；修复 formatDateRelative 时区问题导致"今天"显示"-1天前" |
 
 ## 待开发功能
 

@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS "washBatches" (
   "waterTemperature" TEXT DEFAULT '',
   "usedFabricSoftener" BOOLEAN DEFAULT false,
   dried BOOLEAN DEFAULT false,
+  duration INTEGER DEFAULT 0,
   notes TEXT DEFAULT '',
   "createdAt" TEXT NOT NULL,
   "updatedAt" TEXT NOT NULL

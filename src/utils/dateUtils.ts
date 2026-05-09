@@ -18,7 +18,8 @@ export function formatDateShort(dateStr: string): string {
 export function formatDateRelative(dateStr: string): string {
   if (!dateStr) return ''
   const now = new Date()
-  const d = new Date(dateStr)
+  const parts = dateStr.split('-')
+  const d = new Date(+parts[0], +parts[1] - 1, +parts[2])
   const diffMs = now.getTime() - d.getTime()
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
 

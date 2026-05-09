@@ -77,6 +77,7 @@ CREATE TABLE "washBatches" (
   "waterTemperature" TEXT DEFAULT '',
   "usedFabricSoftener" BOOLEAN DEFAULT false,
   dried BOOLEAN DEFAULT false,
+  duration INTEGER DEFAULT 0,
   notes TEXT DEFAULT '',
   "createdAt" TEXT NOT NULL,
   "updatedAt" TEXT NOT NULL
@@ -197,6 +198,7 @@ ALTER TABLE clothes ADD COLUMN IF NOT EXISTS "resalePrice" NUMERIC DEFAULT 0;
 | `waterTemperature` | TEXT | 水温 |
 | `usedFabricSoftener` | BOOLEAN | 是否使用柔顺剂 |
 | `dried` | BOOLEAN | 是否烘干 |
+| `duration` | INTEGER | 清洗时长（分钟） |
 | `notes` | TEXT | 备注 |
 | `createdAt` | TEXT NOT NULL | 创建时间 |
 | `updatedAt` | TEXT NOT NULL | 更新时间 |
