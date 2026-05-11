@@ -56,7 +56,7 @@ export default function ExportMenu({ onClose }: ExportMenuProps) {
       <div className="export-menu" onClick={(e) => e.stopPropagation()}>
         <div className="export-menu__header">
           <div className="export-menu__title">导出数据</div>
-          <button className="export-menu__close" onClick={onClose}>✕</button>
+          <button className="export-menu__close" onClick={onClose}><Icon name="close" size={20} /></button>
         </div>
         {message && <div className="export-menu__message">{message}</div>}
         <div className="export-menu__options">

@@ -1,4 +1,5 @@
 import type { ClothesCategory, Season, Thickness, WashRequirement, WashMethod, ClothesStatus } from '../types'
+import type { IconName } from '../components/Icon'
 
 export const CATEGORIES: ClothesCategory[] = ['上衣', '裤子', '裙子', '外套', '内衣', '配饰', '鞋', '其他']
 
@@ -29,13 +30,13 @@ export const WASH_LIFE_LIMITS: Record<string, number> = {
   '牛仔': 50, '雪纺': 25, '莫代尔': 40, '氨纶': 50,
 }
 
-export const CATEGORY_ICONS: Record<ClothesCategory, string> = {
-  '上衣': '👕',
-  '裤子': '👖',
-  '裙子': '👗',
-  '外套': '🧥',
-  '内衣': '🩲',
-  '配饰': '🎒',
-  '鞋': '👟',
-  '其他': '👔',
+export const CATEGORY_ICONS: Record<ClothesCategory, IconName> = {
+  '上衣': 'shirt',
+  '裤子': 'pants',
+  '裙子': 'dress',
+  '外套': 'coat',
+  '内衣': 'underwear',
+  '配饰': 'bag',
+  '鞋': 'shoes',
+  '其他': 'tshirt',
 }

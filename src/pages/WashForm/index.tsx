@@ -177,7 +177,7 @@ export default function WashFormPage() {
                   className={`wash-cloth-option ${form.clothesIds.includes(c.id) ? 'wash-cloth-option--selected' : ''}`}
                   onClick={() => toggleClothes(c.id)}
                 >
-                  <span className="wash-cloth-check">{form.clothesIds.includes(c.id) ? '✅' : '⬜'}</span>
+                  <span className="wash-cloth-check">{form.clothesIds.includes(c.id) ? <Icon name="check" size={16} /> : <Icon name="square" size={16} />}</span>
                   <span className="wash-cloth-name">{c.name}</span>
                 </div>
               ))}

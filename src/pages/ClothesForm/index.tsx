@@ -8,6 +8,7 @@ import { todayStr } from '../../utils/dateUtils'
 import { uploadBlob, compressImage, deleteImage, isStorageUrl } from '../../services/imageService'
 import { DISCARD_REASONS } from '../../utils/constants'
 import ImageCrop from '../../components/ImageCrop'
+import Icon from '../../components/Icon'
 import { generateId } from '../../utils/id'
 import './index.css'
 
@@ -230,7 +231,7 @@ export default function ClothesFormPage() {
           {form.images.map((img, i) => (
             <div key={i} className="form-image-item">
               <img src={img} alt="" />
-              <span className="form-image-remove" onClick={() => removeImage(i)}>✕</span>
+              <span className="form-image-remove" onClick={() => removeImage(i)}><Icon name="close" size={14} /></span>
             </div>
           ))}
           {form.images.length < 5 && (

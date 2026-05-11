@@ -4,6 +4,7 @@ import { useOutfitList } from '../../hooks/useOutfit'
 import { useClothesList } from '../../hooks/useClothes'
 import { getWeatherIcon } from '../../services/weatherService'
 import { CATEGORY_ICONS } from '../../utils/constants'
+import Icon from '../../components/Icon'
 import './index.css'
 
 export default function OutfitCalendarPage() {
@@ -142,7 +143,7 @@ export default function OutfitCalendarPage() {
                       const c = clothesMap.get(cid)
                       return c ? (
                         <span key={cid} className="outfit-calendar-detail__tag">
-                          {CATEGORY_ICONS[c.category]} {c.name}
+                          <Icon name={CATEGORY_ICONS[c.category]} size={14} /> {c.name}
                         </span>
                       ) : null
                     })}

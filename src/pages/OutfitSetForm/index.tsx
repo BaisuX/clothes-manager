@@ -5,6 +5,7 @@ import { useClothesList } from '../../hooks/useClothes'
 import { useDictionary } from '../../contexts/DictionaryContext'
 import type { OutfitSetFormData, OutfitScene, Season } from '../../types'
 import { generateId } from '../../utils/id'
+import Icon from '../../components/Icon'
 import './index.css'
 
 const SCENES: OutfitScene[] = ['上班', '休闲', '运动', '正式场合']
@@ -192,7 +193,7 @@ export default function OutfitSetFormPage() {
               {selectedClothes.map((c) => c && (
                 <span key={c.id} className="outfit-set-form-selected-tag">
                   {c.name}
-                  <span className="outfit-set-form-selected-tag__remove" onClick={() => toggleClothes(c.id)}>✕</span>
+                  <span className="outfit-set-form-selected-tag__remove" onClick={() => toggleClothes(c.id)}><Icon name="close" size={12} /></span>
                 </span>
               ))}
             </div>
@@ -206,7 +207,7 @@ export default function OutfitSetFormPage() {
                 onClick={() => toggleClothes(c.id)}
               >
                 <span className="outfit-set-form-clothes-item__check">
-                  {form.clothesIds.includes(c.id) ? '✓' : ''}
+                  {form.clothesIds.includes(c.id) && <Icon name="check" size={14} />}
                 </span>
                 <span className="outfit-set-form-clothes-item__name">{c.name}</span>
                 <span className="outfit-set-form-clothes-item__category">{c.category}</span>

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useDictionary } from '../../contexts/DictionaryContext'
 import { saveDictionary } from '../../services/dictionaryService'
 import type { DictionaryType } from '../../types'
+import Icon from '../../components/Icon'
 import './index.css'
 
 type StringDictionaryKey = Exclude<DictionaryType, 'userSettings'>
@@ -128,7 +129,7 @@ export default function SettingsPage() {
                         <button
                           className="settings-editor__remove"
                           onClick={() => removeItem(i)}
-                        >✕</button>
+                        ><Icon name="close" size={14} /></button>
                       </div>
                     ))}
                     {draft.length === 0 && (

@@ -180,7 +180,7 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 | V1.4 数据管理 | ✅ 已完成 | 导入导出增强（CSV/ZIP/预览/策略）、PWA（App Shell 缓存/安装提示）、多设备同步 UI |
 | V1.4.1 安全增强 | ✅ 已完成 | 移除构建产物中的环境变量、生产环境强制手动配置、路由守卫自动跳转 |
 | V1.4.2 Bug 修复 | ✅ 已完成 | 修复 washBatches 表缺少 duration 列导致的 PGRST204 错误；修复 formatDateRelative 时区问题导致"今天"显示"-1天前" |
-| V1.5.0 UI 设计升级 | ✅ 已完成 | 全 SVG 图标系统替代 emoji（解决跨浏览器/PWA 显示不一致）、设计 Token 体系（颜色/阴影/间距/字体/动画）、Home/Layout/Mine 等核心页面视觉重构 |
+| V1.5.0 UI 设计升级 | ✅ 已完成 | 全 SVG 图标系统替代 emoji（解决跨浏览器/PWA 显示不一致）、设计 Token 体系（颜色/阴影/间距/字体/动画）、Home/Layout/Mine 等核心页面视觉重构；**补充**：清理全部业务页面遗留 emoji（衣物分类 8 项、UI 控件 ✕ ✓ ✅ ⬜ 等共 21 处），新增 9 个 Icon 类型 |
 
 ## 待开发功能
 
@@ -284,6 +284,11 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
   - Mine：头部高光渐变、悬浮胶囊式同步状态栏（脉冲动画 + 圆角刷新按钮）
   - WashBatchCard / 通用按钮 / EmptyState 等组件统一样式
 - [x] 全局动画工具类（fadeIn / slideUp / scaleIn / pulse）
+- [x] **补充清理（v1.5.0 后续）**：彻底替换业务页面残留 emoji，统一走 Icon 组件
+  - 衣物分类（8 项）：`CATEGORY_ICONS` 由 emoji 字符串改为 `IconName` 映射，新增 `shirt/pants/dress/coat/underwear/bag/shoes/tshirt` 8 个图标，影响 ClothCard、ClothesDetail、Outfits、OutfitSets、OutfitCalendar、Stats
+  - UI 控件：所有关闭/移除按钮 `✕` → `<Icon name="close" />`（FilterBar、ExportMenu、ImportWizard、OutfitForm、OutfitSetForm、ClothesForm、Settings、ImageCrop）
+  - 勾选状态：`✓` `✅` → `<Icon name="check" />`、`⬜` → `<Icon name="square" />`（OutfitForm、OutfitSetForm、WashForm、ImportWizard）
+  - 保留：天气 emoji（`weatherService.getWeatherIcon` 彩色显示效果好）、Migrate 调试日志中的 ✅ ❌（纯文本日志非 UI）
 
 ## 后续开发指引
 

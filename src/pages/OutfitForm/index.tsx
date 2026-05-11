@@ -9,6 +9,7 @@ import { todayStr } from '../../utils/dateUtils'
 import { uploadImage } from '../../services/imageService'
 import { incrementWearCount } from '../../services/clothesService'
 import { generateId } from '../../utils/id'
+import Icon from '../../components/Icon'
 import './index.css'
 
 const SCENES: OutfitScene[] = ['上班', '休闲', '运动', '正式场合']
@@ -198,7 +199,7 @@ export default function OutfitFormPage() {
           {form.image ? (
             <div className="outfit-form-image">
               <img src={form.image} alt="穿搭照片" />
-              <span className="outfit-form-image__remove" onClick={() => setForm((prev) => ({ ...prev, image: '' }))}>✕</span>
+              <span className="outfit-form-image__remove" onClick={() => setForm((prev) => ({ ...prev, image: '' }))}><Icon name="close" size={14} /></span>
             </div>
           ) : (
             <label className={`form-image-upload ${uploading ? 'form-image-upload--loading' : ''}`}>
@@ -235,7 +236,7 @@ export default function OutfitFormPage() {
               {selectedClothes.map((c) => c && (
                 <span key={c.id} className="outfit-form-selected-tag">
                   {c.name}
-                  <span className="outfit-form-selected-tag__remove" onClick={() => toggleClothes(c.id)}>✕</span>
+                  <span className="outfit-form-selected-tag__remove" onClick={() => toggleClothes(c.id)}><Icon name="close" size={12} /></span>
                 </span>
               ))}
             </div>
@@ -249,7 +250,7 @@ export default function OutfitFormPage() {
                 onClick={() => toggleClothes(c.id)}
               >
                 <span className="outfit-form-clothes-item__check">
-                  {form.clothesIds.includes(c.id) ? '✓' : ''}
+                  {form.clothesIds.includes(c.id) && <Icon name="check" size={14} />}
                 </span>
                 <span className="outfit-form-clothes-item__name">{c.name}</span>
                 <span className="outfit-form-clothes-item__category">{c.category}</span>

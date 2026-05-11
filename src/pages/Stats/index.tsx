@@ -4,6 +4,7 @@ import { useWashBatches } from '../../hooks/useWash'
 import { useDictionary } from '../../contexts/DictionaryContext'
 import { CATEGORY_ICONS, WASH_LIFE_LIMITS } from '../../utils/constants'
 import { formatCurrency } from '../../utils/dateUtils'
+import Icon from '../../components/Icon'
 import type { BarStat } from '../../types'
 import './index.css'
 
@@ -372,9 +373,9 @@ function BarChartSection({
           return (
             <div key={s.label} className="stats-bar-row">
               <span className="stats-bar-label">
-                {CATEGORY_ICONS[s.label as keyof typeof CATEGORY_ICONS]
-                  ? `${CATEGORY_ICONS[s.label as keyof typeof CATEGORY_ICONS]} `
-                  : ''}
+                {CATEGORY_ICONS[s.label as keyof typeof CATEGORY_ICONS] && (
+                  <Icon name={CATEGORY_ICONS[s.label as keyof typeof CATEGORY_ICONS]} size={14} />
+                )}
                 {s.label}
               </span>
               <div className="stats-bar-track">

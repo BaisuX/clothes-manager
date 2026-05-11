@@ -29,6 +29,15 @@ export type IconName =
   | 'folder'
   | 'file'
   | 'package'
+  | 'close'
+  | 'shirt'
+  | 'pants'
+  | 'dress'
+  | 'coat'
+  | 'underwear'
+  | 'bag'
+  | 'shoes'
+  | 'tshirt'
 
 interface IconProps {
   name: IconName
@@ -220,6 +229,57 @@ export default function Icon({ name, size = 20, className = '' }: IconProps) {
             <path d="M16.5 9.4l-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
             <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
             <line x1="12" y1="22.08" x2="12" y2="12" />
+          </>
+        )}
+        {name === 'close' && (
+          <>
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </>
+        )}
+        {name === 'shirt' && (
+          <>
+            <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+          </>
+        )}
+        {name === 'pants' && (
+          <>
+            <path d="M6 2h12l1 8-3 12h-3l-2-10h-1l-2 10H5L2 10z" />
+            <line x1="6" y1="2" x2="18" y2="2" />
+          </>
+        )}
+        {name === 'dress' && (
+          <>
+            <path d="M9 2h6l1 4-2 2 4 14H6L10 8 8 6z" />
+          </>
+        )}
+        {name === 'coat' && (
+          <>
+            <path d="M16 2l-4 3-4-3-5 3 1 6h2v10h12V11h2l1-6z" />
+            <line x1="12" y1="5" x2="12" y2="21" />
+          </>
+        )}
+        {name === 'underwear' && (
+          <>
+            <path d="M3 6h18l-1 4c-1 2-3 3-5 3-1 0-2-1-2-2v-1c0-1-2-1-2 0v1c0 1-1 2-2 2-2 0-4-1-5-3z" />
+          </>
+        )}
+        {name === 'bag' && (
+          <>
+            <path d="M6 7h12l-1 14H7z" />
+            <path d="M9 7V4a3 3 0 0 1 6 0v3" />
+          </>
+        )}
+        {name === 'shoes' && (
+          <>
+            <path d="M2 17c0-2 1-3 3-3l3-1 2-3 4 1 2 4 4 1c2 0 2 2 2 3v2H2z" />
+            <line x1="8" y1="13" x2="9" y2="14" />
+            <line x1="11" y1="11" x2="12" y2="12" />
+          </>
+        )}
+        {name === 'tshirt' && (
+          <>
+            <path d="M16 3l-4 2-4-2-5 4 2 4h2v10h10V11h2l2-4z" />
           </>
         )}
       </svg>

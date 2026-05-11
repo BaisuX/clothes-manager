@@ -5,6 +5,7 @@ import { formatDate, formatCurrency, formatDateRelative } from '../../utils/date
 import { useEffect, useState, useMemo } from 'react'
 import type { WashBatch } from '../../types'
 import { fetchAllWashBatches } from '../../services/washService'
+import Icon from '../../components/Icon'
 import './index.css'
 
 export default function ClothesDetailPage() {
@@ -85,7 +86,7 @@ export default function ClothesDetailPage() {
               <img src={clothes.images[0]} alt={clothes.name} />
             </div>
           ) : (
-            <div className="detail-image-placeholder">{CATEGORY_ICONS[clothes.category]}</div>
+            <div className="detail-image-placeholder"><Icon name={CATEGORY_ICONS[clothes.category]} size={48} /></div>
           )}
           {clothes.images.length > 1 && (
             <div className="detail-image-thumbs">
@@ -100,7 +101,7 @@ export default function ClothesDetailPage() {
           <div className="detail-name">{clothes.name}</div>
           <div className="detail-status">
             <span className={`status-badge status-badge--${clothes.status}`}>{statusLabel}</span>
-            <span className="detail-category">{CATEGORY_ICONS[clothes.category]} {clothes.category}</span>
+            <span className="detail-category"><Icon name={CATEGORY_ICONS[clothes.category]} size={14} /> {clothes.category}</span>
           </div>
 
           <div className="detail-section">

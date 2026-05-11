@@ -54,7 +54,7 @@ export default function OutfitSetsPage() {
                     const c = clothesMap.get(cid)
                     return c ? (
                       <span key={cid} className="outfit-set-card__tag">
-                        {CATEGORY_ICONS[c.category]} {c.name}
+                        <Icon name={CATEGORY_ICONS[c.category]} size={14} /> {c.name}
                       </span>
                     ) : null
                   })}

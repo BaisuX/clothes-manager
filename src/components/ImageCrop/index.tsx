@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from 'react'
 import { cropImage } from '../../services/imageService'
+import Icon from '../Icon'
 import './index.css'
 
 interface Selection {
@@ -330,7 +331,7 @@ export default function ImageCrop({ imageSrc, onConfirm, onUseOriginal, onCancel
   return (
     <div className="image-crop-overlay">
       <div className="image-crop-header">
-        <button className="image-crop-cancel" onClick={onCancel}>✕</button>
+        <button className="image-crop-cancel" onClick={onCancel}><Icon name="close" size={20} /></button>
         <span className="image-crop-title">裁剪图片</span>
         <div />
       </div>

@@ -42,7 +42,7 @@ export default function FilterBar({
           className="filter-bar__input"
         />
         {search && (
-          <span className="filter-bar__clear" onClick={() => onSearchChange('')}>✕</span>
+          <span className="filter-bar__clear" onClick={() => onSearchChange('')}><Icon name="close" size={14} /></span>
         )}
       </div>
       <div className="filter-bar__selects">

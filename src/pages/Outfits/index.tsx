@@ -79,7 +79,7 @@ export default function OutfitsPage() {
                       const c = clothesMap.get(cid)
                       return c ? (
                         <span key={cid} className="outfits-recommend-card__tag">
-                          {CATEGORY_ICONS[c.category]} {c.name}
+                          {CATEGORY_ICONS[c.category] && <Icon name={CATEGORY_ICONS[c.category]} size={14} />} {c.name}
                         </span>
                       ) : null
                     })}
@@ -101,7 +101,7 @@ export default function OutfitsPage() {
                     const c = clothesMap.get(cid)
                     return c ? (
                       <span key={cid} className="outfits-today-card__tag">
-                        {CATEGORY_ICONS[c.category]} {c.name}
+                        <Icon name={CATEGORY_ICONS[c.category]} size={14} /> {c.name}
                       </span>
                     ) : null
                   })}
@@ -131,7 +131,7 @@ export default function OutfitsPage() {
                       const c = clothesMap.get(cid)
                       return c ? (
                         <span key={cid} className="outfits-history-item__tag">
-                          {CATEGORY_ICONS[c.category]} {c.name}
+                          <Icon name={CATEGORY_ICONS[c.category]} size={14} /> {c.name}
                         </span>
                       ) : null
                     })}

@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import type { Clothes } from '../../types'
 import { CATEGORY_ICONS } from '../../utils/constants'
 import { formatCurrency, formatDate } from '../../utils/dateUtils'
+import Icon from '../Icon'
 import './index.css'
 
 interface Props {
@@ -17,13 +18,13 @@ export default function ClothCard({ clothes }: Props) {
         {clothes.images.length > 0 ? (
           <img src={clothes.images[0]} alt={clothes.name} />
         ) : (
-          <span className="cloth-card__placeholder">{CATEGORY_ICONS[clothes.category]}</span>
+          <span className="cloth-card__placeholder"><Icon name={CATEGORY_ICONS[clothes.category]} size={32} /></span>
         )}
       </div>
       <div className="cloth-card__info">
         <div className="cloth-card__name">{clothes.name}</div>
         <div className="cloth-card__meta">
-          <span className="cloth-card__category">{CATEGORY_ICONS[clothes.category]} {clothes.category}</span>
+          <span className="cloth-card__category"><Icon name={CATEGORY_ICONS[clothes.category]} size={12} /> {clothes.category}</span>
           {clothes.brand && <span className="cloth-card__brand">{clothes.brand}</span>}
         </div>
         <div className="cloth-card__footer">

@@ -88,7 +88,7 @@ export default function ImportWizard({ onClose, onComplete }: ImportWizardProps)
             {step === 'strategy' && '选择导入策略'}
             {step === 'confirm' && '导入完成'}
           </div>
-          <button className="import-wizard__close" onClick={onClose}>✕</button>
+          <button className="import-wizard__close" onClick={onClose}><Icon name="close" size={20} /></button>
         </div>
 
         <div className="import-wizard__steps">
@@ -178,7 +178,7 @@ export default function ImportWizard({ onClose, onComplete }: ImportWizardProps)
         {step === 'confirm' && (
           <div className="import-wizard__body">
             <div className="import-success">
-              <div className="import-success__icon">✅</div>
+              <div className="import-success__icon"><Icon name="check" size={48} /></div>
               <div className="import-success__text">导入完成！</div>
               <div className="import-success__desc">共导入 {totalRecords} 条记录</div>
             </div>
