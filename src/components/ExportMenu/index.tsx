@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { exportAll, downloadJson, exportClothesCsv, exportWithImages } from '../../services/exportService'
+import Icon from '../Icon'
 import './index.css'
 
 type ExportMenuProps = {
@@ -60,21 +61,21 @@ export default function ExportMenu({ onClose }: ExportMenuProps) {
         {message && <div className="export-menu__message">{message}</div>}
         <div className="export-menu__options">
           <div className="export-option" onClick={handleExportJson}>
-            <div className="export-option__icon">📄</div>
+            <div className="export-option__icon"><Icon name="file" size={32} /></div>
             <div className="export-option__info">
               <div className="export-option__label">JSON 格式</div>
               <div className="export-option__desc">纯数据，体积最小，可再次导入</div>
             </div>
           </div>
           <div className="export-option" onClick={handleExportZip}>
-            <div className="export-option__icon">📦</div>
+            <div className="export-option__icon"><Icon name="package" size={32} /></div>
             <div className="export-option__info">
               <div className="export-option__label">JSON + 图片</div>
               <div className="export-option__desc">含衣物图片的 ZIP 备份，体积较大</div>
             </div>
           </div>
           <div className="export-option" onClick={handleExportCsv}>
-            <div className="export-option__icon">📊</div>
+            <div className="export-option__icon"><Icon name="chart" size={32} /></div>
             <div className="export-option__info">
               <div className="export-option__label">CSV 格式</div>
               <div className="export-option__desc">衣物列表电子表格，可用 Excel 打开</div>

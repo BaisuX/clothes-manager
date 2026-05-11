@@ -1,14 +1,15 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import InstallPrompt from '../InstallPrompt'
+import Icon from '../Icon'
 import './index.css'
 
 const tabs = [
-  { path: '/', label: '首页', icon: '🏠' },
-  { path: '/clothes', label: '衣物', icon: '👚' },
-  { path: '/outfits', label: '穿搭', icon: '👔' },
-  { path: '/wash', label: '清洗', icon: '/icons/wash.svg', isSvg: true },
-  { path: '/mine', label: '我的', icon: '👤' },
+  { path: '/', label: '首页', icon: 'home' as const },
+  { path: '/clothes', label: '衣物', icon: 'clothes' as const },
+  { path: '/outfits', label: '穿搭', icon: 'outfit' as const },
+  { path: '/wash', label: '清洗', icon: 'wash' as const },
+  { path: '/mine', label: '我的', icon: 'user' as const },
 ]
 
 export default function Layout() {
@@ -38,11 +39,7 @@ export default function Layout() {
             className={({ isActive }) => `tab-item ${isActive ? 'tab-item--active' : ''}`}
           >
             <span className="tab-icon">
-              {tab.isSvg ? (
-                <img src={tab.icon} alt={tab.label} className="tab-icon-svg" />
-              ) : (
-                tab.icon
-              )}
+              <Icon name={tab.icon} size={22} />
             </span>
             <span className="tab-label">{tab.label}</span>
           </NavLink>

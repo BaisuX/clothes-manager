@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import FilterBar from '../../components/FilterBar'
 import ClothCard from '../../components/ClothCard'
 import EmptyState from '../../components/EmptyState'
+import Icon from '../../components/Icon'
 import { useClothesList } from '../../hooks/useClothes'
 import type { ClothesCategory, Season } from '../../types'
 import './index.css'
@@ -57,7 +58,7 @@ export default function ClothesListPage() {
           <div className="loading">加载中...</div>
         ) : filtered.length === 0 ? (
           <EmptyState
-            icon="👔"
+            icon={<Icon name="clothes" size={48} />}
             title="还没有衣物"
             description="点击右上角添加你的第一件衣物吧"
           />

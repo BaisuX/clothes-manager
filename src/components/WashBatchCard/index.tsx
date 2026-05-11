@@ -1,5 +1,6 @@
 import type { WashBatch } from '../../types'
 import { formatDateRelative } from '../../utils/dateUtils'
+import Icon from '../Icon'
 import './index.css'
 
 interface Props {
@@ -8,16 +9,15 @@ interface Props {
 }
 
 export default function WashBatchCard({ batch, clothNames }: Props) {
-  const methodIcons: Record<string, string> = {
-    '机洗': '🔄',
-    '手洗': '🖐️',
-    '干洗': '🧴',
+  const methodIcons: Record<string, 'machine' | 'hand' | 'dry' | 'wash'> = {
+    '机洗': 'machine',
+    '手洗': 'hand',
+    '干洗': 'dry',
   }
 
   const renderMethodIcon = (method: string) => {
-    const icon = methodIcons[method]
-    if (icon) return icon
-    return <img src="/icons/wash.svg" alt="清洗" className="wash-card__method-icon" />
+    const icon = methodIcons[method] || 'wash'
+    return <Icon name={icon} size={14} className="wash-card__method-icon" />
   }
 
   return (

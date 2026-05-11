@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useClothesList } from '../../hooks/useClothes'
 import WashBatchCard from '../../components/WashBatchCard'
+import Icon from '../../components/Icon'
 import { fetchRecentWashBatches, fetchAllWashBatches } from '../../services/washService'
 import { fetchAllOutfits } from '../../services/outfitService'
 import type { WashBatch, Outfit } from '../../types'
@@ -118,14 +119,18 @@ export default function HomePage() {
 
       <div className="home-stats">
         <div className="stat-card" onClick={() => navigate('/clothes')}>
-          <div className="stat-card__icon">👚</div>
+          <div className="stat-card__icon">
+            <Icon name="clothes" size={28} />
+          </div>
           <div className="stat-card__info">
             <div className="stat-card__value">{stats.total}</div>
             <div className="stat-card__label">使用中衣物</div>
           </div>
         </div>
         <div className="stat-card">
-          <div className="stat-card__icon">💰</div>
+          <div className="stat-card__icon">
+            <Icon name="money" size={28} />
+          </div>
           <div className="stat-card__info">
             <div className="stat-card__value">{formatCurrency(stats.totalValue)}</div>
             <div className="stat-card__label">衣物总价值</div>
@@ -136,7 +141,9 @@ export default function HomePage() {
       {(reminders.idleClothes.length > 0 || reminders.unwashedClothes.length > 0 || reminders.wearCountClothes.length > 0) && (
         <div className="home-section">
           <div className="home-section__header">
-            <span className="home-section__title">⚠️ 提醒</span>
+            <span className="home-section__title home-section__title--warning">
+              <Icon name="warning" size={18} /> 提醒
+            </span>
           </div>
           {reminders.idleClothes.length > 0 && (
             <div className="home-alert home-alert--warn">
@@ -215,17 +222,21 @@ export default function HomePage() {
 
       <div className="home-actions">
         <button className="home-action" onClick={() => navigate('/clothes/new')}>
-          <span className="home-action__icon">➕</span>
+          <span className="home-action__icon">
+            <Icon name="plus" size={18} />
+          </span>
           <span>添加衣物</span>
         </button>
         <button className="home-action" onClick={() => navigate('/wash/new')}>
           <span className="home-action__icon">
-            <img src="/icons/wash.svg" alt="清洗" className="home-action__icon-svg" />
+            <Icon name="wash" size={18} />
           </span>
           <span>记录洗衣</span>
         </button>
         <button className="home-action" onClick={() => navigate('/outfits/new')}>
-          <span className="home-action__icon">👔</span>
+          <span className="home-action__icon">
+            <Icon name="outfit" size={18} />
+          </span>
           <span>记录穿搭</span>
         </button>
       </div>
@@ -261,7 +272,9 @@ export default function HomePage() {
                   {c.images.length > 0 ? (
                     <img src={c.images[0]} alt={c.name} />
                   ) : (
-                    <span className="recent-cloth-placeholder">👔</span>
+                    <span className="recent-cloth-placeholder">
+                      <Icon name="empty" size={28} />
+                    </span>
                   )}
                 </div>
                 <div className="recent-cloth-name">{c.name}</div>

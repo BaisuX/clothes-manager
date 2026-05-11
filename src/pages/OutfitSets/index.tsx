@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useOutfitSetList } from '../../hooks/useOutfitSet'
 import { useClothesList } from '../../hooks/useClothes'
 import { CATEGORY_ICONS } from '../../utils/constants'
+import Icon from '../../components/Icon'
 import EmptyState from '../../components/EmptyState'
 import './index.css'
 
@@ -35,7 +36,7 @@ export default function OutfitSetsPage() {
 
       <div className="outfit-sets-content">
         {sets.length === 0 ? (
-          <EmptyState icon="👔" title="暂无搭配套装" description="创建套装，一键记录穿搭" />
+          <EmptyState icon={<Icon name="outfit" size={48} />} title="暂无搭配套装" description="创建套装，一键记录穿搭" />
         ) : (
           <div className="outfit-sets-list">
             {sets.map((set) => (

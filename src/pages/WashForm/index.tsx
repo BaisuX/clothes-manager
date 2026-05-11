@@ -6,6 +6,7 @@ import { useDictionary } from '../../contexts/DictionaryContext'
 import { todayStr } from '../../utils/dateUtils'
 import type { WashBatchFormData, WashMethod } from '../../types'
 import { updateLastWashDate } from '../../services/clothesService'
+import Icon from '../../components/Icon'
 import './index.css'
 
 export default function WashFormPage() {
@@ -151,7 +152,7 @@ export default function WashFormPage() {
       <div className="form-section">
         <label className="form-label">选择衣物 ({form.clothesIds.length} 件已选)</label>
         <div className="filter-bar__search" style={{ marginBottom: 10 }}>
-          <span className="filter-bar__search-icon">🔍</span>
+          <span className="filter-bar__search-icon"><Icon name="search" size={16} /></span>
           <input
             type="text"
             className="filter-bar__input"

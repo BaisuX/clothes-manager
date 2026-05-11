@@ -7,6 +7,7 @@ import { recommendOutfitSets } from '../../utils/recommendations'
 import { useOutfitSetList } from '../../hooks/useOutfitSet'
 import { formatDate } from '../../utils/dateUtils'
 import { CATEGORY_ICONS } from '../../utils/constants'
+import Icon from '../../components/Icon'
 import EmptyState from '../../components/EmptyState'
 import './index.css'
 
@@ -43,8 +44,8 @@ export default function OutfitsPage() {
       <div className="page-header">
         <h1 className="page-title">穿搭</h1>
         <div className="outfits-header__actions">
-          <button className="btn-icon" onClick={() => navigate('/outfit-sets')}>👔 套装</button>
-          <button className="btn-icon" onClick={() => navigate('/outfit-calendar')}>📅 日历</button>
+          <button className="btn-icon" onClick={() => navigate('/outfit-sets')}><Icon name="outfit" size={16} /> 套装</button>
+          <button className="btn-icon" onClick={() => navigate('/outfit-calendar')}><Icon name="calendar" size={16} /> 日历</button>
         </div>
       </div>
 
@@ -119,7 +120,7 @@ export default function OutfitsPage() {
             <button className="btn-add-small" onClick={() => navigate('/outfits/new')}>+ 记录穿搭</button>
           </div>
           {outfits.length === 0 ? (
-            <EmptyState icon="👔" title="暂无穿搭记录" description="记录每天的穿搭，追踪穿着频率" />
+            <EmptyState icon={<Icon name="outfit" size={48} />} title="暂无穿搭记录" description="记录每天的穿搭，追踪穿着频率" />
           ) : (
             <div className="outfits-history-list">
               {outfits.slice(0, 20).map((outfit) => (

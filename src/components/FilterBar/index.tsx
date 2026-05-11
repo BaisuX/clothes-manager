@@ -1,5 +1,6 @@
 import type { ClothesCategory, Season } from '../../types'
 import { useDictionary } from '../../contexts/DictionaryContext'
+import Icon from '../Icon'
 import './index.css'
 
 interface Props {
@@ -32,7 +33,7 @@ export default function FilterBar({
   return (
     <div className="filter-bar">
       <div className="filter-bar__search">
-        <span className="filter-bar__search-icon">🔍</span>
+        <span className="filter-bar__search-icon"><Icon name="search" size={16} /></span>
         <input
           type="text"
           placeholder="搜索衣物..."

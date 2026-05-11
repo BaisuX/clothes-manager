@@ -2,6 +2,7 @@ import { useState, useRef } from 'react'
 import type { ExportData, ImportStrategy, ImportPreview } from '../../types'
 import { importAll } from '../../services/exportService'
 import { extractZip } from '../../utils/zip'
+import Icon from '../Icon'
 import './index.css'
 
 type ImportWizardProps = {
@@ -105,7 +106,7 @@ export default function ImportWizard({ onClose, onComplete }: ImportWizardProps)
         {step === 'select' && (
           <div className="import-wizard__body">
             <div className="import-upload" onClick={() => fileRef.current?.click()}>
-              <div className="import-upload__icon">📁</div>
+              <div className="import-upload__icon"><Icon name="folder" size={48} /></div>
               <div className="import-upload__text">点击选择文件</div>
               <div className="import-upload__hint">支持 .json 和 .zip 格式</div>
             </div>

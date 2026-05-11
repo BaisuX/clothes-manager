@@ -63,6 +63,7 @@ clothes-manager/
 │   │   └── zip.ts                 # ZIP 打包/解压工具（jszip）
 │   ├── components/
 │   │   ├── Layout/                # 底部 Tab 导航布局 + InstallPrompt
+│   │   ├── Icon/                  # 统一 SVG 图标组件（30+ 图标，currentColor 适配）
 │   │   ├── ClothCard/             # 衣物卡片
 │   │   ├── FilterBar/             # 搜索 + 筛选栏
 │   │   ├── WashBatchCard/         # 清洗批次卡片
@@ -154,10 +155,12 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 
 ## 设计风格
 
-- 主色调 `#5B8C5A`（鼠尾草绿）
-- 辅助色 `#e07a5f`（暖珊瑚红，用于价格/删除）
+- 主色调 `#5B8C5A`（鼠尾草绿），主色渐变 `#5B8C5A → #7aa879`
+- 辅助色 `#d64545`（暖红，用于警告/删除）、`#e6a700`（提醒）、`#4a90d9`（信息）
 - 最大宽度 430px，居中布局，移动端适配
-- 底部五 Tab 导航：首页 / 衣物 / 穿搭 / 清洗 / 我的
+- 底部五 Tab 导航：首页 / 衣物 / 穿搭 / 清洗 / 我的（固定定位 + 毛玻璃 + 激活态指示条）
+- 全 SVG 图标系统，跨浏览器/PWA 渲染一致
+- 设计 Token 体系：颜色/阴影/间距/字体/圆角/动画时长全部 CSS Variable 化
 
 ## 当前进度
 
@@ -177,6 +180,7 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 | V1.4 数据管理 | ✅ 已完成 | 导入导出增强（CSV/ZIP/预览/策略）、PWA（App Shell 缓存/安装提示）、多设备同步 UI |
 | V1.4.1 安全增强 | ✅ 已完成 | 移除构建产物中的环境变量、生产环境强制手动配置、路由守卫自动跳转 |
 | V1.4.2 Bug 修复 | ✅ 已完成 | 修复 washBatches 表缺少 duration 列导致的 PGRST204 错误；修复 formatDateRelative 时区问题导致"今天"显示"-1天前" |
+| V1.5.0 UI 设计升级 | ✅ 已完成 | 全 SVG 图标系统替代 emoji（解决跨浏览器/PWA 显示不一致）、设计 Token 体系（颜色/阴影/间距/字体/动画）、Home/Layout/Mine 等核心页面视觉重构 |
 
 ## 待开发功能
 
@@ -262,6 +266,24 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
 - [x] 开发环境优先使用 `.env`，生产环境强制手动配置
 - [x] 路由守卫：未配置时自动跳转到 `/supabase-config` 页面
 - [x] 配置页面增强：添加输入验证、格式检查、提示信息
+
+### V1.5.0 UI 设计升级
+- [x] **统一 SVG 图标系统**（`src/components/Icon/`，30+ 图标），彻底替换 emoji
+  - 解决不同浏览器/系统 emoji 渲染不一致问题
+  - 解决 PWA 打包后部分 emoji 显示为方框
+  - 支持 `currentColor` 主题适配、自定义大小
+- [x] **设计 Token 体系**（`src/styles/variables.css`）
+  - 颜色：主色渐变、警告/信息/危险色阶
+  - 阴影层级：sm/md/lg/xl 四档
+  - 间距系统：xs-3xl 七档
+  - 字体变量：font-sans / font-display
+  - 圆角与过渡时长统一
+- [x] **核心页面视觉重构**
+  - Home：统计卡片悬停动效、staggered 进场动画、提醒卡片层次优化
+  - Layout：底部 Tab 改为固定定位 + 毛玻璃 + 激活态指示条
+  - Mine：头部高光渐变、悬浮胶囊式同步状态栏（脉冲动画 + 圆角刷新按钮）
+  - WashBatchCard / 通用按钮 / EmptyState 等组件统一样式
+- [x] 全局动画工具类（fadeIn / slideUp / scaleIn / pulse）
 
 ## 后续开发指引
 
