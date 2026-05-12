@@ -38,6 +38,19 @@ export type IconName =
   | 'bag'
   | 'shoes'
   | 'tshirt'
+  | 'arrowLeft'
+  | 'arrowUp'
+  | 'arrowDown'
+  | 'chevronRight'
+  | 'chevronLeft'
+  | 'chevronDown'
+  | 'chevronUp'
+  | 'sun'
+  | 'cloudSun'
+  | 'cloudRain'
+  | 'snowflake'
+  | 'cloudFog'
+  | 'cloudLightning'
 
 interface IconProps {
   name: IconName
@@ -64,15 +77,17 @@ export default function Icon({ name, size = 20, className = '' }: IconProps) {
         )}
         {name === 'clothes' && (
           <>
-            <path d="M20 7h-3a2 2 0 0 1-2-2V2H9a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
-            <path d="M12 22v-8" />
+            <path d="M4 4h16v16H4z" />
+            <path d="M4 4l3-2h10l3 2" />
+            <line x1="12" y1="4" x2="12" y2="20" />
+            <line x1="4" y1="12" x2="20" y2="12" />
           </>
         )}
         {name === 'outfit' && (
           <>
-            <path d="M6 2h12a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
-            <path d="M8 10h8" />
-            <rect x="6" y="14" width="12" height="8" rx="1" />
+            <path d="M6 4h12l1 4-3 2v10H8V10L5 8z" />
+            <line x1="12" y1="4" x2="12" y2="2" />
+            <circle cx="12" cy="2" r="1" />
           </>
         )}
         {name === 'wash' && (
@@ -113,7 +128,9 @@ export default function Icon({ name, size = 20, className = '' }: IconProps) {
         )}
         {name === 'empty' && (
           <>
-            <path d="M20 7h-3a2 2 0 0 1-2-2V2H9a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+            <path d="M21 8v13H3V8" />
+            <path d="M1 3h22v5H1z" />
+            <path d="M10 12h4" />
           </>
         )}
         {name === 'settings' && (
@@ -191,12 +208,49 @@ export default function Icon({ name, size = 20, className = '' }: IconProps) {
         )}
         {name === 'dry' && (
           <>
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2" />
+            <path d="M12.59 19.41A2 2 0 1 0 14 16H2" />
+            <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2" />
           </>
         )}
         {name === 'arrowRight' && (
           <>
             <polyline points="9 18 15 12 9 6" />
+          </>
+        )}
+        {name === 'arrowLeft' && (
+          <>
+            <polyline points="15 18 9 12 15 6" />
+          </>
+        )}
+        {name === 'arrowUp' && (
+          <>
+            <polyline points="18 15 12 9 6 15" />
+          </>
+        )}
+        {name === 'arrowDown' && (
+          <>
+            <polyline points="6 9 12 15 18 9" />
+          </>
+        )}
+        {name === 'chevronRight' && (
+          <>
+            <polyline points="10 18 16 12 10 6" />
+          </>
+        )}
+        {name === 'chevronLeft' && (
+          <>
+            <polyline points="14 18 8 12 14 6" />
+          </>
+        )}
+        {name === 'chevronDown' && (
+          <>
+            <polyline points="6 9 12 15 18 9" />
+          </>
+        )}
+        {name === 'chevronUp' && (
+          <>
+            <polyline points="18 15 12 9 6 15" />
           </>
         )}
         {name === 'search' && (
@@ -280,6 +334,61 @@ export default function Icon({ name, size = 20, className = '' }: IconProps) {
         {name === 'tshirt' && (
           <>
             <path d="M16 3l-4 2-4-2-5 4 2 4h2v10h10V11h2l2-4z" />
+          </>
+        )}
+        {name === 'sun' && (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="M4.93 4.93l1.41 1.41" />
+            <path d="M17.66 17.66l1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="M4.93 19.07l1.41-1.41" />
+            <path d="M17.66 6.34l1.41-1.41" />
+          </>
+        )}
+        {name === 'cloudSun' && (
+          <>
+            <path d="M8 5.5a3.5 3.5 0 0 1 6.62-1.58" />
+            <path d="M12 2.5v1.5" />
+            <path d="M6.8 4.8l1.1 1.1" />
+            <path d="M17.2 4.8l-1.1 1.1" />
+            <path d="M19 17a3 3 0 0 0-.23-5.99A5 5 0 0 0 9.2 9.4 4 4 0 0 0 8 17h11z" />
+          </>
+        )}
+        {name === 'cloudRain' && (
+          <>
+            <path d="M19 16a3 3 0 0 0-.23-5.99A5 5 0 0 0 9.2 8.4 4 4 0 0 0 8 16h11z" />
+            <path d="M10 18l-1 3" />
+            <path d="M14 18l-1 3" />
+            <path d="M18 18l-1 3" />
+          </>
+        )}
+        {name === 'snowflake' && (
+          <>
+            <path d="M12 2v20" />
+            <path d="M4.93 6.93l14.14 10.14" />
+            <path d="M19.07 6.93L4.93 17.07" />
+            <path d="M8.5 4.5l3.5 2 3.5-2" />
+            <path d="M8.5 19.5l3.5-2 3.5 2" />
+            <path d="M3.8 10.5l.3 4 3.8 1" />
+            <path d="M20.2 10.5l-.3 4-3.8 1" />
+          </>
+        )}
+        {name === 'cloudFog' && (
+          <>
+            <path d="M19 14a3 3 0 0 0-.23-5.99A5 5 0 0 0 9.2 6.4 4 4 0 0 0 8 14h11z" />
+            <path d="M6 18h12" />
+            <path d="M4 21h10" />
+            <path d="M16 21h4" />
+          </>
+        )}
+        {name === 'cloudLightning' && (
+          <>
+            <path d="M19 14a3 3 0 0 0-.23-5.99A5 5 0 0 0 9.2 6.4 4 4 0 0 0 8 14h11z" />
+            <path d="M13 14l-2 4h3l-2 4" />
           </>
         )}
       </svg>

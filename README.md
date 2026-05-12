@@ -289,6 +289,11 @@ VITE_SUPABASE_ANON_KEY=eyJxxxxxxxxxxxxxx
   - UI 控件：所有关闭/移除按钮 `✕` → `<Icon name="close" />`（FilterBar、ExportMenu、ImportWizard、OutfitForm、OutfitSetForm、ClothesForm、Settings、ImageCrop）
   - 勾选状态：`✓` `✅` → `<Icon name="check" />`、`⬜` → `<Icon name="square" />`（OutfitForm、OutfitSetForm、WashForm、ImportWizard）
   - 保留：天气 emoji（`weatherService.getWeatherIcon` 彩色显示效果好）、Migrate 调试日志中的 ✅ ❌（纯文本日志非 UI）
+- [x] **图标优化（v1.5.0 补充）**：优化 4 个语义不清的图标设计
+  - `clothes`：原衬衫形状与 `shirt` 重复 → 改为衣柜/抽屉形状（带分隔线）
+  - `outfit`：原不直观的矩形组合 → 改为衣架挂衣服形状（顶部挂钩）
+  - `empty`：原衣服形状 → 改为空盒子形状（中间横线）
+  - `dry`：原盾牌形状 → 改为三条风曲线（表示吹干/风干）
 
 ## 后续开发指引
 
