@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useClothesList } from '../../hooks/useClothes'
 import WashBatchCard from '../../components/WashBatchCard'
@@ -12,6 +12,8 @@ import { DEFAULT_REMINDER_SETTINGS } from '../../types'
 import './index.css'
 
 export default function HomePage() {
+  const RECENT_CLOTHES_INITIAL_COUNT = 6
+  const RECENT_CLOTHES_LOAD_COUNT = 3
   const { clothes, loading, reload } = useClothesList()
   const [recentWashes, setRecentWashes] = useState<WashBatch[]>([])
   const [allWashes, setAllWashes] = useState<WashBatch[]>([])
@@ -37,6 +39,8 @@ export default function HomePage() {
   }, [clothes])
 
   const [expandedUnwashed, setExpandedUnwashed] = useState(false)
+  const [visibleRecentClothesCount, setVisibleRecentClothesCount] = useState(RECENT_CLOTHES_INITIAL_COUNT)
+  const recentClothesContainerRef = useRef<HTMLDivElement | null>(null)
 
   const clothStats = useMemo(() => {
     const stats: Record<string, { wearCount: number; lastWornDate: string; lastWashDate: string; wearsSinceLastWash: number }> = {}
@@ -98,6 +102,28 @@ export default function HomePage() {
       .map((id) => clothes.find((c) => c.id === id))
       .filter(Boolean)
       .map((c) => c!.name)
+  }
+
+  useEffect(() => {
+    setVisibleRecentClothesCount(RECENT_CLOTHES_INITIAL_COUNT)
+  }, [clothes.length])
+
+  const visibleRecentClothes = useMemo(() => {
+    return clothes.slice(0, visibleRecentClothesCount)
+  }, [clothes, visibleRecentClothesCount])
+
+  const hasMoreRecentClothes = visibleRecentClothesCount < clothes.length
+
+  const handleRecentClothesScroll = () => {
+    const container = recentClothesContainerRef.current
+    if (!container || !hasMoreRecentClothes) return
+
+    const threshold = 32
+    const remaining = container.scrollHeight - container.scrollTop - container.clientHeight
+
+    if (remaining <= threshold) {
+      setVisibleRecentClothesCount((prev) => Math.min(prev + RECENT_CLOTHES_LOAD_COUNT, clothes.length))
+    }
   }
 
   if (loading) {
@@ -244,18 +270,27 @@ export default function HomePage() {
       <div className="home-section">
         <div className="home-section__header">
           <span className="home-section__title">最近清洗</span>
-          <button className="btn-link" onClick={() => navigate('/wash')}>查看全部 →</button>
+          <button className="btn-link btn-link--icon" onClick={() => navigate('/wash')}>
+            <span>查看全部</span>
+            <Icon name="arrowRight" size={14} />
+          </button>
         </div>
         {recentWashes.length === 0 ? (
           <div className="home-empty">还没有清洗记录</div>
         ) : (
-          recentWashes.map((batch) => (
-            <WashBatchCard
-              key={batch.id}
-              batch={batch}
-              clothNames={getClothNames(batch.clothesIds)}
-            />
-          ))
+          recentWashes.map((batch) => {
+            const clothNames = getClothNames(batch.clothesIds)
+
+            return (
+              <WashBatchCard
+                key={batch.id}
+                batch={batch}
+                clothNames={clothNames}
+                onClick={() => navigate(`/wash/${batch.id}`)}
+                clampClothesLines={3}
+              />
+            )
+          })
         )}
       </div>
 
@@ -263,10 +298,13 @@ export default function HomePage() {
         <div className="home-section">
           <div className="home-section__header">
             <span className="home-section__title">最近添加</span>
-            <button className="btn-link" onClick={() => navigate('/clothes')}>查看全部 →</button>
+            <button className="btn-link btn-link--icon" onClick={() => navigate('/clothes')}>
+              <span>查看全部</span>
+              <Icon name="arrowRight" size={14} />
+            </button>
           </div>
-          <div className="home-recent-clothes">
-            {clothes.slice(0, 4).map((c) => (
+          <div ref={recentClothesContainerRef} className="home-recent-clothes" onScroll={handleRecentClothesScroll}>
+            {visibleRecentClothes.map((c) => (
               <div key={c.id} className="recent-cloth-item" onClick={() => navigate(`/clothes/${c.id}`)}>
                 <div className="recent-cloth-img">
                   {c.images.length > 0 ? (
@@ -280,6 +318,7 @@ export default function HomePage() {
                 <div className="recent-cloth-name">{c.name}</div>
               </div>
             ))}
+            {hasMoreRecentClothes && <div className="home-recent-clothes__loading">继续下拉加载更多</div>}
           </div>
         </div>
       )}

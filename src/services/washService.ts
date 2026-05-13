@@ -1,8 +1,40 @@
 import type { WashBatch, WashBatchFormData } from '../types'
 import { getAll, getById, put, remove } from './db'
 import { generateId } from '../utils/id'
+import { supabase } from './supabase'
 
 const STORE = 'washBatches'
+
+async function syncClothesLastWashDates(clothesIds: string[]): Promise<void> {
+  const affectedClothesIds = Array.from(new Set(clothesIds))
+  if (affectedClothesIds.length === 0) return
+
+  const allBatches = await fetchAllWashBatches()
+  const latestWashDateByClothesId = new Map<string, string>()
+
+  for (const clothesId of affectedClothesIds) {
+    const latestWashDate = allBatches
+      .filter((batch) => batch.clothesIds.includes(clothesId))
+      .map((batch) => batch.washDate)
+      .sort((a, b) => b.localeCompare(a))[0] || ''
+
+    latestWashDateByClothesId.set(clothesId, latestWashDate)
+  }
+
+  await Promise.all(
+    affectedClothesIds.map(async (clothesId) => {
+      const { error } = await supabase
+        .from('clothes')
+        .update({
+          lastWashDate: latestWashDateByClothesId.get(clothesId) || '',
+          updatedAt: new Date().toISOString(),
+        })
+        .eq('id', clothesId)
+
+      if (error) throw error
+    })
+  )
+}
 
 export async function fetchAllWashBatches(): Promise<WashBatch[]> {
   return getAll<WashBatch>(STORE)
@@ -25,6 +57,7 @@ export async function saveWashBatch(formData: WashBatchFormData): Promise<WashBa
   }
 
   await put(STORE, batch)
+  await syncClothesLastWashDates(formData.clothesIds)
   return batch
 }
 
@@ -41,6 +74,7 @@ export async function updateWashBatch(formData: WashBatchFormData, batchId: stri
   }
 
   await put(STORE, batch)
+  await syncClothesLastWashDates([...(existing?.clothesIds || []), ...formData.clothesIds])
   return batch
 }
 

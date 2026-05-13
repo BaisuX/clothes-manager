@@ -138,16 +138,22 @@
 }
 
 .home-recent-clothes {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-md);
-  overflow-x: auto;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 2px var(--spacing-xs) var(--spacing-sm) 2px;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding-bottom: var(--spacing-sm);
 }
 
 .home-recent-clothes::-webkit-scrollbar {
-  display: none;
+  width: 6px;
+}
+
+.home-recent-clothes::-webkit-scrollbar-thumb {
+  background: rgba(91, 140, 90, 0.2);
+  border-radius: 999px;
 }
 
 .recent-cloth-item {
@@ -156,8 +162,7 @@
   align-items: center;
   gap: var(--spacing-sm);
   cursor: pointer;
-  flex-shrink: 0;
-  width: 80px;
+  min-width: 0;
   transition: all var(--transition-fast);
 }
 
@@ -166,8 +171,8 @@
 }
 
 .recent-cloth-img {
-  width: 80px;
-  height: 80px;
+  width: 100%;
+  aspect-ratio: 1;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--color-bg-tertiary);
@@ -203,8 +208,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 80px;
+  max-width: 100%;
   font-weight: 500;
+}
+
+.home-recent-clothes__loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  padding: var(--spacing-xs) 0 var(--spacing-sm);
 }
 
 .home-alert {

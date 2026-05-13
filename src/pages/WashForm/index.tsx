@@ -1,19 +1,22 @@
-import { useState, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useMemo, useEffect, useRef } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useClothesList } from '../../hooks/useClothes'
-import { useSaveWashBatch } from '../../hooks/useWash'
+import { useSaveWashBatch, useWashDetail } from '../../hooks/useWash'
 import { useDictionary } from '../../contexts/DictionaryContext'
 import { todayStr } from '../../utils/dateUtils'
 import type { WashBatchFormData, WashMethod } from '../../types'
-import { updateLastWashDate } from '../../services/clothesService'
 import Icon from '../../components/Icon'
 import './index.css'
 
 export default function WashFormPage() {
+  const { id } = useParams<{ id: string }>()
   const { clothes, loading } = useClothesList()
   const { save, saving } = useSaveWashBatch()
+  const { batch: existingBatch, loading: detailLoading } = useWashDetail(id)
   const navigate = useNavigate()
   const { dictionaries } = useDictionary()
+  const isEditing = !!id
+  const formInitialized = useRef(false)
 
   const [form, setForm] = useState<WashBatchFormData>({
     clothesIds: [],
@@ -27,6 +30,22 @@ export default function WashFormPage() {
   })
 
   const [search, setSearch] = useState('')
+
+  useEffect(() => {
+    if (!isEditing || !existingBatch || formInitialized.current) return
+
+    formInitialized.current = true
+    setForm({
+      clothesIds: existingBatch.clothesIds,
+      washDate: existingBatch.washDate,
+      washMethod: existingBatch.washMethod,
+      waterTemperature: existingBatch.waterTemperature,
+      usedFabricSoftener: existingBatch.usedFabricSoftener,
+      dried: existingBatch.dried,
+      duration: existingBatch.duration ? String(existingBatch.duration) : '',
+      notes: existingBatch.notes,
+    })
+  }, [isEditing, existingBatch])
 
   const activeClothes = useMemo(() => {
     return clothes.filter((c) => c.status === 'active' || c.status === 'idle')
@@ -59,18 +78,46 @@ export default function WashFormPage() {
 
   const handleSubmit = async () => {
     if (form.clothesIds.length === 0) return
-    await save(form)
-    for (const cid of form.clothesIds) {
-      await updateLastWashDate(cid, form.washDate)
-    }
+
+    if (isEditing && !existingBatch) return
+
+    await save(form, id)
     navigate('/wash')
+  }
+
+  if (isEditing && detailLoading) {
+    return (
+      <div className="wash-form-page">
+        <div className="page-header">
+          <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
+          <h1 className="page-title">编辑洗衣记录</h1>
+          <div />
+        </div>
+        <div className="loading">加载中...</div>
+      </div>
+    )
+  }
+
+  if (isEditing && !existingBatch) {
+    return (
+      <div className="wash-form-page">
+        <div className="page-header">
+          <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
+          <h1 className="page-title">编辑洗衣记录</h1>
+          <div />
+        </div>
+        <div className="form-section">
+          <div className="detail-empty">未找到这条清洗记录</div>
+        </div>
+      </div>
+    )
   }
 
   return (
     <div className="wash-form-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
-        <h1 className="page-title">记录洗衣</h1>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
+        <h1 className="page-title">{isEditing ? '编辑洗衣记录' : '记录洗衣'}</h1>
         <div />
       </div>
 
@@ -204,9 +251,9 @@ export default function WashFormPage() {
         <button
           className="btn-primary"
           onClick={handleSubmit}
-          disabled={saving || form.clothesIds.length === 0}
+          disabled={saving || form.clothesIds.length === 0 || (isEditing && !existingBatch)}
         >
-          {saving ? '保存中...' : `记录洗衣 (${form.clothesIds.length}件)`}
+          {saving ? '保存中...' : isEditing ? `保存修改 (${form.clothesIds.length}件)` : `记录洗衣 (${form.clothesIds.length}件)`}
         </button>
       </div>
     </div>

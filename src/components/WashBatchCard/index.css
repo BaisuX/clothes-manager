@@ -7,6 +7,14 @@
   transition: box-shadow var(--transition-fast);
 }
 
+.wash-card--interactive {
+  display: block;
+  width: 100%;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
 .wash-card:hover {
   box-shadow: var(--shadow-md);
 }
@@ -50,6 +58,21 @@
   gap: 6px;
 }
 
+.wash-card__clothes--clamped {
+  overflow: hidden;
+  max-height: 78px;
+  align-content: flex-start;
+}
+
+.wash-card__clothes--measure {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  visibility: hidden;
+  pointer-events: none;
+  width: calc(100% - (var(--spacing-lg) * 2));
+}
+
 .wash-card__cloth-tag {
   font-size: var(--text-xs);
   padding: 3px 8px;
@@ -65,4 +88,8 @@
   color: var(--color-text-muted);
   padding-top: var(--spacing-sm);
   border-top: 1px solid var(--color-border-light);
+}
+
+.wash-card--interactive .wash-card__notes {
+  width: 100%;
 }

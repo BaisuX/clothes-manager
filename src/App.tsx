@@ -5,6 +5,7 @@ import ClothesListPage from './pages/ClothesList'
 import ClothesFormPage from './pages/ClothesForm'
 import ClothesDetailPage from './pages/ClothesDetail'
 import WashListPage from './pages/WashList'
+import WashDetailPage from './pages/WashDetail'
 import WashFormPage from './pages/WashForm'
 import StatsPage from './pages/Stats'
 import SettingsPage from './pages/Settings'
@@ -38,7 +39,9 @@ export default function App() {
           <Route path="/clothes/:id" element={<RequireConfig><ClothesDetailPage /></RequireConfig>} />
           <Route path="/clothes/:id/edit" element={<RequireConfig><ClothesFormPage /></RequireConfig>} />
           <Route path="/wash" element={<RequireConfig><WashListPage /></RequireConfig>} />
+          <Route path="/wash/:id" element={<RequireConfig><WashDetailPage /></RequireConfig>} />
           <Route path="/wash/new" element={<RequireConfig><WashFormPage /></RequireConfig>} />
+          <Route path="/wash/:id/edit" element={<RequireConfig><WashFormPage /></RequireConfig>} />
           <Route path="/stats" element={<RequireConfig><StatsPage /></RequireConfig>} />
           <Route path="/settings" element={<RequireConfig><SettingsPage /></RequireConfig>} />
           <Route path="/migrate" element={<RequireConfig><MigratePage /></RequireConfig>} />
