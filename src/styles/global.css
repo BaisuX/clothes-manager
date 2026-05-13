@@ -149,11 +149,31 @@ a {
 }
 
 .btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
   color: var(--color-primary);
   font-weight: 500;
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-sm);
   transition: background var(--transition-fast);
+}
+
+.btn-link--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-back {
+  color: var(--color-primary);
+  font-size: 14px;
+}
+
+.btn-back--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .btn-link:hover {

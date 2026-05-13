@@ -1,3 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <text y="28" font-size="28">👚</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#F4F8F3"/>
+  <path d="M25.84 10.07L20 8a5.33 5.33 0 0 1-8 0l-5.84 2.07a2.67 2.67 0 0 0-1.8 2.97l.77 4.63A1.33 1.33 0 0 0 6.45 18.8H9.33V26a2.67 2.67 0 0 0 2.67 2.67h8A2.67 2.67 0 0 0 22.67 26v-7.2h2.88a1.33 1.33 0 0 0 1.32-1.13l.77-4.63a2.67 2.67 0 0 0-1.8-2.97Z" stroke="#5B8C5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

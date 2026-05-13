@@ -1,3 +1,4 @@
+import type { IconName } from '../components/Icon'
 import type { WeatherInfo } from '../types'
 
 const CACHE_KEY = 'weather_cache'
@@ -77,13 +78,13 @@ export async function fetchWeatherByCityName(city: string): Promise<WeatherInfo 
   }
 }
 
-export function getWeatherIcon(weather: string): string {
-  if (!weather) return '🌤️'
-  if (weather.includes('晴') || weather.toLowerCase().includes('clear') || weather.toLowerCase().includes('sunny')) return '☀️'
-  if (weather.includes('云') || weather.toLowerCase().includes('cloud')) return '⛅'
-  if (weather.includes('雨') || weather.toLowerCase().includes('rain')) return '🌧️'
-  if (weather.includes('雪') || weather.toLowerCase().includes('snow')) return '❄️'
-  if (weather.includes('雾') || weather.toLowerCase().includes('fog') || weather.toLowerCase().includes('mist')) return '🌫️'
-  if (weather.includes('雷') || weather.toLowerCase().includes('thunder')) return '⛈️'
-  return '🌤️'
+export function getWeatherIcon(weather: string): IconName {
+  if (!weather) return 'cloudSun'
+  if (weather.includes('晴') || weather.toLowerCase().includes('clear') || weather.toLowerCase().includes('sunny')) return 'sun'
+  if (weather.includes('云') || weather.toLowerCase().includes('cloud')) return 'cloudSun'
+  if (weather.includes('雨') || weather.toLowerCase().includes('rain')) return 'cloudRain'
+  if (weather.includes('雪') || weather.toLowerCase().includes('snow')) return 'snowflake'
+  if (weather.includes('雾') || weather.toLowerCase().includes('fog') || weather.toLowerCase().includes('mist')) return 'cloudFog'
+  if (weather.includes('雷') || weather.toLowerCase().includes('thunder')) return 'cloudLightning'
+  return 'cloudSun'
 }

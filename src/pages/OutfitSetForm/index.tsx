@@ -103,7 +103,7 @@ export default function OutfitSetFormPage() {
   return (
     <div className="outfit-set-form-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">{id ? '编辑套装' : '新建套装'}</h1>
         <div />
       </div>

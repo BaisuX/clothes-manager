@@ -8,13 +8,10 @@
 }
 
 .empty-state__icon {
-  font-size: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 16px;
-}
-
-.empty-state__icon-svg {
-  width: 56px;
-  height: 56px;
 }
 
 .empty-state__title {

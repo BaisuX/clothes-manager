@@ -17,7 +17,7 @@ export default function OutfitSetsPage() {
     return (
       <div className="outfit-sets-page">
         <div className="page-header">
-          <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+          <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
           <h1 className="page-title">搭配套装</h1>
           <div />
         </div>
@@ -29,9 +29,9 @@ export default function OutfitSetsPage() {
   return (
     <div className="outfit-sets-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">搭配套装</h1>
-        <button className="btn-add-small" onClick={() => navigate('/outfit-sets/new')}>+ 新建</button>
+        <button className="btn-add-small btn-add-small--icon" onClick={() => navigate('/outfit-sets/new')}><Icon name="plus" size={14} /><span>新建</span></button>
       </div>
 
       <div className="outfit-sets-content">

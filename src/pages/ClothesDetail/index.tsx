@@ -29,12 +29,12 @@ export default function ClothesDetailPage() {
     if (!clothes?.purchaseDate) return null
     const diffMs = new Date().getTime() - new Date(clothes.purchaseDate).getTime()
     return Math.floor(diffMs / (1000 * 60 * 60 * 24))
-  }, [clothes?.purchaseDate])
+  }, [clothes])
 
   const costPerWear = useMemo(() => {
     if (!clothes?.purchasePrice || !clothes.wearCount) return null
     return clothes.purchasePrice / clothes.wearCount
-  }, [clothes?.purchasePrice, clothes?.wearCount])
+  }, [clothes])
 
   const actualCostPerWear = useMemo(() => {
     if (!clothes?.purchasePrice || !clothes.wearCount) return null
@@ -42,7 +42,7 @@ export default function ClothesDetailPage() {
     const netCost = clothes.purchasePrice - resale
     if (netCost <= 0) return 0
     return netCost / clothes.wearCount
-  }, [clothes?.purchasePrice, clothes?.wearCount, clothes?.resalePrice])
+  }, [clothes])
 
   const washLifeInfo = useMemo(() => {
     if (!clothes || washHistory.length === 0) return null
@@ -60,7 +60,7 @@ export default function ClothesDetailPage() {
     return (
       <div className="detail-page">
         <div className="page-header">
-          <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+          <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
           <h1 className="page-title">衣物详情</h1>
           <div />
         </div>
@@ -74,7 +74,7 @@ export default function ClothesDetailPage() {
   return (
     <div className="detail-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">衣物详情</h1>
         <button className="btn-edit" onClick={() => navigate(`/clothes/${clothes.id}/edit`)}>编辑</button>
       </div>

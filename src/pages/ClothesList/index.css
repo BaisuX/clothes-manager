@@ -17,6 +17,9 @@
 }
 
 .btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   background: #5B8C5A;
   color: #fff;
   border: none;

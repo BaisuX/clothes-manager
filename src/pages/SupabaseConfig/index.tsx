@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { getSupabaseConfig, setSupabaseConfig, hasSupabaseConfig } from '../../services/supabase'
+import Icon from '../../components/Icon'
 import './index.css'
 
 export default function SupabaseConfigPage() {
@@ -49,7 +50,7 @@ export default function SupabaseConfigPage() {
   return (
     <div className="supabase-config-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">Supabase 配置</h1>
         <div />
       </div>

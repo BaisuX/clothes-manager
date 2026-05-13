@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDictionary } from '../../contexts/DictionaryContext'
 import { saveDictionary } from '../../services/dictionaryService'
+import Icon from '../../components/Icon'
 import type { ReminderSettings } from '../../types'
 import { DEFAULT_REMINDER_SETTINGS } from '../../types'
 import './index.css'
@@ -55,7 +56,7 @@ export default function RemindersPage() {
   return (
     <div className="reminders-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">提醒设置</h1>
         <div />
       </div>

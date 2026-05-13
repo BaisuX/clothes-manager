@@ -8,6 +8,7 @@ import type { OutfitFormData, OutfitScene } from '../../types'
 import { todayStr } from '../../utils/dateUtils'
 import { uploadImage } from '../../services/imageService'
 import { incrementWearCount } from '../../services/clothesService'
+import { getWeatherIcon } from '../../services/weatherService'
 import { generateId } from '../../utils/id'
 import Icon from '../../components/Icon'
 import './index.css'
@@ -156,7 +157,7 @@ export default function OutfitFormPage() {
   return (
     <div className="outfit-form-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">{isEditing ? '编辑穿搭' : '记录穿搭'}</h1>
         <div />
       </div>
@@ -190,7 +191,7 @@ export default function OutfitFormPage() {
 
         {form.weather && (
           <div className="outfit-form-weather">
-            <span>🌤️ {form.weather.city} · {form.weather.temperature}°C · {form.weather.weather}</span>
+            <span><Icon name={getWeatherIcon(form.weather.weather)} size={16} /> {form.weather.city} · {form.weather.temperature}°C · {form.weather.weather}</span>
           </div>
         )}
 
@@ -204,7 +205,7 @@ export default function OutfitFormPage() {
           ) : (
             <label className={`form-image-upload ${uploading ? 'form-image-upload--loading' : ''}`}>
               <input type="file" accept="image/*" onChange={handleImageUpload} hidden disabled={uploading} />
-              <span>{uploading ? '...' : '+'}</span>
+              <span>{uploading ? '...' : <Icon name="plus" size={18} />}</span>
             </label>
           )}
         </div>

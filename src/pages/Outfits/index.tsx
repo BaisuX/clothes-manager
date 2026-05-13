@@ -55,7 +55,7 @@ export default function OutfitsPage() {
             <div className="outfits-weather__loading">天气加载中...</div>
           ) : weather ? (
             <>
-              <div className="outfits-weather__icon">{getWeatherIcon(weather.weather)}</div>
+              <div className="outfits-weather__icon"><Icon name={getWeatherIcon(weather.weather)} size={34} /></div>
               <div className="outfits-weather__info">
                 <div className="outfits-weather__temp">{weather.temperature}°C</div>
                 <div className="outfits-weather__desc">{weather.city} · {weather.weather}</div>
@@ -84,7 +84,7 @@ export default function OutfitsPage() {
                       ) : null
                     })}
                   </div>
-                  <div className="outfits-recommend-card__action">一键记录 ›</div>
+                  <div className="outfits-recommend-card__action"><span>一键记录</span><Icon name="chevronRight" size={14} /></div>
                 </div>
               ))}
             </div>
@@ -108,7 +108,7 @@ export default function OutfitsPage() {
                 </div>
                 {outfit.scene && <div className="outfits-today-card__scene">{outfit.scene}</div>}
                 {outfit.notes && <div className="outfits-today-card__notes">{outfit.notes}</div>}
-                <div className="outfits-today-card__edit">点击编辑 ›</div>
+                <div className="outfits-today-card__edit"><span>点击编辑</span><Icon name="chevronRight" size={14} /></div>
               </div>
             ))}
           </div>
@@ -117,7 +117,10 @@ export default function OutfitsPage() {
         <div className="outfits-section">
           <div className="outfits-section__header">
             <h2 className="outfits-section__title">穿搭记录</h2>
-            <button className="btn-add-small" onClick={() => navigate('/outfits/new')}>+ 记录穿搭</button>
+            <button className="btn-add-small btn-add-small--icon" onClick={() => navigate('/outfits/new')}>
+              <Icon name="plus" size={14} />
+              <span>记录穿搭</span>
+            </button>
           </div>
           {outfits.length === 0 ? (
             <EmptyState icon={<Icon name="outfit" size={48} />} title="暂无穿搭记录" description="记录每天的穿搭，追踪穿着频率" />
@@ -136,11 +139,11 @@ export default function OutfitsPage() {
                       ) : null
                     })}
                   </div>
-                  {outfit.weather && (
-                    <div className="outfits-history-item__weather">
-                      {getWeatherIcon(outfit.weather.weather)} {outfit.weather.temperature}°C
-                    </div>
-                  )}
+                    {outfit.weather && (
+                      <div className="outfits-history-item__weather">
+                        <Icon name={getWeatherIcon(outfit.weather.weather)} size={14} /> {outfit.weather.temperature}°C
+                      </div>
+                    )}
                 </div>
               ))}
             </div>

@@ -39,7 +39,7 @@ export default function ClothesListPage() {
     <div className="clothes-list-page">
       <div className="page-header">
         <h1 className="page-title">我的衣物</h1>
-        <button className="btn-add" onClick={() => navigate('/clothes/new')}>+ 添加</button>
+        <button className="btn-add btn-add--icon" onClick={() => navigate('/clothes/new')}><Icon name="plus" size={14} /><span>添加</span></button>
       </div>
       <FilterBar
         search={search}

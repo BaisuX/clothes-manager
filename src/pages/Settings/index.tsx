@@ -77,7 +77,7 @@ export default function SettingsPage() {
   return (
     <div className="settings-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">字典管理</h1>
         <div />
       </div>
@@ -97,7 +97,7 @@ export default function SettingsPage() {
               >
                 <span className="settings-group__title">{label}</span>
                 <span className="settings-group__count">{items.length} 项</span>
-                <span className="settings-group__arrow">{isEditing ? '▾' : '▸'}</span>
+                <span className="settings-group__arrow"><Icon name={isEditing ? 'chevronDown' : 'chevronRight'} size={14} /></span>
               </div>
 
               {!isEditing && (
@@ -118,12 +118,12 @@ export default function SettingsPage() {
                             className="settings-editor__btn"
                             onClick={() => moveItem(i, -1)}
                             disabled={i === 0}
-                          >↑</button>
+                          ><Icon name="arrowUp" size={12} /></button>
                           <button
                             className="settings-editor__btn"
                             onClick={() => moveItem(i, 1)}
                             disabled={i === draft.length - 1}
-                          >↓</button>
+                          ><Icon name="arrowDown" size={12} /></button>
                         </div>
                         <span className="settings-editor__text">{item}</span>
                         <button

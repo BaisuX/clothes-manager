@@ -208,7 +208,7 @@ export default function ClothesFormPage() {
   return (
     <div className="clothes-form-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">{id ? '编辑衣物' : '添加衣物'}</h1>
         <div />
       </div>
@@ -237,7 +237,7 @@ export default function ClothesFormPage() {
           {form.images.length < 5 && (
             <label className={`form-image-upload ${uploading ? 'form-image-upload--loading' : ''}`}>
               <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handleImageUpload} hidden disabled={uploading || cropState !== null} />
-              <span>{uploading ? '...' : '+'}</span>
+              <span>{uploading ? '...' : <Icon name="plus" size={18} />}</span>
             </label>
           )}
         </div>

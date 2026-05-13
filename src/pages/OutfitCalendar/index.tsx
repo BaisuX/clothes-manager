@@ -67,7 +67,7 @@ export default function OutfitCalendarPage() {
     return (
       <div className="outfit-calendar-page">
         <div className="page-header">
-          <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+          <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
           <h1 className="page-title">穿搭日历</h1>
           <div />
         </div>
@@ -79,16 +79,16 @@ export default function OutfitCalendarPage() {
   return (
     <div className="outfit-calendar-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">穿搭日历</h1>
         <div />
       </div>
 
       <div className="outfit-calendar-content">
         <div className="outfit-calendar-nav">
-          <button className="outfit-calendar-nav__btn" onClick={prevMonth}>‹</button>
+          <button className="outfit-calendar-nav__btn" onClick={prevMonth}><Icon name="chevronLeft" size={16} /></button>
           <span className="outfit-calendar-nav__title">{year}年{month + 1}月</span>
-          <button className="outfit-calendar-nav__btn" onClick={nextMonth}>›</button>
+          <button className="outfit-calendar-nav__btn" onClick={nextMonth}><Icon name="chevronRight" size={16} /></button>
         </div>
 
         <div className="outfit-calendar-weekdays">
@@ -130,7 +130,7 @@ export default function OutfitCalendarPage() {
           <div className="outfit-calendar-detail">
             <div className="outfit-calendar-detail__header">
               <span className="outfit-calendar-detail__date">{selectedDate}</span>
-              <button className="btn-add-small" onClick={() => navigate(`/outfits/new?date=${selectedDate}`)}>+ 记录</button>
+              <button className="btn-add-small btn-add-small--icon" onClick={() => navigate(`/outfits/new?date=${selectedDate}`)}><Icon name="plus" size={14} /><span>记录</span></button>
             </div>
 
             {selectedOutfits.length === 0 ? (
@@ -150,11 +150,11 @@ export default function OutfitCalendarPage() {
                   </div>
                   {outfit.weather && (
                     <div className="outfit-calendar-detail__weather">
-                      {getWeatherIcon(outfit.weather.weather)} {outfit.weather.temperature}°C · {outfit.weather.weather}
+                      <Icon name={getWeatherIcon(outfit.weather.weather)} size={14} /> {outfit.weather.temperature}°C · {outfit.weather.weather}
                     </div>
                   )}
                   {outfit.scene && <div className="outfit-calendar-detail__scene">{outfit.scene}</div>}
-                  <div className="outfit-calendar-detail__edit">点击编辑 ›</div>
+                  <div className="outfit-calendar-detail__edit"><span>点击编辑</span><Icon name="chevronRight" size={14} /></div>
                 </div>
               ))
             )}

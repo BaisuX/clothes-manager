@@ -8,6 +8,9 @@
 }
 
 .btn-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   background: none;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
@@ -34,7 +37,9 @@
 }
 
 .outfits-weather__icon {
-  font-size: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .outfits-weather__info {
@@ -86,6 +91,9 @@
 }
 
 .btn-add-small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   background: #5B8C5A;
   color: #fff;
   border: none;
@@ -135,6 +143,9 @@
 }
 
 .outfits-recommend-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 13px;
   color: #5B8C5A;
   font-weight: 500;
@@ -183,6 +194,9 @@
 }
 
 .outfits-today-card__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 12px;
   color: #5B8C5A;
   margin-top: 4px;
@@ -232,6 +246,9 @@
 }
 
 .outfits-history-item__weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 12px;
   color: #999;
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { fetchAllClothes, saveClothes } from '../../services/clothesService'
 import { migrateBase64Image, isBase64 } from '../../services/imageService'
+import Icon from '../../components/Icon'
 import type { Clothes } from '../../types'
 import './index.css'
 
@@ -87,7 +88,7 @@ export default function MigratePage() {
   return (
     <div className="migrate-page">
       <div className="page-header">
-        <button className="btn-back" onClick={() => navigate(-1)}>← 返回</button>
+        <button className="btn-back btn-back--icon" onClick={() => navigate(-1)}><Icon name="arrowLeft" size={16} /> 返回</button>
         <h1 className="page-title">图片迁移</h1>
         <div />
       </div>
